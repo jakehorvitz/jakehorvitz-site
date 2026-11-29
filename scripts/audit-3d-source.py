@@ -71,7 +71,7 @@ checks = {
 pins = {
     'docs/3d-worlds/spec.md':'2883dddb2de4e8805004b0e9d84db4cccd2d75f321c76a7fa38cda7d02860568',
     'scripts/accept-3d.sh':'e5e534417bce8a77f6ce069543fca8cc5da7ad186f8cbcee7ed05ec93fb26418',
-    'scripts/accept-3d.mjs':'23b891f9c01eeb7f10c6bf104810fcc39bf856c194968a1eba3cae5e34386f78',
+    'scripts/accept-3d.mjs':'cd2c638a8d5160dafeb8ab74b7449be602c982194e19af21361eca99fba6e754',
 }
 for path, expected in pins.items():
     checks['pinned_' + path] = sha256((ROOT / path).read_bytes()).hexdigest() == expected
