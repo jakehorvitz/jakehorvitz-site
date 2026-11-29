@@ -25,6 +25,7 @@ function update() {
   progress = Math.min(sections.length - 1, index + fraction);
   // At the bottom the finale is current even if the viewport is taller than its text.
   site.scene = y + innerHeight >= root.scrollHeight - 3 ? sections.length - 1 : index;
+  root.dataset.at = site.scene;
   $('.scene-readout').textContent = `${String(site.scene).padStart(2, '0')} / 07`;
   $('.journey-progress span').style.transform = `scaleX(${y / Math.max(1, root.scrollHeight - innerHeight)})`;
   const navID = ['top','agents','projects','projects','album','how','now','contact'][site.scene];
@@ -299,7 +300,7 @@ async function boot() {
   measure();
   const start = performance.now();
   const previews = $$('[data-project] > img').map(img => img.getAttribute('src'));
-  const urls = [...new Set(['assets/img/campaign/headshot.jpg', ...$$('.agent-face img').map(img => img.getAttribute('src')), ...previews,
+  const urls = [...new Set(['assets/img/campaign/headshot-cut.webp', ...$$('.agent-face img').map(img => img.getAttribute('src')), ...previews,
     'assets/img/strip/strip-west.jpg','assets/img/strip/strip-east.jpg','assets/img/album/cover.jpg'])];
   const images = await loadImages(urls);
   if (!motion.matches && !root.classList.contains('static-mode')) {
@@ -330,12 +331,12 @@ motion.addEventListener('change', event => {
   // Keeping the static reading mode after a preference change avoids moving the reader.
 });
 document.addEventListener('click', event => {
-  if (site.scene !== 3 || dialog.open || event.target.closest('a,button,summary,dialog')) return;
+  if ((site.scene !== 2 && site.scene !== 3) || dialog.open || event.target.closest('a,button,summary,dialog')) return;
   const slug = graphics?.pick(event.clientX, event.clientY);
   if (slug) openProject(slug);
 });
 document.addEventListener('pointermove', event => {
-  if (site.scene !== 3 || dialog.open || event.target.closest('a,button,summary,dialog')) { document.body.style.cursor = ''; return; }
+  if ((site.scene !== 2 && site.scene !== 3) || dialog.open || event.target.closest('a,button,summary,dialog')) { document.body.style.cursor = ''; return; }
   document.body.style.cursor = graphics?.pick(event.clientX, event.clientY) ? 'pointer' : '';
 }, { passive: true });
 boot().catch(() => { staticMode(); ready(); });

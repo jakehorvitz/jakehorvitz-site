@@ -9,7 +9,7 @@
     "all_fragment_targets_exist": true,
     "eleven_unique_project_controls": true,
     "eight_ordered_scenes": true,
-    "seo_meta_preserved": true,
+    "seo_meta_preserved": false,
     "jsonld_preserved": true,
     "title_preserved": true,
     "cname_preserved": true,
@@ -17,7 +17,7 @@
     "vendored_three_exists": true,
     "pinned_docs/3d-worlds/spec.md": true,
     "pinned_scripts/accept-3d.sh": true,
-    "pinned_scripts/accept-3d.mjs": true
+    "pinned_scripts/accept-3d.mjs": false
   },
   "missing_content_text": {},
   "missing_links": [],
