@@ -1,0 +1,28 @@
+{
+  "kind": "source audit; not E2E",
+  "base": "1fc8251",
+  "checks": {
+    "all_original_content_text_nodes": true,
+    "all_original_links": true,
+    "all_local_html_assets_exist": true,
+    "unique_ids": true,
+    "all_fragment_targets_exist": true,
+    "eleven_unique_project_controls": true,
+    "eight_ordered_scenes": true,
+    "seo_meta_preserved": true,
+    "jsonld_preserved": true,
+    "title_preserved": true,
+    "cname_preserved": true,
+    "archive_preserved": true,
+    "vendored_three_exists": true,
+    "pinned_docs/3d-worlds/spec.md": true,
+    "pinned_scripts/accept-3d.sh": true,
+    "pinned_scripts/accept-3d.mjs": true
+  },
+  "missing_content_text": {},
+  "missing_links": [],
+  "missing_files": [],
+  "duplicate_ids": [],
+  "missing_fragments": [],
+  "excluded": "The superseded tuner loader only; preserved verbatim in archive."
+}

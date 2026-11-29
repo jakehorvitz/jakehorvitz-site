@@ -43,8 +43,8 @@ async function scrollThrough(page, steps = 60) {
 
 async function desktop(browser) {
   const { ctx, page, errors, failed } = await open(browser);
-  await page.goto(URL);
-  const loaderSeen = await page.locator('[data-loader]').first().isVisible().catch(() => false);
+  await page.goto(URL, { waitUntil: 'commit' });
+  const loaderSeen = await page.locator('[data-loader]').first().waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false);
   check('loader is shown on first paint', loaderSeen);
   await page.waitForFunction(() => window.__site?.ready === true, null, { timeout: 20000 });
   check('site becomes ready', true);

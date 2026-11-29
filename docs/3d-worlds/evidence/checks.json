@@ -1,0 +1,30 @@
+{
+  "kind": "offline checks; not E2E",
+  "environment": "Darwin arm64",
+  "checks": [
+    {
+      "command": "node --check js/worlds.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "node --check js/world-renderer.js",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/audit-3d-source.py",
+      "exit_code": 0,
+      "stdout": "PASS  all_original_content_text_nodes\nPASS  all_original_links\nPASS  all_local_html_assets_exist\nPASS  unique_ids\nPASS  all_fragment_targets_exist\nPASS  eleven_unique_project_controls\nPASS  eight_ordered_scenes\nPASS  seo_meta_preserved\nPASS  jsonld_preserved\nPASS  title_preserved\nPASS  cname_preserved\nPASS  archive_preserved\nPASS  vendored_three_exists\nPASS  pinned_docs/3d-worlds/spec.md\nPASS  pinned_scripts/accept-3d.sh\nPASS  pinned_scripts/accept-3d.mjs\n16/16 source checks passed; docs/3d-worlds/evidence/content-audit.json\n",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
