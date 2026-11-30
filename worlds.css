@@ -349,7 +349,7 @@ h2{font-size:clamp(2.4rem,4vw,4.2rem)}h3{font-size:1.5rem;letter-spacing:-.02em}
 /* ---------- phones and narrow tablets: a single readable column per room ---------- */
 @media(max-width:899px){
   .world-nav{padding:0 20px;height:56px;gap:12px}.mark{font-size:15px}.nav-links{gap:14px}.nav-links a{font-size:10px}
-  .nav-links a[href='#album'],.nav-links a[href='#how'],.nav-social{display:none}.scene-readout{display:none}
+  .nav-links a[href='#album'],.nav-links a[href='#how'],.nav-links .nav-social{display:none}.scene-readout{display:none}
   .scene,.has-world .scene{min-height:0}
   .scene-pin,.has-world .scene-pin{position:relative;height:auto;min-height:100svh;padding:84px 20px 56px;display:flex;flex-direction:column;gap:26px;overflow:visible}
   .scene .room-copy,.hero-inner,.agents-head,.wall-layout,.masa,.scene .room-shot,.vfx,.artwork,.album-copy,.music-photos,.how-head,.steps,.how-links,.campus-copy,.campus-frame,.finale,.contact footer,.stage-instrument,.agent-system{position:relative!important;inset:auto!important;transform:none!important;width:auto!important;max-width:none!important;translate:none!important}
