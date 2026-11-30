@@ -1,0 +1,20 @@
+OK   dialog Academic Master -> "Academic Master" carousels=1
+OK   dialog Invisible Portal -> "Invisible Portal" carousels=2
+OK   dialog Album Particles -> "Album Particles" carousels=3
+OK   dialog Songsheet -> "Songsheet" carousels=4
+OK   dialog JARVIS -> "JARVIS" carousels=5
+OK   dialog Horvitz Pipeline -> "Horvitz Pipeline" carousels=5
+OK   dialog Pi-kadelic Brain -> "Pi-kadelic Brain" carousels=6
+OK   dialog Shavit Rootman -> "Shavit Rootman" carousels=7
+OK   dialog Michael's Jarvis -> "Michael's Jarvis" carousels=8
+OK   dialog Zero-Knowledge Client Intake -> "Zero-Knowledge Client Intake" carousels=8
+OK   dialog Campaign Analytics -> "Campaign Analytics" carousels=9
+OK   dialog VFX Studio -> "VFX Studio" carousels=10
+OK   dialog Claudex -> "Claudex" carousels=10
+nav #agents -> scene agents, aria-current #agents
+nav #projects -> scene wall, aria-current #projects
+nav #album -> scene album, aria-current #album
+nav #contact -> scene contact, aria-current #contact
+nav #top -> scene stage, aria-current null
+scroll cue -> scene agents
+errors: []

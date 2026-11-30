@@ -29,7 +29,7 @@
 <script type="module" src="js/worlds.js"></script>
 <script>
 // Fail open to the complete static page if a module or a graphics driver fails.
-window.__site = {ready:false,scene:0,scenes:['loader','stage','agents','wall','room-academic','room-jarvis','room-pipeline','room-songsheet','room-vfx','room-claudex','album','how','campus','contact'],reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,webgl:false};
+window.__site = {ready:false,scene:0,scenes:['loader','stage','agents','wall','room-academic','room-pipeline','room-songsheet','room-vfx','room-claudex','album','contact'],reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,webgl:false};
 document.documentElement.classList.add('js');
 window.__worldSafety = setTimeout(function () {
   if (window.__site.ready) return;
@@ -45,10 +45,10 @@ window.__worldSafety = setTimeout(function () {
 <a class="skip" href="#agents">Skip to content</a>
 <div class="loader" data-loader role="status" aria-live="polite"><div class="loader-body"><span>LOADING</span><span data-load-value>0%</span><div class="loader-track" role="progressbar" aria-label="Loading assets" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-load-bar></span></div></div></div>
 <div id="atmosphere" aria-hidden="true"></div><canvas id="world" aria-hidden="true"></canvas>
-<nav class="world-nav" aria-label="Primary"><a class="mark" href="#top">Jake Horvitz</a><div class="nav-links"><a href="#agents">Agents</a><a href="#projects">Projects</a><a href="#album">Album</a><a href="#how">How I build</a><a href="#contact">Contact</a><a class="nav-social" href="https://github.com/jakehorvitz" rel="me">GitHub</a><a class="nav-social" href="https://www.linkedin.com/in/jakehorvitz/" rel="me">LinkedIn</a></div><span class="scene-readout" aria-hidden="true">00 / 13</span></nav>
+<nav class="world-nav" aria-label="Primary"><a class="mark" href="#top">Jake Horvitz</a><div class="nav-links"><a href="#agents">Agents</a><a href="#projects">Projects</a><a href="#album">Album</a><a href="#contact">Contact</a><a class="nav-social" href="https://github.com/jakehorvitz" rel="me">GitHub</a><a class="nav-social" href="https://www.linkedin.com/in/jakehorvitz/" rel="me">LinkedIn</a></div><span class="scene-readout" aria-hidden="true">00 / 10</span></nav>
 <main id="journey"><div class="entry-marker" data-scene="loader" aria-hidden="true"></div>
 <section id="top" class="scene hero" data-scene="stage"><div class="room-atmosphere" data-atmosphere="stage" aria-hidden="true"><img data-backdrop="stage" src="assets/backdrops/stage.jpg" alt="" width="1920" height="1080" decoding="async" loading="eager"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <figure class="stage-photo"><img src="assets/img/campaign/bass.jpg" alt="Jake Horvitz playing his red bass on stage, under magenta and amber lights." width="2400" height="1600" fetchpriority="high"></figure>
+  <figure class="stage-photo" data-stage-photo><img src="assets/img/campaign/bass.jpg" alt="Jake Horvitz playing his red bass on stage, under magenta and amber lights." width="2400" height="1600" fetchpriority="high"></figure>
   <div class="hero-inner">
     <h1 class="hero-title" id="heroTitle">
       <span class="sr-only">I build the tools you need and run the operations behind them.</span>
@@ -61,19 +61,7 @@ window.__worldSafety = setTimeout(function () {
       <a class="act" href="https://github.com/jakehorvitz">GitHub <span class="arrow" aria-hidden="true">&nearr;</span></a>
     </div>
   </div>
-  <div class="stage-instrument" data-bass>
-    <div class="fretboard" aria-label="Bass fretboard"><button type="button" class="bass-string" data-fret-string="0" aria-label="Pluck or fret the E string"><span>E</span></button><button type="button" class="bass-string" data-fret-string="1" aria-label="Pluck or fret the A string"><span>A</span></button><button type="button" class="bass-string" data-fret-string="2" aria-label="Pluck or fret the D string"><span>D</span></button><button type="button" class="bass-string" data-fret-string="3" aria-label="Pluck or fret the G string"><span>G</span></button><p class="bass-hint"><span class="fine">Strum across the strings. Click the neck to fret a note.</span><span class="touch">Tap a string. Tap it on the neck to fret a note.</span></p></div>
-    <div class="bass-play">
-      <div class="bass-keys" role="group" aria-label="Pluck an open string">
-        <button type="button" data-string="0" aria-label="Pluck the E string">E</button>
-        <button type="button" data-string="1" aria-label="Pluck the A string">A</button>
-        <button type="button" data-string="2" aria-label="Pluck the D string">D</button>
-        <button type="button" data-string="3" aria-label="Pluck the G string">G</button>
-      </div>
-      <button class="bass-sound" type="button" aria-pressed="false">Sound off</button>
-      <p class="bass-read" aria-hidden="true"><span data-note>E1</span><span data-hz>41.20 Hz</span></p>
-    </div>
-  </div>
+  <a class="scroll-cue" href="#agents" data-scroll-cue><span>Scroll</span><i aria-hidden="true"></i></a>
 </div></section>
 <section id="agents" class="scene agents" data-scene="agents"><div class="room-atmosphere" data-atmosphere="agents" aria-hidden="true"><img data-backdrop="agents" data-still src="assets/backdrops/agents.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="alcove-haze"></div></div><div class="scene-pin">
   <div class="agents-head">
@@ -188,10 +176,6 @@ window.__worldSafety = setTimeout(function () {
     <figcaption class="sr-only">How Academic Master fits together: my calendar, Canvas, Drive and Notion feed one coordinator, which writes notes and runs a tutor for each course. Around it turn eight real screens from the two study apps it produced, EARTH 10 Midterm Prep and COMM 89 Weekly: a timed mock exam, the home screen for today, coordinate drills, the exam guide checklist, flagged and missed questions, the study plan, the cheat sheet and week 1.</figcaption>
   </figure>
 </div></section>
-<section id="room-jarvis" class="scene project-room" data-scene="room-jarvis" data-room="jarvis"><div class="room-atmosphere" data-atmosphere="room-jarvis" aria-hidden="true"><img data-backdrop="room-jarvis" src="assets/backdrops/room-jarvis.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <figure class="room-shot jarvis-shot"><img src="assets/img/jarvis/bass.jpg" alt="JARVIS interface: a red 3D bass guitar on a dark stage above the message bar, with the status line reading listening." loading="lazy" decoding="async" width="1600" height="1000"></figure>
-  <div class="room-copy"><h2>JARVIS</h2><p>A local, voice-first assistant that runs my calendar, mail, and notes, keeps a searchable memory, and spawns its own coding agents to build what I ask for. FastAPI, the Claude API, WebSockets, and a Three.js orb. It all runs on my own machine.</p><a class="act" href="#p-jarvis" data-room-open="jarvis" aria-haspopup="dialog">See inside <span aria-hidden="true">↗</span></a></div>
-</div></section>
 <section id="room-pipeline" class="scene project-room" data-scene="room-pipeline" data-room="pipeline"><div class="room-atmosphere" data-atmosphere="room-pipeline" aria-hidden="true"><img data-backdrop="room-pipeline" src="assets/backdrops/room-pipeline.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
   <figure class="room-shot gates-shot"><img src="assets/img/pipeline/gates-light.png" width="1510" height="558" alt="Diagram of the Horvitz Pipeline&#x27;s ten gates, in order from Interrogate prompt to Operate and learn, each marked agent, owner, auto, Touch ID or step. This is a diagram, not a screenshot of an app." loading="lazy" decoding="async"></figure>
   <div class="room-copy"><h2>Horvitz Pipeline</h2><p>An open-source ship pipeline for AI coding agents. Every gate is enforced by code, so an agent cannot skip the spec, the review, or the staging check. Ten stages, from kill-or-commit through a Touch ID promote step to an operate-or-learn call after seven days. I used it to build version 2.0 of itself.</p><a class="act" href="#p-horvitz-pipeline" data-room-open="pipeline" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
@@ -212,16 +196,24 @@ window.__worldSafety = setTimeout(function () {
   <figure class="artwork"><img src="assets/img/claudex/app.jpg" alt="Illustration, not a screenshot: three fibre-optic cables, orange, green and blue, braiding into one white cable." width="2400" height="1350" loading="lazy" decoding="async"><span class="strand s-claude" aria-hidden="true">Claude</span><span class="strand s-codex" aria-hidden="true">Codex</span><span class="strand s-gemini" aria-hidden="true">Gemini</span></figure>
 </div></section>
 <section id="album" class="scene album" data-scene="album" aria-labelledby="album-title"><div class="room-atmosphere" data-atmosphere="album" aria-hidden="true"><img data-backdrop="album" src="assets/backdrops/album.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <div class="band" role="group" aria-label="Jake on one stage, once for each instrument he plays. Choose a player to put the spotlight on him.">
-    <span class="band-light" aria-hidden="true"></span>
-    <button type="button" class="player" data-player="drums" aria-pressed="false" style="--px:995;--py:713;--ph:324"><img src="assets/img/music/cut/drums.webp" alt="" width="1600" height="907" loading="lazy" decoding="async"><span class="player-hit" aria-hidden="true"></span><span class="player-name">Drums</span></button><button type="button" class="player" data-player="upright-bw" aria-pressed="false" style="--px:820;--py:900;--ph:500"><img src="assets/img/music/cut/upright-bw.webp" alt="" width="1112" height="1600" loading="lazy" decoding="async"><span class="player-hit" aria-hidden="true"></span><span class="player-name">Upright bass</span></button><button type="button" class="player" data-player="red-bass" aria-pressed="true" style="--px:1245;--py:930;--ph:570"><img src="assets/img/music/cut/red-bass.webp" alt="" width="1203" height="1263" loading="lazy" decoding="async"><span class="player-hit" aria-hidden="true"></span><span class="player-name">Electric bass</span></button><button type="button" class="player" data-player="upright-stage" aria-pressed="false" style="--px:1531;--py:799;--ph:562"><img src="assets/img/music/cut/upright-stage.webp" alt="" width="595" height="1600" loading="lazy" decoding="async"><span class="player-hit" aria-hidden="true"></span><span class="player-name">Upright bass</span></button><button type="button" class="player" data-player="guitar" aria-pressed="false" style="--px:1536;--py:1080;--ph:432"><img src="assets/img/music/cut/guitar.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async"><span class="player-hit" aria-hidden="true"></span><span class="player-name">Guitar</span></button></div>
+  <figure class="band-stage" data-band>
+    <div class="band-frame">
+      <img class="band-poster" data-band-poster src="assets/img/album/band.jpg" alt="One stage with four of Jake on it: upright bass on the far left, drums on a riser, electric bass in the centre and guitar on the right, in front of a red curtain." width="1920" height="1080" loading="lazy" decoding="async">
+      <span class="band-light" aria-hidden="true"></span>
+    </div>
+    <div class="band-meta"><canvas class="band-meter" data-band-meter aria-hidden="true"></canvas><figcaption>Generated from my photos</figcaption></div>
+  </figure>
   <div class="album-copy">
     <div class="album-head"><img class="album-cover" src="assets/img/album/cover.jpg" alt="Album cover: a black and white photo of Jake playing upright bass under the title Corrections and Reflections, an album by Jake Horvitz." width="900" height="900" loading="lazy" decoding="async"><h2 id="album-title">Corrections and Reflections</h2></div>
     <p>My first album: a four-track jazz EP featuring Beau Chiasson, released October 24, 2025. It is on Spotify and Apple Music under the name Jake Harrison.</p>
+    <div class="listen" data-listen>
+      <button type="button" class="play" data-play aria-pressed="false"><svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><path class="i-pause" d="M4 2.8h2.6v10.4H4zM9.4 2.8H12v10.4H9.4z"/></svg><span data-play-label>Play No Promises</span></button>
+      <span class="play-time" data-play-time aria-hidden="true">0:00 <span>/ 0:30</span></span>
+    </div>
     <ol class="tracks">
       <li><span class="track-name">Feathering The Break</span><span class="track-time">6:03</span><span class="track-feat">feat. Sam Rather, Hugh Cheng, Arthur Dong, Mateo Bautista, Beau Chiasson &amp; David Clymer</span></li>
       <li><span class="track-name">It's Me Again</span><span class="track-time">5:14</span><span class="track-feat">feat. Sam Rather &amp; Beau Chiasson</span></li>
-      <li><span class="track-name">No Promises</span><span class="track-time">4:07</span><span class="track-feat">feat. Sam Rather &amp; Beau Chiasson</span></li>
+      <li data-track="no-promises"><span class="track-name">No Promises</span><span class="track-time">4:07</span><span class="track-feat">feat. Sam Rather &amp; Beau Chiasson</span></li>
       <li><span class="track-name">Ay Dios Mio!</span><span class="track-time">5:25</span><span class="track-feat">feat. David Clymer, Mateo Bautista, Ishaan Natarajan, Hugh Cheng, Arthur Dong &amp; Beau Chiasson</span></li>
     </ol>
     <div class="album-links">
@@ -229,48 +221,41 @@ window.__worldSafety = setTimeout(function () {
       <a class="act" href="https://music.apple.com/us/album/corrections-and-reflections-feat-beau-chiasson-ep/1849159340">Apple Music <span class="arrow" aria-hidden="true">&nearr;</span></a>
     </div>
   </div>
-  <div class="music-photos" role="group" aria-label="The original photos"><button type="button" class="photo-pick" data-pick="upright-bw"><img data-photo src="assets/img/music/upright-bw.jpg" alt="Jake playing upright bass, in black and white." loading="lazy" decoding="async" width="1390" height="2000"></button><button type="button" class="photo-pick" data-pick="upright-stage"><img data-photo src="assets/img/music/upright-stage.jpg" alt="Jake in a suit playing upright bass on stage." loading="lazy" decoding="async" width="976" height="2400"></button><button type="button" class="photo-pick" data-pick="drums"><img data-photo src="assets/img/music/drums.jpg" alt="Jake playing the drums." loading="lazy" decoding="async" width="2400" height="1798"></button><button type="button" class="photo-pick" data-pick="guitar"><img data-photo src="assets/img/music/guitar.jpg" alt="Jake playing guitar." loading="lazy" decoding="async" width="2400" height="1800"></button></div>
+  <figure class="music-photos" aria-labelledby="real-photos"><figcaption id="real-photos">The real photos</figcaption><ul><li><img data-photo src="assets/img/music/upright-bw.jpg" alt="Jake playing upright bass, in black and white." loading="lazy" decoding="async" width="1390" height="2000"></li><li><img data-photo src="assets/img/music/upright-stage.jpg" alt="Jake in a suit playing upright bass on stage." loading="lazy" decoding="async" width="976" height="2400"></li><li><img data-photo src="assets/img/music/drums.jpg" alt="Jake playing the drums." loading="lazy" decoding="async" width="2400" height="1798"></li><li><img data-photo src="assets/img/music/guitar.jpg" alt="Jake playing guitar." loading="lazy" decoding="async" width="2400" height="1800"></li></ul></figure>
+  <audio data-preview preload="none" src="assets/audio/no-promises-preview.m4a"></audio>
 </div></section>
-<section id="how" class="scene how" data-scene="how"><div class="room-atmosphere" data-atmosphere="how" aria-hidden="true"><img data-backdrop="how" src="assets/backdrops/how.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <div class="how-head">
-    <h2>One person, Claude Code, and a pipeline that does not let me skip steps.</h2>
-    <p>A spec I sign, a council of models that critiques it, a build loop that closes only when the acceptance script passes, and me at every outbound trigger.</p>
-  </div>
-  <ol class="steps">
-    <li class="step"><h3>Spec first, then a council</h3><p>Every build starts with a written spec I sign, then a multi-model review before any code is written.</p></li>
-    <li class="step"><h3>Acceptance-verified loops</h3><p>The build loop closes only when a pinned acceptance script passes, so an agent cannot declare itself done.</p></li>
-    <li class="step"><h3>Agents draft, I send</h3><p>Nothing outbound leaves without me. Bartok, JARVIS, and every client tool follow the same rule.</p></li>
-    <li class="step"><h3>Reusable skills</h3><p>The Claude Code skills that run all of this are public on GitHub.</p></li>
-  </ol>
-  <div class="how-links">
-    <a class="act" href="https://github.com/jakehorvitz/horvitzpipeline">Horvitz Pipeline on GitHub <span class="arrow" aria-hidden="true">&nearr;</span></a>
-    <a class="act" href="https://github.com/jakehorvitz/jake-claude-skills">Claude Code skills pack <span class="arrow" aria-hidden="true">&nearr;</span></a>
-  </div>
-</div></section>
-<section id="now" class="scene now" data-scene="campus"><div class="room-atmosphere" data-atmosphere="campus" aria-hidden="true"><img data-backdrop="campus" src="assets/backdrops/campus.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <div class="campus-copy">
-    <h2 id="now-title">Now</h2>
-    <article class="role">
-      <p class="role-when">October 2026 to present</p>
-      <h3>Campus Ambassador, UCSB</h3>
-      <p class="role-org">Tokin' Jew</p>
-      <p class="role-line">Bringing the Tokin' Jew College Tour to UCSB, working with AEPi and campus Jewish organizations on dates, funding and programming for a spring 2027 event.</p>
-    </article>
-  </div>
-  <figure class="campus-frame"><img src="assets/img/campus/event.jpg" alt="Illustration of an empty outdoor event set-up on an ocean bluff at sunset: a low stage, folding chairs and string lights. A generated stand-in picture, not a photo of a real event." width="1800" height="1200" loading="lazy" decoding="async"><figcaption>Illustration</figcaption></figure>
-  <div class="campus-photos" data-campus-photos hidden></div><p class="sr-only" role="status" data-campus-status></p>
-</div></section>
-<section id="contact" class="scene contact" data-scene="contact"><div class="room-atmosphere" data-atmosphere="contact" aria-hidden="true"><img data-backdrop="contact" src="assets/backdrops/contact.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <div class="finale">
-    <h2><span class="contact-line">Building something in music, entertainment, or AI?</span> <span class="contact-line contact-ask">Email me.</span></h2>
-    <p>I am at UC Santa Barbara through 2029 and take on AI and operations work alongside school.</p>
-    <div class="contact-links">
-      <a href="mailto:jakeharrisonhorvitz@gmail.com">jakeharrisonhorvitz@gmail.com</a>
-      <a href="https://www.linkedin.com/in/jakehorvitz/">LinkedIn</a>
-      <a href="https://github.com/jakehorvitz">GitHub</a>
+<section id="contact" class="scene contact" data-scene="contact"><div class="room-atmosphere" data-atmosphere="contact" aria-hidden="true"><img data-backdrop="contact" data-still src="assets/backdrops/contact.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div></div><div class="scene-pin">
+  <div class="console">
+    <figure class="upright" data-upright>
+      <div class="upright-frame"><img data-upright-poster src="assets/img/music/upright-loop.jpg" alt="Jake in a grey suit playing upright bass on stage, in front of a beige curtain." width="976" height="2402" loading="lazy" decoding="async"></div>
+      <span class="crop c-tl" aria-hidden="true"></span><span class="crop c-tr" aria-hidden="true"></span><span class="crop c-bl" aria-hidden="true"></span><span class="crop c-br" aria-hidden="true"></span>
+      <span class="dim dim-w" aria-hidden="true"><b>976 px</b></span><span class="dim dim-h" aria-hidden="true"><b>2402 px</b></span>
+      <figcaption>Upright bass. My photo, animated.</figcaption>
+    </figure>
+    <div class="console-main">
+      <h2><span class="contact-line">Building something in music, entertainment, or AI?</span> <span class="contact-line contact-ask">Email me.</span></h2>
+      <p class="contact-note">I am at UC Santa Barbara through 2029 and take on AI and operations work alongside school.</p>
+      <a class="email" href="mailto:jakeharrisonhorvitz@gmail.com"><span>jakeharrisonhorvitz@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/jakehorvitz/">LinkedIn</a>
+        <a href="https://github.com/jakehorvitz">GitHub</a>
+      </div>
     </div>
+    <div class="readouts">
+      <figure class="readout wave">
+        <figcaption><span>No Promises</span><span>30 s preview</span></figcaption>
+        <svg class="wave-plot" viewBox="0 0 240 56" preserveAspectRatio="none" role="img" aria-label="Waveform of the 30-second No Promises preview, drawn from the audio file: peak level in light lines, RMS level in bright lines."><path class="w-axis" d="M0 28H240"/><path class="w-peak" d="M0.5 17.6V38.4M1.5 14.3V41.7M2.5 13.2V42.8M3.5 18.4V37.6M4.5 19.9V36.1M5.5 18.5V37.5M6.5 10.9V45.1M7.5 20.0V36.0M8.5 23.4V32.6M9.5 11.5V44.5M10.5 23.5V32.5M11.5 14.0V42.0M12.5 12.5V43.5M13.5 15.7V40.3M14.5 16.5V39.5M15.5 12.7V43.3M16.5 18.1V37.9M17.5 20.6V35.4M18.5 11.9V44.1M19.5 15.5V40.5M20.5 18.5V37.5M21.5 11.3V44.7M22.5 11.8V44.2M23.5 20.7V35.3M24.5 7.6V48.4M25.5 16.6V39.4M26.5 17.1V38.9M27.5 16.0V40.0M28.5 11.7V44.3M29.5 17.7V38.3M30.5 19.9V36.1M31.5 14.6V41.4M32.5 16.9V39.1M33.5 18.7V37.3M34.5 11.7V44.3M35.5 13.2V42.8M36.5 20.4V35.6M37.5 13.8V42.2M38.5 11.5V44.5M39.5 15.8V40.2M40.5 12.5V43.5M41.5 11.0V45.0M42.5 17.5V38.5M43.5 20.9V35.1M44.5 9.4V46.6M45.5 15.8V40.2M46.5 15.5V40.5M47.5 11.5V44.5M48.5 16.4V39.6M49.5 11.1V44.9M50.5 15.3V40.7M51.5 15.6V40.4M52.5 17.6V38.4M53.5 9.9V46.1M54.5 11.9V44.1M55.5 16.7V39.3M56.5 13.2V42.8M57.5 15.6V40.4M58.5 17.5V38.5M59.5 19.8V36.2M60.5 12.8V43.2M61.5 15.1V40.9M62.5 14.0V42.0M63.5 12.3V43.7M64.5 14.6V41.4M65.5 15.4V40.6M66.5 11.9V44.1M67.5 9.5V46.5M68.5 7.9V48.1M69.5 14.6V41.4M70.5 18.5V37.5M71.5 19.5V36.5M72.5 10.8V45.2M73.5 18.4V37.6M74.5 17.1V38.9M75.5 16.4V39.6M76.5 12.4V43.6M77.5 16.2V39.8M78.5 21.0V35.0M79.5 16.3V39.7M80.5 18.1V37.9M81.5 21.7V34.3M82.5 12.7V43.3M83.5 13.1V42.9M84.5 17.9V38.1M85.5 18.5V37.5M86.5 13.1V42.9M87.5 18.5V37.5M88.5 21.2V34.8M89.5 6.7V49.3M90.5 10.9V45.1M91.5 15.7V40.3M92.5 10.9V45.1M93.5 10.5V45.5M94.5 15.3V40.7M95.5 8.3V47.7M96.5 14.9V41.1M97.5 19.5V36.5M98.5 8.0V48.0M99.5 13.2V42.8M100.5 19.3V36.7M101.5 12.4V43.6M102.5 17.1V38.9M103.5 16.1V39.9M104.5 18.2V37.8M105.5 6.4V49.6M106.5 15.2V40.8M107.5 15.7V40.3M108.5 11.3V44.7M109.5 15.8V40.2M110.5 15.0V41.0M111.5 10.2V45.8M112.5 12.5V43.5M113.5 17.9V38.1M114.5 11.5V44.5M115.5 14.2V41.8M116.5 17.0V39.0M117.5 8.6V47.4M118.5 7.9V48.1M119.5 14.6V41.4M120.5 10.7V45.3M121.5 13.4V42.6M122.5 11.5V44.5M123.5 12.6V43.4M124.5 16.6V39.4M125.5 16.9V39.1M126.5 12.4V43.6M127.5 8.5V47.5M128.5 13.1V42.9M129.5 8.7V47.3M130.5 11.4V44.6M131.5 14.4V41.6M132.5 18.7V37.3M133.5 10.1V45.9M134.5 12.4V43.6M135.5 7.8V48.2M136.5 13.2V42.8M137.5 9.2V46.8M138.5 16.1V39.9M139.5 15.2V40.8M140.5 11.8V44.2M141.5 18.5V37.5M142.5 11.6V44.4M143.5 8.9V47.1M144.5 12.7V43.3M145.5 16.3V39.7M146.5 13.9V42.1M147.5 17.3V38.7M148.5 19.2V36.8M149.5 11.8V44.2M150.5 14.7V41.3M151.5 19.3V36.7M152.5 17.5V38.5M153.5 13.8V42.2M154.5 17.7V38.3M155.5 18.6V37.4M156.5 8.2V47.8M157.5 16.5V39.5M158.5 23.2V32.8M159.5 16.9V39.1M160.5 22.3V33.7M161.5 21.1V34.9M162.5 13.1V42.9M163.5 16.0V40.0M164.5 17.2V38.8M165.5 11.0V45.0M166.5 13.6V42.4M167.5 17.4V38.6M168.5 11.1V44.9M169.5 10.4V45.6M170.5 15.7V40.3M171.5 19.1V36.9M172.5 8.6V47.4M173.5 17.2V38.8M174.5 18.3V37.7M175.5 10.8V45.2M176.5 16.0V40.0M177.5 11.9V44.1M178.5 4.4V51.6M179.5 12.2V43.8M180.5 17.8V38.2M181.5 8.1V47.9M182.5 12.0V44.0M183.5 16.0V40.0M184.5 16.4V39.6M185.5 14.7V41.3M186.5 18.8V37.2M187.5 19.4V36.6M188.5 13.8V42.2M189.5 17.9V38.1M190.5 23.5V32.5M191.5 10.1V45.9M192.5 14.8V41.2M193.5 17.3V38.7M194.5 14.0V42.0M195.5 13.7V42.3M196.5 15.8V40.2M197.5 10.6V45.4M198.5 17.1V38.9M199.5 21.1V34.9M200.5 9.0V47.0M201.5 9.3V46.7M202.5 14.3V41.7M203.5 12.8V43.2M204.5 12.9V43.1M205.5 16.3V39.7M206.5 18.5V37.5M207.5 9.9V46.1M208.5 15.6V40.4M209.5 20.1V35.9M210.5 9.5V46.5M211.5 12.1V43.9M212.5 15.3V40.7M213.5 4.4V51.6M214.5 14.6V41.4M215.5 22.4V33.6M216.5 12.0V44.0M217.5 13.7V42.3M218.5 17.0V39.0M219.5 19.5V36.5M220.5 9.4V46.6M221.5 17.1V38.9M222.5 18.3V37.7M223.5 8.8V47.2M224.5 13.4V42.6M225.5 15.1V40.9M226.5 9.8V46.2M227.5 11.6V44.4M228.5 15.6V40.4M229.5 12.1V43.9M230.5 15.0V41.0M231.5 16.9V39.1M232.5 9.9V46.1M233.5 11.5V44.5M234.5 17.4V38.6M235.5 15.4V40.6M236.5 10.2V45.8M237.5 15.8V40.2M238.5 19.2V36.8M239.5 8.9V47.1"/><path class="w-rms" d="M0.5 25.0V31.0M1.5 25.0V31.0M2.5 23.7V32.3M3.5 23.5V32.5M4.5 25.0V31.0M5.5 26.4V29.6M6.5 23.1V32.9M7.5 24.3V31.7M8.5 26.0V30.0M9.5 23.5V32.5M10.5 26.4V29.6M11.5 23.9V32.1M12.5 23.7V32.3M13.5 23.1V32.9M14.5 24.1V31.9M15.5 22.3V33.7M16.5 24.6V31.4M17.5 26.2V29.8M18.5 23.7V32.3M19.5 23.9V32.1M20.5 24.3V31.7M21.5 23.5V32.5M22.5 22.1V33.9M23.5 25.1V30.9M24.5 22.1V33.9M25.5 23.6V32.4M26.5 24.1V31.9M27.5 24.2V31.8M28.5 22.0V34.0M29.5 23.7V32.3M30.5 25.1V30.9M31.5 23.5V32.5M32.5 23.6V32.4M33.5 24.9V31.1M34.5 22.0V34.0M35.5 21.8V34.2M36.5 26.5V29.5M37.5 25.0V31.0M38.5 22.1V33.9M39.5 24.4V31.6M40.5 25.0V31.0M41.5 22.9V33.1M42.5 24.7V31.3M43.5 25.6V30.4M44.5 21.4V34.6M45.5 23.2V32.8M46.5 23.6V32.4M47.5 22.2V33.8M48.5 23.4V32.6M49.5 21.9V34.1M50.5 23.4V32.6M51.5 23.2V32.8M52.5 24.9V31.1M53.5 23.7V32.3M54.5 23.0V33.0M55.5 24.3V31.7M56.5 21.9V34.1M57.5 22.8V33.2M58.5 23.4V32.6M59.5 24.6V31.4M60.5 21.6V34.4M61.5 22.9V33.1M62.5 23.0V33.0M63.5 22.0V34.0M64.5 22.1V33.9M65.5 22.7V33.3M66.5 21.6V34.4M67.5 21.7V34.3M68.5 22.3V33.7M69.5 24.0V32.0M70.5 24.0V32.0M71.5 24.7V31.3M72.5 24.7V31.3M73.5 23.9V32.1M74.5 24.6V31.4M75.5 23.2V32.8M76.5 23.1V32.9M77.5 24.0V32.0M78.5 25.6V30.4M79.5 24.3V31.7M80.5 25.4V30.6M81.5 25.7V30.3M82.5 24.0V32.0M83.5 23.0V33.0M84.5 24.1V31.9M85.5 25.5V30.5M86.5 22.0V34.0M87.5 25.0V31.0M88.5 25.7V30.3M89.5 20.9V35.1M90.5 21.5V34.5M91.5 23.2V32.8M92.5 22.0V34.0M93.5 22.6V33.4M94.5 24.3V31.7M95.5 22.9V33.1M96.5 23.2V32.8M97.5 25.4V30.6M98.5 22.1V33.9M99.5 21.3V34.7M100.5 25.6V30.4M101.5 23.3V32.7M102.5 23.4V32.6M103.5 23.7V32.3M104.5 24.7V31.3M105.5 20.7V35.3M106.5 22.2V33.8M107.5 23.2V32.8M108.5 23.0V33.0M109.5 23.3V32.7M110.5 23.5V32.5M111.5 21.6V34.4M112.5 23.4V32.6M113.5 24.4V31.6M114.5 23.5V32.5M115.5 23.2V32.8M116.5 23.7V32.3M117.5 22.4V33.6M118.5 21.7V34.3M119.5 23.7V32.3M120.5 22.0V34.0M121.5 22.0V34.0M122.5 22.3V33.7M123.5 22.7V33.3M124.5 22.9V33.1M125.5 24.6V31.4M126.5 21.8V34.2M127.5 21.4V34.6M128.5 22.0V34.0M129.5 22.7V33.3M130.5 22.6V33.4M131.5 22.7V33.3M132.5 24.0V32.0M133.5 23.0V33.0M134.5 21.6V34.4M135.5 22.1V33.9M136.5 23.0V33.0M137.5 20.6V35.4M138.5 23.4V32.6M139.5 22.9V33.1M140.5 23.7V32.3M141.5 24.7V31.3M142.5 23.9V32.1M143.5 22.0V34.0M144.5 23.1V32.9M145.5 24.0V32.0M146.5 23.8V32.2M147.5 23.7V32.3M148.5 24.9V31.1M149.5 23.5V32.5M150.5 22.1V33.9M151.5 25.2V30.8M152.5 25.0V31.0M153.5 23.4V32.6M154.5 24.1V31.9M155.5 25.5V30.5M156.5 21.4V34.6M157.5 24.8V31.2M158.5 26.4V29.6M159.5 24.3V31.7M160.5 25.2V30.8M161.5 25.7V30.3M162.5 21.0V35.0M163.5 23.6V32.4M164.5 24.1V31.9M165.5 21.7V34.3M166.5 23.0V33.0M167.5 23.9V32.1M168.5 23.0V33.0M169.5 21.8V34.2M170.5 23.9V32.1M171.5 25.3V30.7M172.5 21.8V34.2M173.5 23.0V33.0M174.5 24.2V31.8M175.5 21.3V34.7M176.5 23.9V32.1M177.5 21.8V34.2M178.5 20.6V35.4M179.5 22.2V33.8M180.5 24.3V31.7M181.5 22.7V33.3M182.5 22.8V33.2M183.5 24.5V31.5M184.5 24.2V31.8M185.5 23.0V33.0M186.5 24.0V32.0M187.5 24.8V31.2M188.5 21.8V34.2M189.5 24.6V31.4M190.5 26.0V30.0M191.5 22.1V33.9M192.5 23.0V33.0M193.5 23.8V32.2M194.5 23.2V32.8M195.5 22.5V33.5M196.5 23.2V32.8M197.5 23.6V32.4M198.5 24.2V31.8M199.5 25.4V30.6M200.5 22.4V33.6M201.5 20.2V35.8M202.5 24.1V31.9M203.5 23.2V32.8M204.5 21.9V34.1M205.5 23.4V32.6M206.5 25.4V30.6M207.5 21.9V34.1M208.5 23.9V32.1M209.5 26.2V29.8M210.5 22.2V33.8M211.5 22.2V33.8M212.5 23.3V32.7M213.5 21.8V34.2M214.5 23.4V32.6M215.5 26.3V29.7M216.5 22.0V34.0M217.5 23.0V33.0M218.5 23.7V32.3M219.5 24.9V31.1M220.5 21.3V34.7M221.5 23.7V32.3M222.5 25.7V30.3M223.5 21.8V34.2M224.5 22.1V33.9M225.5 23.0V33.0M226.5 21.8V34.2M227.5 22.0V34.0M228.5 24.9V31.1M229.5 23.1V32.9M230.5 22.8V33.2M231.5 23.9V32.1M232.5 24.2V31.8M233.5 20.9V35.1M234.5 23.1V32.9M235.5 23.9V32.1M236.5 21.7V34.3M237.5 22.7V33.3M238.5 25.4V30.6M239.5 21.6V34.4"/></svg>
+        <div class="wave-axis" aria-hidden="true"><span>0:00</span><span>0:10</span><span>0:20</span><span>0:30</span></div>
+        <dl class="specs"><div><dt>Codec</dt><dd>AAC</dd></div><div><dt>Rate</dt><dd>44.1 kHz</dd></div><div><dt>Channels</dt><dd>2</dd></div><div><dt>Length</dt><dd>30.0 s</dd></div></dl>
+      </figure>
+      <figure class="readout tuner">
+        <figcaption><span>Open strings</span><span>4-string bass, standard tuning</span></figcaption>
+        <ol class="strings"><li><span class="t-note">E1</span><span class="t-hz">41.20<small>Hz</small></span><span class="t-midi">MIDI 28</span><span class="t-bar" aria-hidden="true"><i style="--x:3.23%"></i></span></li><li><span class="t-note">A1</span><span class="t-hz">55.00<small>Hz</small></span><span class="t-midi">MIDI 33</span><span class="t-bar" aria-hidden="true"><i style="--x:34.75%"></i></span></li><li><span class="t-note">D2</span><span class="t-hz">73.42<small>Hz</small></span><span class="t-midi">MIDI 38</span><span class="t-bar" aria-hidden="true"><i style="--x:66.28%"></i></span></li><li><span class="t-note">G2</span><span class="t-hz">98.00<small>Hz</small></span><span class="t-midi">MIDI 43</span><span class="t-bar" aria-hidden="true"><i style="--x:97.80%"></i></span></li></ol>
+        <div class="t-scale" aria-hidden="true"><span style="--x:0.00%">40</span><span style="--x:24.35%">50</span><span style="--x:44.25%">60</span><span style="--x:61.07%">70</span><span style="--x:75.65%">80</span><span style="--x:100.00%">100</span></div>
+      </figure>
+    </div>
+    <footer><span>&copy; 2026 Jake Horvitz</span><span>Built with Claude Code. Updated November 2026.</span></footer>
   </div>
-  <footer><span>&copy; 2026 Jake Horvitz</span><span>Built with Claude Code. Updated November 2026.</span></footer>
 </div></section>
 </main>
 <div class="project-library wrap"><details class="project-source" id="p-academic"><summary>Academic Master</summary><article class="proj" id="detail-academic">

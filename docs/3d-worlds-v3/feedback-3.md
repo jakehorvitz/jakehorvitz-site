@@ -1,0 +1,40 @@
+# Rooms v3: owner walkthrough notes, round 3
+
+Jake left one note per screenshot. His words are kept verbatim below; the lines under each say what changed. Screenshots after the change, at 1440x900 and 390x844: `~/projects/_scratch/portfolio-v4-shots/` (`NN-<scene>.jpg`, `NN-<scene>-phone.jpg`, `stage-scattered.jpg`, `stage-scattered-early.jpg`, `stage-pointer.jpg`, `album-playing.jpg`, `sheet.jpg`, `sheet-phone.jpg`).
+
+accept-v3 is a proposed check; the owner has not approved it yet.
+
+Scene order now: loader, stage, agents, wall, room-academic, room-pipeline, room-songsheet, room-vfx, room-claudex, album, contact (`window.__site.scenes`, nav readout `NN / 10`).
+
+1. **Opening** (headline "I build the tools you need and run the operations behind them.", red-bass photo, 3D bass, E/A/D/G + "Sound off"): "should be smt liek scroll down also get rid of that guitar and have this be particles"
+   - The 3D bass is gone from `js/world-renderer.js` (model, strings, picking), and the fretboard, E/A/D/G keys, "Sound off" and the note readout are gone from the page and from `js/worlds.js`.
+   - The red-bass photo (`assets/img/campaign/bass.jpg`) is now a live particle field (`js/particles.js`, vendored three.js, its own canvas). Each point takes its place and colour from the photo's pixels, cropped exactly like the `<img>` (cover, same object-position), on the photo's own dark ground, so it reads as him with the bass. Points drift slightly, give way to the pointer, and blow apart upward and outward as you scroll toward the agents room, opening onto the stage backdrop. About 48k points are drawn at 1440x900 (near-black pixels are left as darkness).
+   - Built after first paint (first interactive 503 ms in accept-v3). The `<img>` stays in the DOM and is what phones (under 900 px), reduced motion and no-WebGL get.
+   - A "Scroll" cue with a running hairline sits at the bottom centre of the opening and fades once you scroll; it links to the agents room.
+2. **JARVIS project room**: "get rid of this we aready have one jarvis,"
+   - The `room-jarvis` section and its backdrop files are removed. JARVIS stays in the agents room and as item 05 on the 13-project wall with its detail dialog.
+3. **Album room**: "Have it be like a ful band of me and Im playing each instrument on the album these were refrences for you to animate me have me play no promises"
+   - The cut-out collage (`.band` / `.player` buttons, spotlight code in `js/rooms.js`, `assets/img/music/cut/`) is removed.
+   - The supplied band picture (`assets/img/album/band.jpg` / `band.mp4`: upright bass, drums, electric bass, guitar) is the room's main picture, about 1040x585 at 1440x900, feathered into the red stage behind it, captioned "Generated from my photos".
+   - One control, "Play No Promises" (`js/music.js`): it starts the 30-second preview (`assets/audio/no-promises-preview.m4a`) and the band loop together; pressing again pauses both; at the end of the preview the band stops, returns to the still and the control resets. Before play the band is the still poster. While playing, the "No Promises" row is highlighted and elapsed time shows ("0:02 / 0:30").
+   - A WebAudio AnalyserNode on the audio element draws a 72-band spectrum as hairlines under the stage, and the stage light follows the RMS level.
+   - Never autoplays; pauses when the room scrolls out of view or the tab is hidden. Phones and reduced motion get the poster plus audio, no `.mp4`.
+   - Album copy, four tracks, cover and both listen links unchanged. The four real photos stay as a small strip labelled "The real photos".
+4. **"How I build" room**: "get rid of this"
+   - The `how` section, its backdrop files and the "How I build" nav link are removed. The Horvitz Pipeline stays on the wall and in its own room.
+5. **Campus room**: "this needs some type of image from linkedin or get rid of it"
+   - His LinkedIn has no usable photos (checked by the coordinator: no posts or photos, only 100 px company logos), so the room is removed: the `campus` section, its backdrop files, `assets/img/campus/event.jpg`, `photos.json` and the photo loader in `js/worlds.js`.
+6. **Contact room**: "do some different shit here with me related to usic, also make it look les vibe codey and more techy"
+   - New near-black, cool ground (`assets/backdrops/contact.jpg`, generated locally; `contact.mp4` is an unplayed still-frame placeholder like `agents.mp4`/`wall.mp4`).
+   - Left: a tall frame with his real upright-bass photo brought to life (`assets/img/music/upright-loop.mp4`, poster `upright-loop.jpg`; video on desktop only), with crop marks, measured edges (976 px x 2402 px, the poster's real size) and the caption "Upright bass. My photo, animated."
+   - Right, on a strict grid with hairline rules: his existing sentence, the UCSB line, the email as the one large link, LinkedIn and GitHub as small links.
+   - Under it, two readouts built from real data: the waveform of the No Promises preview (peak and RMS from the audio file itself, precomputed by `scripts/build-peaks.py` into `assets/audio/no-promises-peaks.json` and inlined as SVG; AAC, 44.1 kHz, 2 channels, 30.0 s from ffprobe) and the open strings of a 4-string bass (E1 41.20 Hz, A1 55.00, D2 73.42, G2 98.00, with MIDI numbers) on a log-frequency scale. The existing footer closes the room.
+   - No centred headline, no glow, no glass cards, no blobs.
+
+Also changed because rooms were removed: scene tables in `index.html` / `js/worlds.js` / `js/rooms.js` / `js/world-renderer.js`, nav link mapping by scene name, phone nav, reduced-motion path (particles and music videos stop in reading mode). Nav jumps now land on the room itself (`scroll-margin-top`); before, they stopped 84 px short, inside the previous room.
+
+## Checks
+
+- `scripts/accept-v3.sh` / `scripts/accept-v3.mjs`: a copy of the pinned v2 check with only the note-forced changes, listed at the top of the `.mjs`. Result: `evidence/accept-v3.log`.
+- The pinned `scripts/accept-v2.sh` was run once, unedited (hashes still match `docs/3d-worlds-v2/approved-hashes.txt`). Result and failure attribution: `evidence/accept-v2-pinned.log`, `evidence/accept-v2-failures.md`.
+- Controls exercised outside the check (all 13 wall dialogs, nav links, scroll cue): `evidence/exercise-controls.log`.

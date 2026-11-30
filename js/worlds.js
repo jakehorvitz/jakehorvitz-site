@@ -19,7 +19,10 @@ let graphics = null, offsets = [], pendingFrame = 0, progress = 0;
 let activeSource = null, opener = null, selectedScreen = null, screenHome = null;
 let screenNext = null, flight = null, readingMode = root.classList.contains('static-mode');
 let bootFinished = false;
-let rooms = null, atmosFixed = false;
+let rooms = null, music = null, particles = null, atmosFixed = false;
+const LAST = sections.length - 1;
+// Which nav link a scene belongs to.
+const NAV = { stage: 'top', agents: 'agents', wall: 'projects', album: 'album', contact: 'contact' };
 // Desktop rooms share one fixed backdrop stack that crossfades; on phones each room keeps its own
 // sticky backdrop so text never sits over the neighbouring room's picture.
 function placeAtmospheres() {
@@ -50,9 +53,11 @@ function update() {
   progress = Math.min(sections.length - 1, index + fraction);
   site.scene = y + innerHeight >= root.scrollHeight - 3 ? sections.length - 1 : index;
   root.dataset.at = site.scene;
-  $('.scene-readout').textContent = `${String(site.scene).padStart(2, '0')} / 13`;
+  $('.scene-readout').textContent = `${String(site.scene).padStart(2, '0')} / ${LAST}`;
+  root.classList.toggle('is-scrolled', y > 40);
   $('.journey-progress span').style.transform = `scaleX(${y / Math.max(1, root.scrollHeight - innerHeight)})`;
-  const navID = ['top','top','agents','projects','projects','projects','projects','projects','projects','projects','album','how','now','contact'][site.scene];
+  const name = site.scenes[site.scene] || 'stage';
+  const navID = NAV[name] || (name.startsWith('room-') ? 'projects' : 'top');
   $$('.nav-links a').forEach(a => {
     if (a.hash === '#' + navID) a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');
@@ -320,77 +325,6 @@ document.addEventListener('click', event => {
   if (!revealed) target.scrollIntoView({ behavior: motion.matches || readingMode ? 'instant' : 'smooth', block: 'start' });
   history.pushState(null, '', link.hash);
 });
-function initBass() {
-  const notes = [28, 33, 38, 43];
-  const names = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
-  let context, volume, sound = false;
-  const toggle = $('.bass-sound');
-  toggle.disabled = !(window.AudioContext || window.webkitAudioContext);
-  if (toggle.disabled) toggle.setAttribute('aria-label', 'Sound unavailable in this browser');
-  $('.bass-read').removeAttribute('aria-hidden');
-  $('.bass-read').setAttribute('role', 'status');
-  const voices = new Map();
-  const frets = [0, 0, 0, 0];
-  function audio() {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return false;
-    context ??= new Audio();
-    if (!volume) { volume = context.createGain(); volume.gain.value = .16; volume.connect(context.destination); }
-    if (context.state === 'suspended') context.resume().catch(() => {});
-    return true;
-  }
-  function strike(string, fret = 0) {
-    graphics?.pluck(string, fret);
-    const midi = notes[string] + fret;
-    const frequency = 440 * 2 ** ((midi - 69) / 12);
-    $('.bass-read [data-note]').textContent = names[midi % 12] + (Math.floor(midi / 12) - 1);
-    $('.bass-read [data-hz]').textContent = `${frequency.toFixed(2)} Hz`;
-    const line = $(`[data-fret-string="${string}"]`);
-    line.classList.remove('is-plucked');
-    if (!motion.matches) { void line.offsetWidth; line.classList.add('is-plucked'); }
-    const instrument = $('.stage-instrument');
-    instrument.classList.add('is-playing'); clearTimeout(strike.timer);
-    strike.timer = setTimeout(() => instrument.classList.remove('is-playing'), 2600);
-    if (!sound || !context) return;
-    const old = voices.get(string);
-    if (old) { old.gain.gain.setTargetAtTime(0, context.currentTime, .02); old.osc.stop(context.currentTime + .1); }
-    const osc = context.createOscillator(), gain = context.createGain();
-    osc.type = 'triangle'; osc.frequency.value = frequency;
-    gain.gain.setValueAtTime(.001, context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(1, context.currentTime + .008);
-    gain.gain.exponentialRampToValueAtTime(.001, context.currentTime + 1.5);
-    osc.connect(gain); gain.connect(volume); osc.start(); osc.stop(context.currentTime + 1.6);
-    const voice = { osc, gain }; voices.set(string, voice);
-    osc.onended = () => { osc.disconnect(); gain.disconnect(); if (voices.get(string) === voice) voices.delete(string); };
-  }
-  toggle.addEventListener('click', () => {
-    try { sound = !sound && audio(); }
-    catch { sound = false; }
-    toggle.setAttribute('aria-pressed', String(sound));
-    toggle.textContent = sound ? 'Sound on' : 'Sound off';
-    if (sound) strike(0);
-    else voices.forEach(({ gain }) => gain.gain.setTargetAtTime(0, context.currentTime, .02));
-  });
-  $$('[data-string]').forEach(button => button.addEventListener('click', () => strike(Number(button.dataset.string))));
-  $$('[data-fret-string]').forEach(button => {
-    const string = Number(button.dataset.fretString);
-    button.addEventListener('click', event => {
-      // Keyboard produces an open note; a pointer chooses a position on the neck.
-      const rect = button.getBoundingClientRect();
-      const fret = event.detail === 0 ? frets[string] : Math.max(0, Math.min(12, Math.floor((event.clientX - rect.left) / rect.width * 13)));
-      frets[string] = fret;
-      strike(string, fret);
-    });
-    button.addEventListener('keydown', event => {
-      if (!['ArrowLeft','ArrowRight','Home'].includes(event.key)) return;
-      event.preventDefault();
-      frets[string] = event.key === 'Home' ? 0 : Math.max(0, Math.min(12, frets[string] + (event.key === 'ArrowRight' ? 1 : -1)));
-      strike(string, frets[string]);
-    });
-    button.addEventListener('pointerenter', event => { if (event.buttons && event.pointerType === 'mouse') strike(string, frets[string]); });
-  });
-}
-initBass();
 function watchImage(img) {
   function unavailable() {
     if (img.nextElementSibling?.classList.contains('image-unavailable')) return;
@@ -404,33 +338,6 @@ function watchImage(img) {
 }
 $$('img:not([data-backdrop])').forEach(watchImage);
 
-async function loadCampus() {
-  const wall = $('[data-campus-photos]');
-  try {
-    const response = await fetch('assets/img/campus/photos.json');
-    if (!response.ok) throw new Error('Campus photo manifest unavailable');
-    const photos = await response.json();
-    if (!Array.isArray(photos)) throw new Error('Campus photo manifest must be a list');
-    photos.forEach(photo => {
-      const value = typeof photo === 'string' ? { src: photo, alt: '' } : photo;
-      if (!value || typeof value.src !== 'string') return;
-      // Keep the optional photo wall entirely local, even with malformed manifest entries.
-      const path = value.src.startsWith('assets/img/campus/') ? value.src : 'assets/img/campus/' + value.src;
-      const url = new URL(path, location.href);
-      if (url.origin !== location.origin || !url.pathname.startsWith('/assets/img/campus/') || !/\.(jpe?g|png|webp|avif)$/i.test(url.pathname)) return;
-      const figure = document.createElement('figure');
-      const img = document.createElement('img'); img.dataset.photo = '';
-      img.src = url.href; img.alt = typeof value.alt === 'string' ? value.alt : '';
-      img.loading = 'lazy'; img.decoding = 'async';
-      watchImage(img); figure.append(img); wall.append(figure);
-    });
-    wall.hidden = !wall.children.length;
-  } catch {
-    wall.hidden = true;
-    $('[data-campus-status]').textContent = 'Campus photos unavailable.';
-  }
-}
-loadCampus();
 function staticMode() {
   readingMode = true;
   graphics?.dispose(); graphics = null;
@@ -445,6 +352,8 @@ function staticMode() {
   });
   $$('.room-shot').forEach(el => el.style.removeProperty('translate'));
   rooms?.still();
+  music?.still();
+  stopParticles();
   // Preserve GIF stillness as well as camera and video stillness in the fallback.
   for (const [animated, still] of [['invisible/vanish.gif','invisible/vanish-still.jpg'], ['album-particles/scene.gif','album-particles/scene-still.jpg']]) {
     $$(`img[src="assets/img/${animated}"]`).forEach(img => { img.src = `assets/img/${still}`; });
@@ -456,7 +365,27 @@ function ready() {
   clearTimeout(window.__worldSafety);
   bootFinished = true; site.ready = true; loader.hidden = true;
   measure(); openHash();
+  // The particle field is built after first paint; until then (and as the fallback) the photo shows.
+  setTimeout(syncParticles, 60);
 }
+/* ---------- opening: the red-bass photo as a particle field (desktop, motion allowed, WebGL) ---------- */
+site.particles = { live: false, count: 0, src: null };
+const particlesWanted = () => !!graphics && !readingMode && !motion.matches && innerWidth >= 900;
+let particlesLoading = false;
+function syncParticles() {
+  if (!particlesWanted()) { stopParticles(); return; }
+  if (particles || particlesLoading) return;
+  particlesLoading = true;
+  import('./particles.js').then(({ createParticles }) => {
+    particlesLoading = false;
+    if (!particlesWanted() || particles) return;
+    particles = createParticles({ figure: $('[data-stage-photo]'), img: $('[data-stage-photo] img'), section: sections[1],
+      onState: state => { site.particles = state; } });
+    particles.ready.catch(() => stopParticles());
+  }).catch(() => { particlesLoading = false; });
+}
+function stopParticles() { particles?.dispose(); particles = null; }
+addEventListener('resize', () => { if (bootFinished) syncParticles(); }, { passive: true });
 function loadImages(urls) {
   let complete = 0;
   return Promise.all(urls.map(url => new Promise(resolve => {
@@ -486,7 +415,7 @@ async function boot() {
       try {
         const { createWorld } = await import('./world-renderer.js');
         if (!readingMode) {
-          graphics = createWorld($('#world'), context);
+          graphics = createWorld($('#world'), context, LAST);
           site.webgl = true; root.classList.add('has-world');
           placeAtmospheres();
           configureVideos();
@@ -502,12 +431,9 @@ motion.addEventListener('change', event => {
   site.reducedMotion = event.matches;
   if (event.matches) { flight?.cancel(); staticMode(); }
 });
-// The 3D instrument and keyboard-accessible neck share the very same note handler.
-document.addEventListener('click', event => {
-  if (site.scene > 1 || dialog.open || event.target.closest('a,button,summary,dialog')) return;
-  const string = graphics?.pickBass(event.clientX, event.clientY);
-  if (string !== null && string !== undefined) $(`[data-string="${string}"]`).click();
-});
+import('./music.js').then(({ createMusic }) => {
+  music = createMusic({ motion, phone: matchMedia('(max-width: 899px)'), isLive: () => !!graphics && !readingMode });
+}).catch(() => {});
 import('./rooms.js').then(({ createRooms }) => {
   rooms = createRooms({ site, screens, dialog, motion, phone, isLive: () => !!graphics && !readingMode });
   rooms.tick(site.scene);

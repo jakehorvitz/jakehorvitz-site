@@ -1,5 +1,5 @@
-/* Room behaviour that is pure enhancement: the drifting screens on the wall,
-   the live effect wall in the VFX room and the spotlight on the album stage.
+/* Room behaviour that is pure enhancement: the drifting screens on the wall
+   and the live effect wall in the VFX room.
    Every room is complete and readable without any of this. */
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -200,43 +200,13 @@ export function createRooms({ site, screens, dialog, motion, phone, isLive }) {
   }
   if (vfxRoot) initVfx();
 
-  /* ---------- album: one stage, a spotlight per player ---------- */
-  const band = $('.band');
-  const players = $$('.player');
-  const picks = $$('.photo-pick');
-  let spotTimer = 0, spotHeld = false;
-  function spot(name) {
-    const player = players.find(p => p.dataset.player === name);
-    if (!player) return;
-    players.forEach(p => p.setAttribute('aria-pressed', String(p === player)));
-    picks.forEach(p => p.classList.toggle('is-on', p.dataset.pick === name));
-    band.style.setProperty('--lx', getComputedStyle(player).getPropertyValue('--px').trim() || '1250');
-  }
-  players.forEach(p => {
-    p.addEventListener('click', () => { spotHeld = true; spot(p.dataset.player); });
-    p.addEventListener('pointerenter', () => { spotHeld = true; spot(p.dataset.player); });
-    p.addEventListener('focus', () => { spotHeld = true; spot(p.dataset.player); });
-  });
-  picks.forEach(p => p.addEventListener('click', () => { spotHeld = true; spot(p.dataset.pick); }));
-  if (band) spot('red-bass');
-  function albumNear(on) {
-    if (on && live() && !spotTimer) {
-      const order = ['red-bass', 'drums', 'upright-stage', 'guitar', 'upright-bw'];
-      spotTimer = setInterval(() => {
-        if (spotHeld) return;
-        const now = players.find(p => p.getAttribute('aria-pressed') === 'true')?.dataset.player;
-        spot(order[(order.indexOf(now) + 1) % order.length]);
-      }, 3600);
-    } else if ((!on || !live()) && spotTimer) { clearInterval(spotTimer); spotTimer = 0; }
-  }
-
   return {
     tick(scene) {
-      const wallNear = scene >= 2 && scene <= 4 && live() && innerWidth >= 900 && !dialog.open;
+      const wall = site.scenes.indexOf('wall'), vfx = site.scenes.indexOf('room-vfx');
+      const wallNear = Math.abs(scene - wall) <= 1 && live() && innerWidth >= 900 && !dialog.open;
       if (wallNear) startParade(); else if (paradeOn && !dialog.open) stopParade();
-      vfxMedia(scene >= 7 && scene <= 9);
-      albumNear(scene >= 9 && scene <= 11);
+      vfxMedia(Math.abs(scene - vfx) <= 1);
     },
-    still() { stopParade(); vfxMedia(false); albumNear(false); },
+    still() { stopParade(); vfxMedia(false); },
   };
 }
