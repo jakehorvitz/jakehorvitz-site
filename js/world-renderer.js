@@ -112,8 +112,9 @@ export function createWorld(canvas, context) {
     });
     portals.forEach(gate => {
       const distance = value - gate.userData.index;
-      gate.visible = innerWidth >= 900 && distance > .45 && distance < 1.02;
-      gate.userData.material.opacity = gate.visible ? Math.sin((distance - .45) / .57 * Math.PI) * .22 : 0;
+      // The doorway only shows while the camera passes through it, never over a composed room.
+      gate.visible = innerWidth >= 900 && distance > .74 && distance < 1.02;
+      gate.userData.material.opacity = gate.visible ? Math.sin((distance - .74) / .28 * Math.PI) * .16 : 0;
     });
     renderer.render(world, camera);
     if (current !== target || stamp < ringUntil) frame = requestAnimationFrame(render);

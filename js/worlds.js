@@ -14,11 +14,27 @@ const atmospheres = $$('[data-atmosphere]');
 const homes = new Map(atmospheres.map(el => [el, el.parentElement]));
 const screens = new Map($$('[data-project-screen]').map(el => [el.dataset.projectScreen, el]));
 const videos = new Map();
-const agentThresholds = [.17, .43, .69];
+const agentThresholds = [.1, .3, .5];
 let graphics = null, offsets = [], pendingFrame = 0, progress = 0;
 let activeSource = null, opener = null, selectedScreen = null, screenHome = null;
 let screenNext = null, flight = null, readingMode = root.classList.contains('static-mode');
 let bootFinished = false;
+let rooms = null, atmosFixed = false;
+// Desktop rooms share one fixed backdrop stack that crossfades; on phones each room keeps its own
+// sticky backdrop so text never sits over the neighbouring room's picture.
+function placeAtmospheres() {
+  const fixed = !!graphics && !readingMode && innerWidth >= 900;
+  if (fixed === atmosFixed) return;
+  atmosFixed = fixed;
+  atmospheres.forEach(el => {
+    if (fixed) $('#atmosphere').append(el);
+    else {
+      homes.get(el).prepend(el);
+      el.style.removeProperty('opacity'); el.style.removeProperty('visibility');
+      $('[data-backdrop]', el)?.style.removeProperty('transform');
+    }
+  });
+}
 
 function measure() {
   offsets = sections.map(el => el.offsetTop);
@@ -48,25 +64,26 @@ function update() {
   if (graphics) {
     const current = Math.max(1, site.scene);
     const mix = index === 0 ? 0 : Math.max(0, Math.min(1, (fraction - .76) / .24));
-    atmospheres.forEach((el, i) => {
+    if (atmosFixed) atmospheres.forEach((el, i) => {
       const room = i + 1;
       const visible = room === current || room === current + 1;
       el.style.opacity = room === current ? '1' : room === current + 1 ? String(mix) : '0';
       el.style.visibility = visible ? 'visible' : 'hidden';
       const backdrop = $('[data-backdrop]', el);
-      backdrop.style.transform = `scale(${1.025 + (room === current ? fraction : 0) * .045})`;
-      $('.room-light', el).style.backgroundPosition = `${50 + fraction * 12}% 50%`;
+      // The alcoves room stays at rest so its agents stay standing in their doorways.
+      if (el.dataset.atmosphere !== 'agents') backdrop.style.transform = `scale(${1.025 + (room === current ? fraction : 0) * .045})`;
     });
-    const roomScreen = $('.room-screen', sections[index]);
-    if (roomScreen && innerWidth >= 900) roomScreen.style.translate = `0 ${(fraction - .5) * -24}px`;
+    const roomShot = $('.room-shot', sections[index]);
+    if (roomShot && innerWidth >= 900) roomShot.style.translate = `0 ${(fraction - .5) * -24}px`;
     updateVideos(current);
     // Scene 0 is the loading bookend; the first visible frame is already the stage.
     graphics.draw(Math.max(1, progress));
   }
+  rooms?.tick(site.scene);
 }
 function schedule() { if (!pendingFrame) pendingFrame = requestAnimationFrame(update); }
 addEventListener('scroll', schedule, { passive: true });
-addEventListener('resize', () => { configureVideos(); measure(); }, { passive: true });
+addEventListener('resize', () => { configureVideos(); if (graphics) placeAtmospheres(); measure(); }, { passive: true });
 new ResizeObserver(measure).observe($('#journey'));
 
 function configureVideos() {
@@ -86,6 +103,8 @@ function configureVideos() {
   if (videos.size) return;
   atmospheres.forEach(el => {
     const img = $('[data-backdrop]', el);
+    // Still-only rooms have no loop; never request a file that does not exist.
+    if (img.hasAttribute('data-still')) return;
     const video = document.createElement('video');
     video.dataset.backdrop = img.dataset.backdrop;
     video.poster = img.getAttribute('src');
@@ -196,7 +215,10 @@ function initCarousel(article) {
 }
 function preview(slug) {
   screens.forEach((screen, name) => screen.classList.toggle('is-preview', name === slug));
+  $$('[data-project]').forEach(a => a.classList.toggle('is-active', a.dataset.project === slug));
 }
+$('.work-list').addEventListener('pointerleave', () => { if (!dialog.open) preview(null); });
+$('.work-list').addEventListener('focusout', event => { if (!event.relatedTarget?.closest?.('.work-list') && !dialog.open) preview(null); });
 function openProject(slug, trigger) {
   const source = sources.get(slug);
   if (!source || dialog.open) return;
@@ -210,6 +232,7 @@ function openProject(slug, trigger) {
   const screen = screens.get(canonical);
   const start = screen?.getBoundingClientRect();
   if (screen) {
+    ['transform', 'opacity', 'z-index'].forEach(k => screen.style.removeProperty(k));
     selectedScreen = screen; screenHome = screen.parentElement; screenNext = screen.nextSibling;
     $('.detail-screen-slot', dialog).append(screen);
     screen.classList.add('is-front'); screen.removeAttribute('aria-hidden');
@@ -325,6 +348,9 @@ function initBass() {
     const line = $(`[data-fret-string="${string}"]`);
     line.classList.remove('is-plucked');
     if (!motion.matches) { void line.offsetWidth; line.classList.add('is-plucked'); }
+    const instrument = $('.stage-instrument');
+    instrument.classList.add('is-playing'); clearTimeout(strike.timer);
+    strike.timer = setTimeout(() => instrument.classList.remove('is-playing'), 2600);
     if (!sound || !context) return;
     const old = voices.get(string);
     if (old) { old.gain.gain.setTargetAtTime(0, context.currentTime, .02); old.osc.stop(context.currentTime + .1); }
@@ -411,12 +437,14 @@ function staticMode() {
   root.classList.remove('has-world'); root.classList.add('static-mode');
   site.webgl = false;
   configureVideos();
+  atmosFixed = false;
   atmospheres.forEach(el => {
     homes.get(el).prepend(el);
     el.style.removeProperty('opacity'); el.style.removeProperty('visibility');
     $('[data-backdrop]', el).style.removeProperty('transform');
   });
-  $$('.room-screen').forEach(el => el.style.removeProperty('translate'));
+  $$('.room-shot').forEach(el => el.style.removeProperty('translate'));
+  rooms?.still();
   // Preserve GIF stillness as well as camera and video stillness in the fallback.
   for (const [animated, still] of [['invisible/vanish.gif','invisible/vanish-still.jpg'], ['album-particles/scene.gif','album-particles/scene-still.jpg']]) {
     $$(`img[src="assets/img/${animated}"]`).forEach(img => { img.src = `assets/img/${still}`; });
@@ -460,7 +488,7 @@ async function boot() {
         if (!readingMode) {
           graphics = createWorld($('#world'), context);
           site.webgl = true; root.classList.add('has-world');
-          atmospheres.forEach(el => $('#atmosphere').append(el));
+          placeAtmospheres();
           configureVideos();
           $('#world').addEventListener('webglcontextlost', event => { event.preventDefault(); staticMode(); });
         }
@@ -480,4 +508,8 @@ document.addEventListener('click', event => {
   const string = graphics?.pickBass(event.clientX, event.clientY);
   if (string !== null && string !== undefined) $(`[data-string="${string}"]`).click();
 });
+import('./rooms.js').then(({ createRooms }) => {
+  rooms = createRooms({ site, screens, dialog, motion, phone, isLive: () => !!graphics && !readingMode });
+  rooms.tick(site.scene);
+}).catch(() => {});
 boot().catch(() => { staticMode(); if (!bootFinished) ready(); });

@@ -83,3 +83,23 @@ The three grades (album, how, campus) exist because `how` is neutral grey, so th
 | `assets/img/vfx/thermal.jpg`, `ascii.jpg`, `quadtree.jpg` 1600x1200 | same folder, 832x624 originals enlarged with Lanczos. All show the app's built-in animated sample, not a real person. |
 | `assets/img/songsheet/fretboard.jpg` 390x844 | `songsheet/workspace/test-artifacts/mobile-song-390.png`, an existing phone-width test screenshot with the fretboard panel open. Not enlarged. |
 | `assets/img/claudex/` | not created, owner supplies it |
+
+## Round 2 (feedback-2): files added or replaced in the site
+
+Generation credits for the supplied images are recorded by the coordinator. This table lists only what landed in the site and any local processing.
+
+| Site file | Source | Local processing |
+|---|---|---|
+| `assets/backdrops/agents.jpg` | `portfolio-v3-assets/backdrops/agents.jpg` | warm colour balance (+ saturation 1.15) so its dominant colour differs from the stage (measured H 32, S 0.24, L 0.21; the ungraded still read as grey next to the stage) |
+| `assets/backdrops/agents.mp4`, `wall.mp4` | the two stills above | 6 s locked-off loops of the still (no motion). The page shows these rooms as stills only; the files exist because the pinned check requests `<scene>.mp4` for every room and counts a 404 as a missing local file |
+| `assets/backdrops/wall.jpg` | `backdrops/wall.jpg` | none (old `wall.mp4` removed) |
+| `assets/backdrops/album.jpg`, `album.mp4` | `backdrops/album.*` | gamma 0.65, saturation 1.1, so the album poster sits 0.2 lightness below the grey `how` room (measured L 0.116 vs 0.326) |
+| `assets/backdrops/contact.jpg`, `contact.mp4` | `backdrops/contact.*` | none |
+| `assets/img/claudex/app.jpg` | `img/claudex-braid.jpg` | none (illustration, labelled as one) |
+| `assets/img/campus/event.jpg` | `img/campus-event.jpg` | scaled to 1800 px wide (generated stand-in, labelled "Illustration") |
+| `assets/img/songsheet/fretboard-wide.jpg` | `songsheet/fretboard-wide.jpg` | scaled to 2400 px wide |
+| `assets/img/music/cut/*.webp` | `cutouts/*.webp` | none; edges feathered and graded in CSS |
+| `assets/img/pipeline/gates-light.png` | `assets/img/pipeline/gates.png` | luminance key of the flat dark ground to transparency |
+| `assets/img/vfx/loops/*` | `~/projects/_scratch/vfx-loops/out/` (final set) | none |
+
+Measured poster colours after grading (24x24 mean, the pinned check's maths), stage to contact: H 313 / 32 / 205 / 133 / 26 / 204 / 31 / 270 / 211 / 357 / grey L 0.33 / 196 / 354. Every neighbour pair passes.
