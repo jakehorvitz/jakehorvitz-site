@@ -1,15 +1,24 @@
-/* Static HTML is the source of truth. Graphics and dialogs progressively enhance it. */
-const $ = (s, root = document) => root.querySelector(s);
-const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+/* The original HTML copy remains canonical. Motion progressively enhances the rooms. */
+const $ = (selector, parent = document) => parent.querySelector(selector);
+const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 const root = document.documentElement;
 const site = window.__site;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const phone = matchMedia('(max-width: 699px)');
 const sections = $$('#journey > [data-scene]');
 const loader = $('[data-loader]');
-const sources = new Map($$('.project-source').map(el => [el.id.slice(2), el]));
 const dialog = $('[data-project-detail]');
-let graphics = null, activeSource = null, opener = null, pendingFrame = 0;
-let offsets = [], progress = 0;
+const sources = new Map($$('.project-source').map(el => [el.id.slice(2), el]));
+sources.set('pipeline', sources.get('horvitz-pipeline'));
+const atmospheres = $$('[data-atmosphere]');
+const homes = new Map(atmospheres.map(el => [el, el.parentElement]));
+const screens = new Map($$('[data-project-screen]').map(el => [el.dataset.projectScreen, el]));
+const videos = new Map();
+const agentThresholds = [.17, .43, .69];
+let graphics = null, offsets = [], pendingFrame = 0, progress = 0;
+let activeSource = null, opener = null, selectedScreen = null, screenHome = null;
+let screenNext = null, flight = null, readingMode = root.classList.contains('static-mode');
+let bootFinished = false;
 
 function measure() {
   offsets = sections.map(el => el.offsetTop);
@@ -17,31 +26,96 @@ function measure() {
 }
 function update() {
   pendingFrame = 0;
-  const y = Math.max(0, window.scrollY);
+  const y = Math.max(0, scrollY);
   let index = 0;
   while (index < offsets.length - 1 && y >= offsets[index + 1]) index++;
-  const span = (offsets[index + 1] ?? document.documentElement.scrollHeight) - offsets[index];
+  const span = (offsets[index + 1] ?? root.scrollHeight) - offsets[index];
   const fraction = Math.max(0, Math.min(1, (y - offsets[index]) / Math.max(1, span)));
   progress = Math.min(sections.length - 1, index + fraction);
-  // At the bottom the finale is current even if the viewport is taller than its text.
   site.scene = y + innerHeight >= root.scrollHeight - 3 ? sections.length - 1 : index;
   root.dataset.at = site.scene;
-  $('.scene-readout').textContent = `${String(site.scene).padStart(2, '0')} / 07`;
+  $('.scene-readout').textContent = `${String(site.scene).padStart(2, '0')} / 13`;
   $('.journey-progress span').style.transform = `scaleX(${y / Math.max(1, root.scrollHeight - innerHeight)})`;
-  const navID = ['top','agents','projects','projects','album','how','now','contact'][site.scene];
+  const navID = ['top','top','agents','projects','projects','projects','projects','projects','projects','projects','album','how','now','contact'][site.scene];
   $$('.nav-links a').forEach(a => {
     if (a.hash === '#' + navID) a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');
   });
-  graphics?.draw(progress);
+  $$('[data-agent]').forEach((agent, i) => {
+    const arrived = readingMode || index > 2 || (index === 2 && fraction >= agentThresholds[i]);
+    agent.classList.toggle('is-in', arrived);
+  });
+  if (graphics) {
+    const current = Math.max(1, site.scene);
+    const mix = index === 0 ? 0 : Math.max(0, Math.min(1, (fraction - .76) / .24));
+    atmospheres.forEach((el, i) => {
+      const room = i + 1;
+      const visible = room === current || room === current + 1;
+      el.style.opacity = room === current ? '1' : room === current + 1 ? String(mix) : '0';
+      el.style.visibility = visible ? 'visible' : 'hidden';
+      const backdrop = $('[data-backdrop]', el);
+      backdrop.style.transform = `scale(${1.025 + (room === current ? fraction : 0) * .045})`;
+      $('.room-light', el).style.backgroundPosition = `${50 + fraction * 12}% 50%`;
+    });
+    const roomScreen = $('.room-screen', sections[index]);
+    if (roomScreen && innerWidth >= 900) roomScreen.style.translate = `0 ${(fraction - .5) * -24}px`;
+    updateVideos(current);
+    // Scene 0 is the loading bookend; the first visible frame is already the stage.
+    graphics.draw(Math.max(1, progress));
+  }
 }
-function schedule() {
-  if (!pendingFrame) pendingFrame = requestAnimationFrame(update);
-}
+function schedule() { if (!pendingFrame) pendingFrame = requestAnimationFrame(update); }
 addEventListener('scroll', schedule, { passive: true });
-addEventListener('resize', measure, { passive: true });
+addEventListener('resize', () => { configureVideos(); measure(); }, { passive: true });
 new ResizeObserver(measure).observe($('#journey'));
 
+function configureVideos() {
+  const eligible = !!graphics && !readingMode && !motion.matches && !phone.matches;
+  if (!eligible) {
+    videos.forEach(video => {
+      video.pause();
+      const img = document.createElement('img');
+      img.dataset.backdrop = video.dataset.backdrop;
+      img.src = video.poster; img.alt = ''; img.width = 1920; img.height = 1080;
+      video.replaceWith(img);
+      video.removeAttribute('src'); video.load();
+    });
+    videos.clear();
+    return;
+  }
+  if (videos.size) return;
+  atmospheres.forEach(el => {
+    const img = $('[data-backdrop]', el);
+    const video = document.createElement('video');
+    video.dataset.backdrop = img.dataset.backdrop;
+    video.poster = img.getAttribute('src');
+    video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
+    video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+    video.preload = 'none'; video.setAttribute('aria-hidden', 'true');
+    video.addEventListener('error', () => {
+      // The real supplied still remains the fallback if a codec or file fails.
+      video.pause(); video.classList.add('video-unavailable');
+    });
+    img.replaceWith(video); videos.set(video.dataset.backdrop, video);
+  });
+}
+function updateVideos(index) {
+  videos.forEach((video, name) => {
+    const number = site.scenes.indexOf(name);
+    const needed = number === index || number === index + 1;
+    if (needed && !video.hasAttribute('src') && !video.classList.contains('video-unavailable')) {
+      video.preload = 'auto'; video.src = `assets/backdrops/${name}.mp4`;
+    }
+    if (number === index && !document.hidden && !video.classList.contains('video-unavailable')) {
+      if (video.paused) video.play().catch(() => {});
+    } else video.pause();
+  });
+}
+phone.addEventListener('change', () => { configureVideos(); schedule(); });
+document.addEventListener('visibilitychange', () => {
+  videos.forEach(video => video.pause());
+  if (!document.hidden) schedule();
+});
 function initCarousel(article) {
   if (article.dataset.carouselReady) return;
   article.dataset.carouselReady = 'true';
@@ -120,19 +194,38 @@ function initCarousel(article) {
     show(0);
   });
 }
+function preview(slug) {
+  screens.forEach((screen, name) => screen.classList.toggle('is-preview', name === slug));
+}
 function openProject(slug, trigger) {
   const source = sources.get(slug);
   if (!source || dialog.open) return;
   activeSource = source;
-  opener = trigger || $(`[data-project="${slug}"]`);
+  const canonical = slug === 'horvitz-pipeline' ? 'pipeline' : slug;
+  opener = trigger || $(`[data-project="${canonical}"]`);
   const article = $('.proj', source);
   initCarousel(article);
-  const heading = $('h3', article);
-  heading.id = 'project-dialog-title';
+  $('h3', article).id = 'project-dialog-title';
   $('.detail-content', dialog).append(article);
+  const screen = screens.get(canonical);
+  const start = screen?.getBoundingClientRect();
+  if (screen) {
+    selectedScreen = screen; screenHome = screen.parentElement; screenNext = screen.nextSibling;
+    $('.detail-screen-slot', dialog).append(screen);
+    screen.classList.add('is-front'); screen.removeAttribute('aria-hidden');
+    $$('img', screen).forEach(img => { img.loading = 'eager'; });
+  }
   root.style.overflow = 'hidden';
-  dialog.showModal();
-  dialog.scrollTop = 0;
+  dialog.showModal(); dialog.scrollTop = 0;
+  if (screen && start?.width && start?.height && innerWidth >= 900 && !motion.matches && !readingMode) {
+    const end = screen.getBoundingClientRect();
+    const dx = start.left + start.width / 2 - end.left - end.width / 2;
+    const dy = start.top + start.height / 2 - end.top - end.height / 2;
+    flight = screen.animate([
+      { transform: `translate(${dx}px,${dy}px) scale(${start.width / end.width}) rotateY(-22deg) rotateZ(3deg)` },
+      { transform: 'translate(0,0) scale(1) rotateY(0) rotateZ(0)' }
+    ], { duration: 950, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
   $('[data-close-detail]').focus({ preventScroll: true });
 }
 function closeProject() { if (dialog.open) dialog.close(); }
@@ -144,36 +237,54 @@ dialog.addEventListener('click', event => {
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeProject();
 });
 dialog.addEventListener('close', () => {
+  flight?.cancel(); flight = null;
   if (activeSource) {
     const article = $('.proj', dialog);
     $('h3', article)?.removeAttribute('id');
     activeSource.append(article);
   }
-  activeSource = null;
+  if (selectedScreen) {
+    selectedScreen.classList.remove('is-front'); selectedScreen.setAttribute('aria-hidden', 'true');
+    screenHome.insertBefore(selectedScreen, screenNext);
+  }
+  selectedScreen = screenHome = screenNext = activeSource = null;
   root.style.overflow = '';
-  opener?.focus({ preventScroll: true });
-  opener = null;
+  opener?.focus({ preventScroll: true }); opener = null;
   measure();
 });
-$$('[data-project], [data-open-project]').forEach(control => {
+$$('[data-project], [data-room-open]').forEach(control => {
   control.addEventListener('click', event => {
-    event.preventDefault();
-    openProject(control.dataset.project || control.dataset.openProject, control);
+    event.preventDefault(); openProject(control.dataset.project || control.dataset.roomOpen, control);
   });
+  if (control.hasAttribute('data-project')) {
+    control.addEventListener('pointerenter', () => preview(control.dataset.project));
+    control.addEventListener('focus', () => preview(control.dataset.project));
+  }
 });
-// The native details remain the complete no-JavaScript reading path.
+// Native details remain the complete reading path if the enhancement cannot boot.
 $('.project-library').hidden = true;
 function openHash() {
   const slug = location.hash.startsWith('#p-') ? location.hash.slice(3) : null;
   if (slug && sources.has(slug)) {
-    $('#gallery').scrollIntoView();
-    openProject(slug);
+    $('#projects').scrollIntoView(); openProject(slug);
   }
+  const agent = $(`[data-agent][id="${location.hash.slice(1).replace(/[^a-z-]/g, '')}"]`);
+  if (agent) revealAgent(agent);
+}
+function revealAgent(agent) {
+  if (!graphics || innerWidth < 900) return false;
+  const index = $$('[data-agent]').indexOf(agent);
+  if (index < 0) return false;
+  // A portrait link lands after that agent's reveal instead of on hidden content.
+  scrollTo({ top: offsets[2] + (offsets[3] - offsets[2]) * (agentThresholds[index] + .04), behavior: 'instant' });
+  update();
+  return true;
 }
 addEventListener('hashchange', openHash);
+addEventListener('popstate', openHash);
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
-  if (!link || link.dataset.project || link.dataset.openProject || event.defaultPrevented) return;
+  if (!link || link.dataset.project || link.dataset.roomOpen || event.defaultPrevented) return;
   const target = document.getElementById(link.hash.slice(1));
   if (!target) return;
   event.preventDefault();
@@ -181,12 +292,11 @@ document.addEventListener('click', event => {
     target.tabIndex = -1;
     target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
   }
+  const revealed = target.hasAttribute('data-agent') && revealAgent(target);
   target.focus({ preventScroll: true });
-  target.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
+  if (!revealed) target.scrollIntoView({ behavior: motion.matches || readingMode ? 'instant' : 'smooth', block: 'start' });
   history.pushState(null, '', link.hash);
 });
-
-// Preserve the old bass break as a real, entirely local instrument. Sound is opt-in.
 function initBass() {
   const notes = [28, 33, 38, 43];
   const names = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
@@ -207,6 +317,7 @@ function initBass() {
     return true;
   }
   function strike(string, fret = 0) {
+    graphics?.pluck(string, fret);
     const midi = notes[string] + fret;
     const frequency = 440 * 2 ** ((midi - 69) / 12);
     $('.bass-read [data-note]').textContent = names[midi % 12] + (Math.floor(midi / 12) - 1);
@@ -254,7 +365,7 @@ function initBass() {
   });
 }
 initBass();
-$$('img').forEach(img => {
+function watchImage(img) {
   function unavailable() {
     if (img.nextElementSibling?.classList.contains('image-unavailable')) return;
     const message = document.createElement('p'); message.className = 'image-unavailable';
@@ -264,79 +375,109 @@ $$('img').forEach(img => {
   }
   img.addEventListener('error', unavailable);
   if (img.complete && img.currentSrc && !img.naturalWidth) unavailable();
-});
+}
+$$('img:not([data-backdrop])').forEach(watchImage);
 
+async function loadCampus() {
+  const wall = $('[data-campus-photos]');
+  try {
+    const response = await fetch('assets/img/campus/photos.json');
+    if (!response.ok) throw new Error('Campus photo manifest unavailable');
+    const photos = await response.json();
+    if (!Array.isArray(photos)) throw new Error('Campus photo manifest must be a list');
+    photos.forEach(photo => {
+      const value = typeof photo === 'string' ? { src: photo, alt: '' } : photo;
+      if (!value || typeof value.src !== 'string') return;
+      // Keep the optional photo wall entirely local, even with malformed manifest entries.
+      const path = value.src.startsWith('assets/img/campus/') ? value.src : 'assets/img/campus/' + value.src;
+      const url = new URL(path, location.href);
+      if (url.origin !== location.origin || !url.pathname.startsWith('/assets/img/campus/') || !/\.(jpe?g|png|webp|avif)$/i.test(url.pathname)) return;
+      const figure = document.createElement('figure');
+      const img = document.createElement('img'); img.dataset.photo = '';
+      img.src = url.href; img.alt = typeof value.alt === 'string' ? value.alt : '';
+      img.loading = 'lazy'; img.decoding = 'async';
+      watchImage(img); figure.append(img); wall.append(figure);
+    });
+    wall.hidden = !wall.children.length;
+  } catch {
+    wall.hidden = true;
+    $('[data-campus-status]').textContent = 'Campus photos unavailable.';
+  }
+}
+loadCampus();
 function staticMode() {
+  readingMode = true;
   graphics?.dispose(); graphics = null;
   root.classList.remove('has-world'); root.classList.add('static-mode');
   site.webgl = false;
+  configureVideos();
+  atmospheres.forEach(el => {
+    homes.get(el).prepend(el);
+    el.style.removeProperty('opacity'); el.style.removeProperty('visibility');
+    $('[data-backdrop]', el).style.removeProperty('transform');
+  });
+  $$('.room-screen').forEach(el => el.style.removeProperty('translate'));
+  // Preserve GIF stillness as well as camera and video stillness in the fallback.
+  for (const [animated, still] of [['invisible/vanish.gif','invisible/vanish-still.jpg'], ['album-particles/scene.gif','album-particles/scene-still.jpg']]) {
+    $$(`img[src="assets/img/${animated}"]`).forEach(img => { img.src = `assets/img/${still}`; });
+  }
   measure();
 }
 addEventListener('world-timeout', staticMode);
 function ready() {
   clearTimeout(window.__worldSafety);
-  site.ready = true;
-  loader.hidden = true;
-  measure();
-  openHash();
+  bootFinished = true; site.ready = true; loader.hidden = true;
+  measure(); openHash();
 }
 function loadImages(urls) {
   let complete = 0;
   return Promise.all(urls.map(url => new Promise(resolve => {
     const img = new Image();
-    img.onload = () => settle(img); img.onerror = () => settle(null);
-    function settle(value) {
+    img.onload = img.onerror = () => {
       complete++;
       const percentage = Math.round(complete / urls.length * 100);
       $('[data-load-bar]').style.width = `${percentage}%`;
       $('[data-load-value]').textContent = `${percentage}%`;
       $('.loader-track').setAttribute('aria-valuenow', String(percentage));
-      resolve([url, value]);
-    }
+      resolve();
+    };
     img.src = url;
-  }))).then(entries => new Map(entries));
+  })));
 }
 async function boot() {
   measure();
-  const start = performance.now();
-  const previews = $$('[data-project] > img').map(img => img.getAttribute('src'));
-  const urls = [...new Set(['assets/img/campaign/headshot-cut.webp', ...$$('.agent-face img').map(img => img.getAttribute('src')), ...previews,
-    'assets/img/strip/strip-west.jpg','assets/img/strip/strip-east.jpg','assets/img/album/cover.jpg'])];
-  const images = await loadImages(urls);
-  if (!motion.matches && !root.classList.contains('static-mode')) {
-    const canvas = $('#world');
+  const started = performance.now();
+  const initialAssets = ['assets/backdrops/stage.jpg','assets/img/music/red-bass.jpg',
+    ...$$('.agent-face img').map(img => img.getAttribute('src'))];
+  await loadImages([...new Set(initialAssets)]);
+  if (!motion.matches && !readingMode) {
     let context;
-    try { context = canvas.getContext('webgl2', { antialias: innerWidth > 760, alpha: false, powerPreference: 'high-performance' }); }
+    try { context = $('#world').getContext('webgl2', { antialias: innerWidth >= 700, alpha: true, powerPreference: 'default' }); }
     catch { context = null; }
     if (context) {
       try {
         const { createWorld } = await import('./world-renderer.js');
-        if (!root.classList.contains('static-mode')) {
-          graphics = createWorld(canvas, context, images);
-          site.webgl = true;
-          root.classList.add('has-world');
-          canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); staticMode(); });
+        if (!readingMode) {
+          graphics = createWorld($('#world'), context);
+          site.webgl = true; root.classList.add('has-world');
+          atmospheres.forEach(el => $('#atmosphere').append(el));
+          configureVideos();
+          $('#world').addEventListener('webglcontextlost', event => { event.preventDefault(); staticMode(); });
         }
       } catch { staticMode(); }
     } else staticMode();
   } else staticMode();
-  // Keep actual asset progress observable through the first document paint, including warm-cache visits.
-  if (document.readyState !== 'complete') await new Promise(resolve => addEventListener('load', resolve, { once: true }));
-  await new Promise(resolve => setTimeout(resolve, Math.max(100, 360 - (performance.now() - start))));
+  await new Promise(resolve => setTimeout(resolve, Math.max(0, 420 - (performance.now() - started))));
   ready();
 }
 motion.addEventListener('change', event => {
   site.reducedMotion = event.matches;
-  if (event.matches) staticMode();
-  // Keeping the static reading mode after a preference change avoids moving the reader.
+  if (event.matches) { flight?.cancel(); staticMode(); }
 });
+// The 3D instrument and keyboard-accessible neck share the very same note handler.
 document.addEventListener('click', event => {
-  if ((site.scene !== 2 && site.scene !== 3) || dialog.open || event.target.closest('a,button,summary,dialog')) return;
-  const slug = graphics?.pick(event.clientX, event.clientY);
-  if (slug) openProject(slug);
+  if (site.scene > 1 || dialog.open || event.target.closest('a,button,summary,dialog')) return;
+  const string = graphics?.pickBass(event.clientX, event.clientY);
+  if (string !== null && string !== undefined) $(`[data-string="${string}"]`).click();
 });
-document.addEventListener('pointermove', event => {
-  if ((site.scene !== 2 && site.scene !== 3) || dialog.open || event.target.closest('a,button,summary,dialog')) { document.body.style.cursor = ''; return; }
-  document.body.style.cursor = graphics?.pick(event.clientX, event.clientY) ? 'pointer' : '';
-}, { passive: true });
-boot().catch(() => { staticMode(); ready(); });
+boot().catch(() => { staticMode(); if (!bootFinished) ready(); });
