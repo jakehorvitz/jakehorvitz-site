@@ -36,8 +36,8 @@ export function createWorld(canvas, context) {
 
   // A red, four-string bass. Its notes come from the existing local Web Audio
   // instrument in worlds.js; fretting and strumming animate these same strings.
-  const bass = new THREE.Group(); bass.position.set(4.2, 1.6, -39);
-  bass.rotation.set(-.08, -.15, -.42); world.add(bass);
+  const bass = new THREE.Group(); bass.position.set(8.6, 0.3, -39);
+  bass.rotation.set(-.08, -.2, -.2); world.add(bass);
   const lacquer = new THREE.MeshStandardMaterial({ color: 0xb90820, metalness: .42, roughness: .23 });
   const wood = new THREE.MeshStandardMaterial({ color: 0xc8a36c, roughness: .6 });
   const rosewood = new THREE.MeshStandardMaterial({ color: 0x24130f, roughness: .65 });
@@ -105,7 +105,7 @@ export function createWorld(canvas, context) {
     fill.position.set(-3, 1, camera.position.z - 9);
     key.color.set(palettes[index]);
     bass.visible = innerWidth >= 900 && value >= .7 && value < 1.73;
-    bass.scale.setScalar(1 - THREE.MathUtils.smoothstep(fraction, .55, .73) * .9);
+    bass.scale.setScalar(.78 * (1 - THREE.MathUtils.smoothstep(fraction, .55, .73) * .9));
     strings.forEach((string, i) => {
       const elapsed = Math.max(0, (stamp - strikes[i]) / 1000);
       string.position.x = -.115 + i * .077 + Math.sin(elapsed * 85) * .035 * Math.exp(-elapsed * 5);
@@ -113,7 +113,7 @@ export function createWorld(canvas, context) {
     portals.forEach(gate => {
       const distance = value - gate.userData.index;
       gate.visible = innerWidth >= 900 && distance > .45 && distance < 1.02;
-      gate.userData.material.opacity = gate.visible ? Math.sin((distance - .45) / .57 * Math.PI) * .4 : 0;
+      gate.userData.material.opacity = gate.visible ? Math.sin((distance - .45) / .57 * Math.PI) * .22 : 0;
     });
     renderer.render(world, camera);
     if (current !== target || stamp < ringUntil) frame = requestAnimationFrame(render);

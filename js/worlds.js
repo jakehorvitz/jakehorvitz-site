@@ -224,7 +224,7 @@ function openProject(slug, trigger) {
     flight = screen.animate([
       { transform: `translate(${dx}px,${dy}px) scale(${start.width / end.width}) rotateY(-22deg) rotateZ(3deg)` },
       { transform: 'translate(0,0) scale(1) rotateY(0) rotateZ(0)' }
-    ], { duration: 950, easing: 'cubic-bezier(.16,1,.3,1)' });
+    ], { duration: 1250, easing: 'cubic-bezier(.16,1,.3,1)' });
   }
   $('[data-close-detail]').focus({ preventScroll: true });
 }
@@ -447,7 +447,7 @@ function loadImages(urls) {
 async function boot() {
   measure();
   const started = performance.now();
-  const initialAssets = ['assets/backdrops/stage.jpg','assets/img/music/red-bass.jpg',
+  const initialAssets = ['assets/backdrops/stage.jpg','assets/img/campaign/bass.jpg',
     ...$$('.agent-face img').map(img => img.getAttribute('src'))];
   await loadImages([...new Set(initialAssets)]);
   if (!motion.matches && !readingMode) {
