@@ -38,3 +38,9 @@ Also changed because rooms were removed: scene tables in `index.html` / `js/worl
 - `scripts/accept-v3.sh` / `scripts/accept-v3.mjs`: a copy of the pinned v2 check with only the note-forced changes, listed at the top of the `.mjs`. Result: `evidence/accept-v3.log`.
 - The pinned `scripts/accept-v2.sh` was run once, unedited (hashes still match `docs/3d-worlds-v2/approved-hashes.txt`). Result and failure attribution: `evidence/accept-v2-pinned.log`, `evidence/accept-v2-failures.md`.
 - Controls exercised outside the check (all 13 wall dialogs, nav links, scroll cue): `evidence/exercise-controls.log`.
+
+## Round 3b, 2026-12-01: band faces
+
+Owner note, verbatim, on a screenshot of the generated band stage: "these faces looked fucked they need to look as realistic as possible"
+
+Change: the generated one-stage band picture is replaced by his four real photos side by side (upright bass, red electric bass, drums, guitar), each animated from the real photo so the face is his own. The electric bass and guitar clips are pinned to the real photo at the first and last frame. Caption is now "My photos, animated". Same files (`assets/img/album/band.mp4`, `band.jpg`), same Play control. `accept-v3` caption text updated to match; it is still proposed, not approved.

@@ -231,7 +231,7 @@ h2{font-size:clamp(2.4rem,4vw,4.2rem)}h3{font-size:1.5rem;letter-spacing:-.02em}
 .project-room[data-room='claudex'] .room-copy p{color:#1c232d;margin:0;font-size:14px}
 .project-room[data-room='claudex'] .room-copy .act{margin:0}
 
-/* ================= album: the band, one stage, four of me ================= */
+/* ================= album: the band, four real photos of me, one per instrument ================= */
 .album{--room-accent:#ffd0c4}
 [data-atmosphere='album'] .room-shade{background:linear-gradient(90deg,#0d0304f5 0,#0d0304d9 22%,#0d030466 34%,#0d030400 46%),linear-gradient(0deg,#0d0304 0,#0d0304eb 20%,#0d030400 40%),linear-gradient(#0d0304e6 0,#0d030400 24%)}
 .band-stage{position:absolute;z-index:1;right:0;top:calc(50% + 14px);width:min(calc(100vw - 404px),calc((100svh - 176px) * 16 / 9));margin:0;transform:translateY(-50%)}

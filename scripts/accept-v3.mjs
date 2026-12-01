@@ -392,7 +392,7 @@ async function desktop(browser) {
     const label = (await btn.count()) ? norm(await btn.innerText()) : '';
     const poster = await page.evaluate(() => { const i = document.querySelector('[data-band-poster]'); return !!i && /assets\/img\/album\/band\.jpg/.test(i.currentSrc || i.src) && i.naturalWidth >= 1280; });
     const caption = lc(await sceneBlock(page, 'album').textContent());
-    check('8b band picture (poster) and one "Play No Promises" control; "Generated from my photos" and "The real photos" captions', label === 'Play No Promises' && poster && caption.includes('generated from my photos') && caption.includes('the real photos'), `label="${label}" poster=${poster}`);
+    check('8b band picture (poster) and one "Play No Promises" control; "My photos, animated" and "The real photos" captions', label === 'Play No Promises' && poster && caption.includes('my photos, animated') && caption.includes('the real photos'), `label="${label}" poster=${poster}`);
     const state = () => page.evaluate(() => { const a = document.querySelector('[data-preview]'); const v = document.querySelector('[data-band] video');
       const m = document.querySelector('[data-band-meter]'); let bars = 0;
       if (m) { const g = m.getContext('2d'); const d = g.getImageData(0, 0, m.width, Math.max(1, m.height - 4)).data; for (let i = 3; i < d.length; i += 4) if (d[i] > 40) bars++; }
@@ -546,7 +546,7 @@ async function phone(browser) {
 }
 
 async function noWebgl() {
-  const browser = await chromium.launch({ args: ['--disable-gpu', '--disable-3d-apis'] });
+  const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined, args: ['--disable-gpu', '--disable-3d-apis'] });
   const { ctx, page, errors, requests } = await open(browser);
   await group('10 no-webgl', async () => {
     await page.goto(URL);
@@ -562,7 +562,7 @@ async function noWebgl() {
 
 let browser;
 (async () => {
-  browser = await chromium.launch({ args: GL });
+  browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined, args: GL });
   await desktop(browser); await reduced(browser); await phone(browser);
   await browser.close(); browser = null;
   await noWebgl();
