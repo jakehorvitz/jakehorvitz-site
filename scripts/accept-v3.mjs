@@ -392,7 +392,7 @@ async function desktop(browser) {
     const label = (await btn.count()) ? norm(await btn.innerText()) : '';
     const poster = await page.evaluate(() => { const i = document.querySelector('[data-band-poster]'); return !!i && /assets\/img\/album\/band\.jpg/.test(i.currentSrc || i.src) && i.naturalWidth >= 1280; });
     const caption = lc(await sceneBlock(page, 'album').textContent());
-    check('8b band picture (poster) and one "Play No Promises" control; "My photos, animated" and "The real photos" captions', label === 'Play No Promises' && poster && caption.includes('my photos, animated') && caption.includes('the real photos'), `label="${label}" poster=${poster}`);
+    check('8b band picture (poster) and one "Play No Promises" control; "The real photos" caption', label === 'Play No Promises' && poster && caption.includes('the real photos'), `label="${label}" poster=${poster}`);
     const state = () => page.evaluate(() => { const a = document.querySelector('[data-preview]'); const v = document.querySelector('[data-band] video');
       const m = document.querySelector('[data-band-meter]'); let bars = 0;
       if (m) { const g = m.getContext('2d'); const d = g.getImageData(0, 0, m.width, Math.max(1, m.height - 4)).data; for (let i = 3; i < d.length; i += 4) if (d[i] > 40) bars++; }

@@ -44,3 +44,9 @@ Also changed because rooms were removed: scene tables in `index.html` / `js/worl
 Owner note, verbatim, on a screenshot of the generated band stage: "these faces looked fucked they need to look as realistic as possible"
 
 Change: the generated one-stage band picture is replaced by his four real photos side by side (upright bass, red electric bass, drums, guitar), each animated from the real photo so the face is his own. The electric bass and guitar clips are pinned to the real photo at the first and last frame. Caption is now "My photos, animated". Same files (`assets/img/album/band.mp4`, `band.jpg`), same Play control. `accept-v3` caption text updated to match; it is still proposed, not approved.
+
+## Round 3c, 2026-12-01
+
+Owner note, verbatim, on the contact room caption "Upright bass. My photo, animated.": "don't say my photo animated"
+
+Change: contact caption is now "Upright bass."; the same wording under the band ("My photos, animated") is removed too. accept-v3 no longer requires that caption.
