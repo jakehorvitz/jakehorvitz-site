@@ -50,3 +50,9 @@ Change: the generated one-stage band picture is replaced by his four real photos
 Owner note, verbatim, on the contact room caption "Upright bass. My photo, animated.": "don't say my photo animated"
 
 Change: contact caption is now "Upright bass."; the same wording under the band ("My photos, animated") is removed too. accept-v3 no longer requires that caption.
+
+## Round 3d, 2026-12-01: full upright bass
+
+Owner note, verbatim: "also can we get the full video involved or the full bass I mean make sure nothing is cut off". Asked how to get the full bass in, he chose "Rebuild the hidden part" (remove the saxophonist's side, model draws the covered part of the bass, re-animate, about 8 credits over the 150 cap).
+
+Change: `upright-stage.jpg` extended to the right with an outpaint (original pixels kept, right side of the bass body and the curtain behind it are generated), trimmed to 1150x2048 and re-animated. New `assets/img/music/upright-loop.mp4` / `.jpg`; contact frame and labels resized to match. The band strip uses the same full-bass clip and is now 2086:1080 so no panel is cropped to fit.
