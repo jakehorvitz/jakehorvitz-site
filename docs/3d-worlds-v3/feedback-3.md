@@ -108,3 +108,9 @@ Owner note, verbatim, on what replaces the particles: "make like a tool tansform
 Change: the opening figure is now `assets/img/opening/tools.mp4` over `tools.jpg`: a chrome wrench on a dark stage that turns into a red bass, a studio microphone and a laptop, looping silently on desktop when motion is allowed (still picture otherwise). The red-bass photo is no longer in the opening.
 
 Incomplete: the account ran out of credits after two of the four morph clips (wrench to bass, microphone to laptop). The other two changes (bass to microphone, laptop to wrench) are one-second dissolves, not morphs. My credit estimates were too low: image edits cost 3.5 to 4.75 each, not 2. Balance after this round: 4.86. accept-v3 (proposed): 92/92.
+
+## Round 3n, 2026-12-02: drummer looks at the drums; opening morphs finished
+
+Owner notes, verbatim: "can you make him look at the drums tbh"; on the still of him looking down: "perfect"; on the opening animation: "yes thats perfect"; after I said both jobs needed about 22 credits: "ok topped".
+
+Change: the drummer now looks down at his snare in the band still and clip (close-up redrawn, animated on its own, blended in as in round 3l). The opening loop has all four real morph clips (wrench, bass, microphone, laptop, wrench), 22.7 s, joined with quarter-second blends; the two dissolves are gone. Credits: 22 for the three clips, plus 3.5 for the drummer still. accept-v3: 92/92.
