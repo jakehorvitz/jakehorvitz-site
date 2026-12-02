@@ -65,11 +65,11 @@ h2{font-size:clamp(2.4rem,4vw,4.2rem)}h3{font-size:1.5rem;letter-spacing:-.02em}
 /* ================= 1 stage ================= */
 .hero{--room-accent:#ffc39a}
 [data-atmosphere='stage'] .room-shade{background:linear-gradient(90deg,#0b070dcc 0%,#0b070d80 30%,transparent 55%),linear-gradient(0deg,#0b070dcc,transparent 40%)}
-/* The whole band, edge to edge: scaled to the width so nobody is cropped, and faded into the dark floor the headline stands on. */
-.stage-photo{position:absolute;inset:0;z-index:0;margin:0}
-.stage-photo img,.stage-video{position:absolute;top:0;left:0;width:100%;height:auto;max-height:100%;aspect-ratio:1934/1080;object-fit:cover;object-position:50% 20%}
+/* The band stands on the right of the stage, feathered into it on the left, as the opening photo always was. */
+.stage-photo{position:absolute;top:0;bottom:0;right:0;left:30%;z-index:0;margin:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.stage-photo img,.stage-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:85% 30%}
 .stage-video{opacity:0;transition:opacity .35s}.stage-photo.is-moving .stage-video{opacity:1}
-.stage-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b070d 0%,#0b070df2 12%,#0b070d99 38%,#0b070d00 64%),linear-gradient(90deg,#0b070dcc 0,#0b070d00 44%)}
+.stage-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b070de6 0%,#0b070d00 32%)}
 .hero-inner{position:absolute;z-index:2;left:48px;bottom:56px;max-width:600px}
 .hero-title{font-size:clamp(2.8rem,4.6vw,5.4rem);font-weight:820;line-height:.95;letter-spacing:-.04em}
 .hl-line{display:block}
@@ -363,7 +363,7 @@ h2{font-size:clamp(2.4rem,4vw,4.2rem)}h3{font-size:1.5rem;letter-spacing:-.02em}
   .room-atmosphere .room-shade{background:linear-gradient(#0b090cb3,#0b090ce6)!important}
   :is(.has-world,.static-mode,.js) .scene>.room-atmosphere{position:sticky;top:0;height:100svh;margin-bottom:-100svh;inset:auto}
   /* stage */
-  .stage-photo{position:relative;inset:auto;order:-1;margin:0 -20px;aspect-ratio:1934/1080}
+  .stage-photo{position:relative;inset:auto;order:-1;margin:0 -20px;aspect-ratio:1934/1080;-webkit-mask-image:none;mask-image:none}
   .stage-photo::after{display:none}
   .hero .scene-pin{padding-top:56px}.hero-inner{margin-top:22px}
   .hero-title{font-size:clamp(2.4rem,11vw,3.6rem)}

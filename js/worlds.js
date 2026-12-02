@@ -364,6 +364,7 @@ function ready() {
   clearTimeout(window.__worldSafety);
   bootFinished = true; site.ready = true; loader.hidden = true;
   measure(); openHash();
+  music?.sync?.();
 }
 function loadImages(urls) {
   let complete = 0;

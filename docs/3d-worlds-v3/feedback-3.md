@@ -80,3 +80,9 @@ Change: the stage still was edited so only the guitarist's black tank top became
 Owner notes, verbatim: "drop the particles its on the first shit" and "also make them playable on a loop".
 
 Change: the particle effect is removed from the site (`js/particles.js` deleted); the album room shows the red-bass photo as a plain photo. The opening has its own "Play No Promises" button: the band is still until it is pressed, then the 30 s preview plays on a loop and the band plays along; pressing again pauses both. The album room's button drives the same audio, which now loops instead of stopping at 0:30. Scrolling away from both the opening and the album room pauses it. My reading of "them" = the band in the opening. accept-v3 (proposed, not approved) follows: 94/94.
+
+## Round 3i, 2026-12-02: original placement, band always playing
+
+Owner note, verbatim, on the edge-to-edge opening: "nah it looks like shit I like the placement of where the characters were and how it was set up in the particle version also they need to be playing like in the bottom version and shit". (He had seen the band as particles only because his browser had cached the pre-swap scripts; he does not want particles: "you see how these are particles I do not like that do not make them particles".)
+
+Change: the opening picture is back in the original frame (right 70% of the stage, feathered on the left, stage backdrop and microphone showing behind the headline), cropped toward the guitarist so he is not cut off. No particles. The band plays on a silent loop whenever the opening is on screen; "Play No Promises" adds the looping preview and pausing it leaves the band moving. accept-v3 (proposed) follows: 94/94.

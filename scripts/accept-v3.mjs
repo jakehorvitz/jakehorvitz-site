@@ -171,16 +171,16 @@ async function desktop(browser) {
     check('3 opening shows the one-stage band picture (assets/img/album/band.jpg)', shown.img, JSON.stringify(shown));
     await page.waitForTimeout(1200);
     const idle = await page.evaluate(() => ({ audio: document.querySelector('[data-preview]').paused && document.querySelector('[data-preview]').currentTime === 0, videos: [...document.querySelectorAll('[data-scene="stage"] video')].filter((v) => !v.paused).length, canvases: document.querySelectorAll('canvas[data-particles]').length }));
-    check('3 opening band is still and silent until Play; no particle field (round 3h)', idle.audio && idle.videos === 0 && idle.canvases === 0, JSON.stringify(idle));
+    check('3 opening band plays on a silent loop, no music until Play; no particle field (rounds 3h, 3i)', idle.audio && idle.videos === 1 && idle.canvases === 0, JSON.stringify(idle));
     const heroPlay = page.locator('[data-scene="stage"] [data-play]').first();
     const heroState = () => page.evaluate(() => { const a = document.querySelector('[data-preview]'); const v = document.querySelector('[data-scene="stage"] [data-stage-photo] video');
       return { t: a.currentTime, paused: a.paused, loop: a.loop, v: v ? { paused: v.paused, t: v.currentTime, muted: v.muted, loop: v.loop, src: v.currentSrc.split('/').pop() } : null, pressed: document.querySelector('[data-scene="stage"] [data-play]')?.getAttribute('aria-pressed') }; });
     await heroPlay.click(); await page.waitForTimeout(2800);
     const hOn = await heroState();
-    check('3 opening Play No Promises starts the preview on a loop and the band plays along', !hOn.paused && hOn.t > 1 && hOn.loop && !!hOn.v && !hOn.v.paused && hOn.v.t > 0.5 && hOn.v.muted && hOn.v.loop && hOn.v.src === 'band.mp4' && hOn.pressed === 'true', JSON.stringify(hOn));
+    check('3 opening Play No Promises starts the preview on a loop over the playing band', !hOn.paused && hOn.t > 1 && hOn.loop && !!hOn.v && !hOn.v.paused && hOn.v.t > 0.5 && hOn.v.muted && hOn.v.loop && hOn.v.src === 'band.mp4' && hOn.pressed === 'true', JSON.stringify(hOn));
     await heroPlay.click(); await page.waitForTimeout(500);
     const hOff = await heroState();
-    check('3 pressing again pauses the music and the band', hOff.paused && hOff.v?.paused === true && hOff.pressed === 'false', JSON.stringify(hOff));
+    check('3 pressing again pauses the music; the band keeps playing silently', hOff.paused && hOff.v?.paused === false && hOff.pressed === 'false', JSON.stringify(hOff));
     const noBass = await page.evaluate(() => !document.querySelector('[data-bass], .stage-instrument, [data-string], [data-fret-string], .bass-sound')
       && ![...document.querySelectorAll('[data-scene="stage"] button')].some((b) => /^(E|A|D|G|Sound (on|off))$/.test(b.textContent.trim())));
     check('3 no 3D bass model, E/A/D/G or sound controls in the opening', noBass);

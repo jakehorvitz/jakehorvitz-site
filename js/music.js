@@ -1,6 +1,6 @@
 /* The album room's one control, and the contact room's moving photo.
    "Play No Promises" (in the opening and in the album room) starts the real 30-second preview on a
-   loop, and the band in the opening plays along; the album picture listens to the audio through a WebAudio analyser. Audio never starts on its own. */
+   loop over the band in the opening, which is always playing silently; the album picture listens to the audio through a WebAudio analyser. Audio never starts on its own. */
 const $ = (selector, parent = document) => parent.querySelector(selector);
 
 export function createMusic({ motion, phone, isLive = () => true }) {
@@ -26,7 +26,7 @@ export function createMusic({ motion, phone, isLive = () => true }) {
     time.firstChild.textContent = `${clock(audio.currentTime)} `;
     time.lastElementChild.textContent = `/ ${clock(Math.round(duration()))}`;
   }
-  // The band in the opening: still until the music plays, then looping with it.
+  // The band in the opening plays on a silent loop whenever it is on screen; Play adds the music.
   function ensureVideo() {
     if (video || !stage || !videoAllowed()) return video;
     video = document.createElement('video');
@@ -43,7 +43,7 @@ export function createMusic({ motion, phone, isLive = () => true }) {
     return video;
   }
   function syncVideo() {
-    if (playing && stageSeen) ensureVideo()?.play().catch(() => {});
+    if (stageSeen && videoAllowed()) ensureVideo()?.play().catch(() => {});
     else video?.pause();
   }
   function ensureAnalyser() {
@@ -160,7 +160,9 @@ export function createMusic({ motion, phone, isLive = () => true }) {
   }
   if (upright) new IntersectionObserver(entries => uprightNear(entries.some(e => e.isIntersecting)), { threshold: .15 }).observe(upright);
 
+  syncVideo();
   return {
+    sync: syncVideo,
     still() {
       // Reading mode: keep the music available, but no moving pictures.
       uprightVideo?.pause(); uprightVideo?.remove(); uprightVideo = null;
