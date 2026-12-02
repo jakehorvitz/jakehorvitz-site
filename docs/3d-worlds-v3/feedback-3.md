@@ -86,3 +86,9 @@ Change: the particle effect is removed from the site (`js/particles.js` deleted)
 Owner note, verbatim, on the edge-to-edge opening: "nah it looks like shit I like the placement of where the characters were and how it was set up in the particle version also they need to be playing like in the bottom version and shit". (He had seen the band as particles only because his browser had cached the pre-swap scripts; he does not want particles: "you see how these are particles I do not like that do not make them particles".)
 
 Change: the opening picture is back in the original frame (right 70% of the stage, feathered on the left, stage backdrop and microphone showing behind the headline), cropped toward the guitarist so he is not cut off. No particles. The band plays on a silent loop whenever the opening is on screen; "Play No Promises" adds the looping preview and pausing it leaves the band moving. accept-v3 (proposed) follows: 94/94.
+
+## Round 3j, 2026-12-02: band back in the album room, opening without particles
+
+Owner note, verbatim: "nvm fuck this restore it to the way it was before where it was at the bottom but just have the white shirt on the guy I als don't like the particles at the top make a different shit". Then, on the album room: "can you fix the drummers face it looks fucked up as well as pianist".
+
+Change: the page is back to the round 3e arrangement (one-stage band in the album room, played by "Play No Promises"), with the white T-shirt version of the band. The particle effect stays removed: the opening shows the red-bass photo as a plain photo in its original frame. The preview still loops (round 3h). accept-v3 (proposed): 91/91. A different opening treatment is not chosen yet.

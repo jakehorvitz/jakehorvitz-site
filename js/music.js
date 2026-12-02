@@ -1,15 +1,15 @@
 /* The album room's one control, and the contact room's moving photo.
-   "Play No Promises" (in the opening and in the album room) starts the real 30-second preview on a
-   loop over the band in the opening, which is always playing silently; the album picture listens to the audio through a WebAudio analyser. Audio never starts on its own. */
+   "Play No Promises" starts the real 30-second preview, on a loop, and the band loop together; the
+   picture listens to the audio through a WebAudio analyser. Audio never starts on its own. */
 const $ = (selector, parent = document) => parent.querySelector(selector);
 
 export function createMusic({ motion, phone, isLive = () => true }) {
   const room = $('#album');
   const audio = $('[data-preview]');
-  const buttons = [...document.querySelectorAll('[data-play]')];
-  if (!room || !audio || !buttons.length) return { still() {} };
-  const stage = $('[data-stage-photo]');
+  const button = $('[data-play]');
+  if (!room || !audio || !button) return { still() {} };
   audio.loop = true;
+  const label = $('[data-play-label]', button);
   const time = $('[data-play-time]');
   const row = $('[data-track="no-promises"]');
   const frame = $('.band-frame');
@@ -17,7 +17,7 @@ export function createMusic({ motion, phone, isLive = () => true }) {
   const meter = $('[data-band-meter]');
   const light = $('.band-light');
   const g = meter?.getContext('2d');
-  let video = null, stageSeen = true, context = null, analyser = null, bins = null, wave = null, frameId = 0, playing = false;
+  let video = null, context = null, analyser = null, bins = null, wave = null, frameId = 0, playing = false;
   const videoAllowed = () => !phone.matches && !motion.matches && isLive();
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const duration = () => (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30);
@@ -26,25 +26,20 @@ export function createMusic({ motion, phone, isLive = () => true }) {
     time.firstChild.textContent = `${clock(audio.currentTime)} `;
     time.lastElementChild.textContent = `/ ${clock(Math.round(duration()))}`;
   }
-  // The band in the opening plays on a silent loop whenever it is on screen; Play adds the music.
   function ensureVideo() {
-    if (video || !stage || !videoAllowed()) return video;
+    if (video || !videoAllowed()) return video;
     video = document.createElement('video');
-    video.className = 'stage-video';
+    video.className = 'band-video';
     video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
     video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
     video.preload = 'auto';
-    video.poster = $('img', stage).getAttribute('src');
+    video.poster = poster.getAttribute('src');
     video.src = 'assets/img/album/band.mp4';
-    // If the loop cannot play, the still picture stays: the music still plays over it.
-    video.addEventListener('error', () => { video?.remove(); video = null; stage.classList.remove('is-moving'); });
-    video.addEventListener('playing', () => stage.classList.add('is-moving'));
-    $('img', stage).after(video);
+    // If the loop cannot play, the poster stays: the music still plays over the still band.
+    video.addEventListener('error', () => { video?.remove(); video = null; frame.classList.remove('is-moving'); });
+    video.addEventListener('playing', () => frame.classList.add('is-moving'));
+    poster.after(video);
     return video;
-  }
-  function syncVideo() {
-    if (stageSeen && videoAllowed()) ensureVideo()?.play().catch(() => {});
-    else video?.pause();
   }
   function ensureAnalyser() {
     if (analyser) return true;
@@ -99,11 +94,8 @@ export function createMusic({ motion, phone, isLive = () => true }) {
   }
   function setState(on) {
     playing = on;
-    for (const b of buttons) {
-      b.setAttribute('aria-pressed', String(on));
-      $('[data-play-label]', b).textContent = on ? 'Pause No Promises' : 'Play No Promises';
-    }
-    syncVideo();
+    button.setAttribute('aria-pressed', String(on));
+    label.textContent = on ? 'Pause No Promises' : 'Play No Promises';
     row?.classList.toggle('is-playing', on || audio.currentTime > 0);
     room.classList.toggle('is-playing', on);
     if (on && !frameId) frameId = requestAnimationFrame(loop);
@@ -117,23 +109,31 @@ export function createMusic({ motion, phone, isLive = () => true }) {
     catch { setState(false); return; }
   }
   function pause() { audio.pause(); }
-  for (const b of buttons) b.addEventListener('click', () => (audio.paused ? play() : pause()));
+  button.addEventListener('click', () => (audio.paused ? play() : pause()));
   audio.addEventListener('playing', () => {
     setState(true);
+    const v = ensureVideo();
+    v?.play().catch(() => {});
   });
   audio.addEventListener('pause', () => {
     if (audio.ended) return;
+    video?.pause();
     setState(false);
   });
-  audio.addEventListener('loadedmetadata', showTime);
-  // The music belongs to the opening and the album room: away from both, it pauses.
-  const near = new Map();
-  const rooms = new IntersectionObserver(entries => {
-    for (const e of entries) near.set(e.target, e.isIntersecting);
-    stageSeen = near.get(stage?.closest('section')) !== false;
-    if (![...near.values()].some(Boolean) && !audio.paused) pause(); else syncVideo();
+  audio.addEventListener('ended', () => {
+    // The preview is over: the band stops and the room returns to the still picture.
+    if (video) { video.pause(); video.currentTime = 0; }
+    frame.classList.remove('is-moving');
+    audio.currentTime = 0;
+    setState(false);
+    row?.classList.remove('is-playing');
+    showTime();
   });
-  for (const el of [room, stage?.closest('section')]) if (el) rooms.observe(el);
+  audio.addEventListener('loadedmetadata', showTime);
+  // Leaving the room pauses the music.
+  new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting) && !audio.paused) pause();
+  }).observe(room);
   document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) pause(); });
   addEventListener('resize', () => { sizeMeter(); drawMeter(false); }, { passive: true });
   poster?.addEventListener('error', () => frame.classList.add('is-missing'));
@@ -160,13 +160,11 @@ export function createMusic({ motion, phone, isLive = () => true }) {
   }
   if (upright) new IntersectionObserver(entries => uprightNear(entries.some(e => e.isIntersecting)), { threshold: .15 }).observe(upright);
 
-  syncVideo();
   return {
-    sync: syncVideo,
     still() {
       // Reading mode: keep the music available, but no moving pictures.
       uprightVideo?.pause(); uprightVideo?.remove(); uprightVideo = null;
-      if (video) { video.pause(); video.remove(); video = null; stage.classList.remove('is-moving'); }
+      if (video) { video.pause(); video.remove(); video = null; frame.classList.remove('is-moving'); }
     },
   };
 }
