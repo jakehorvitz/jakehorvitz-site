@@ -1,0 +1,96 @@
+PASS  1 loader is shown on first paint
+PASS  1 site becomes ready
+PASS  1 loader is gone once ready
+PASS  1 WebGL canvas#world is running
+PASS  1 scenes equals the 11 names in order  (loader>stage>agents>wall>room-academic>room-pipeline>room-songsheet>room-vfx>room-claudex>album>contact)
+PASS  1 starts on scene 0
+PASS  1 scrolling top to bottom visits every scene index in order  (0,1,2,3,4,5,6,7,8,9,10)
+PASS  2 no "LIVE TONIGHT"
+PASS  2 no "I taught myself to code to solve my own problems"
+PASS  2 no request for assets/img/strip/
+PASS  2 no headshot image in the opening  (needs [data-scene="stage"])
+PASS  3 opening has the headline
+PASS  3 opening shows the one-stage band picture (assets/img/album/band.jpg)  ({"img":true,"video":null})
+PASS  3 opening band is still and silent until Play; no particle field (round 3h)  ({"audio":true,"videos":0,"canvases":0})
+PASS  3 opening Play No Promises starts the preview on a loop and the band plays along  ({"t":2.785734,"paused":false,"loop":true,"v":{"paused":false,"t":2.7685,"muted":true,"loop":true,"src":"band.mp4"},"pressed":"true"})
+PASS  3 pressing again pauses the music and the band  ({"t":2.857052,"paused":true,"loop":true,"v":{"paused":true,"t":2.8723,"muted":true,"loop":true,"src":"band.mp4"},"pressed":"false"})
+PASS  3 no 3D bass model, E/A/D/G or sound controls in the opening
+PASS  3 scroll cue shows at the opening and fades once the visitor scrolls  (visible=true fades=true returns=true)
+PASS  3 opening paragraph says "Thirteen projects"
+PASS  4 three agents present
+PASS  4 none has is-in at the start of the agents room  (false,false,false)
+PASS  4 scrolling adds is-in in order bartok, jarvis, philosopher  (bartok,jarvis,philosopher)
+PASS  4 agents arrive one at a time  ({"bartok":2,"jarvis":6,"philosopher":10})
+PASS  5 wall has 13 project controls  (count=13)
+PASS  5 all 13 are keyboard focusable  (focusable=13)
+PASS  5 slugs include vfx and claudex  (academic,invisible,album-particles,songsheet,jarvis,pipeline,pikadelic,shavit,michaels-jarvis,zero-knowledge,campaign,vfx,claudex)
+PASS  5 wall vfx by click  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  5 wall vfx by key  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  5 wall claudex by click  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  5 wall claudex by key  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  5 wall academic by click  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  5 wall academic by key  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  6 five project rooms exist in order  (academic,pipeline,songsheet,vfx,claudex)
+PASS  6 room academic: screenshot, title, opens right detail  (screens=8 title=true opens=true)
+PASS  6 room pipeline: screenshot, title, opens right detail  (screens=1 title=true opens=true)
+PASS  6 room songsheet: screenshot, title, opens right detail  (screens=1 title=true opens=true)
+PASS  6 room vfx: screenshot, title, opens right detail  (screens=5 title=true opens=true)
+PASS  6 room claudex: screenshot, title, opens right detail  (screens=1 title=true opens=true)
+PASS  7 every scene 1-10 has a [data-backdrop]
+PASS  7 every backdrop poster/still loads from assets/backdrops/
+PASS  7 videos are muted, loop, playsinline and have a poster
+PASS  7 no backdrop file over 3 MB
+PASS  7 neighbouring rooms differ in dominant colour (>=25deg hue, or >=0.2 lightness if grey)
+PASS  8 album room has "Corrections and Reflections"
+PASS  8 album room has the four tracks
+PASS  8 Spotify and Apple Music listening links present
+PASS  8 album cover image present
+PASS  8 at least four [data-photo], each at least 2000 px on its long side  (2000,2400,2400,2400)
+PASS  9 JARVIS, How I build and campus rooms are gone; nav has no How I build link; JARVIS and pipeline stay on the wall  (left= howLink=false wall=true)
+PASS  9 contact room text present
+PASS  9 contact mailto unchanged  (mailto:jakeharrisonhorvitz@gmail.com https://www.linkedin.com/in/jakehorvitz/ https://github.com/jakehorvitz)
+PASS  9 contact LinkedIn unchanged
+PASS  9 contact GitHub unchanged
+PASS  8b album audio is not playing on arrival (it never starts on its own; t=0 at load is checked in 3)  ({"paused":true,"t":2.857052})
+PASS  8b no particle field in the album room (round 3h)
+PASS  8b red-bass photo and one "Play No Promises" control; "The real photos" caption  (label="Play No Promises" poster=true)
+PASS  8b Play starts the audio (no video in the album room)  ({"t":5.42973,"paused":false,"vPaused":null,"vT":null,"vSrc":"","pressed":"true","row":true,"time":"0:05 / 0:30","bars":674})
+PASS  8b while playing, the No Promises row is highlighted and elapsed time shows  (row=true time=0:05 / 0:30)
+PASS  8b an analyser on the audio draws the level line  (bars=674)
+PASS  8b pressing again pauses the audio  ({"t":5.456373,"paused":true,"vPaused":null,"vT":null,"vSrc":"","pressed":"false","row":true,"time":"0:05 / 0:30","bars":0})
+PASS  8b the preview loops: past its end it is still playing from the start  ({"t":2.582882,"paused":false,"vPaused":null,"vT":null,"vSrc":"","pressed":"true","row":true,"time":"0:02 / 0:30","bars":708})
+PASS  8b scrolling away from the opening and the album room pauses the music  ({"t":3.334173,"paused":true,"vPaused":null,"vT":null,"vSrc":"","pressed":"false","row":true,"time":"0:03 / 0:30","bars":0})
+PASS  13 body text contrast >= 4.5:1 against its backdrop in every room  (measured=25 )
+PASS  12 no console or page errors
+PASS  12 no missing local files
+PASS  12 every request is same-origin
+PASS  12 first interactive under 4 s  (515 ms)
+PASS  10 reduced: site becomes ready
+PASS  10 reduced motion is detected
+PASS  10 reduced motion: every room's text is present
+PASS  10 reduced motion: every room's text is readable (visible)
+PASS  10 reduced motion: no video plays  (playing=0)
+PASS  10 reduced motion: no .mp4 requested
+PASS  10 reduced motion: still backdrops for all 10 rooms  (stills=10)
+PASS  10 reduced motion: opening is the still band picture (no loop), and no particle field anywhere  ({"img":true,"video":null,"canvases":0})
+PASS  10 reduced: no camera travel, page is still at rest
+PASS  10 reduced: no errors
+PASS  11 phone: site becomes ready
+PASS  11 phone: no sideways scroll
+PASS  11 phone: all 13 projects reachable  (count=13 reachable=13)
+PASS  11 phone: Play No Promises plays the audio over the still photo (no video)  ({"t":2.174966,"paused":false,"videos":0})
+PASS  11 phone: no .mp4 requested
+PASS  11 phone: no errors
+PASS  12 phone: every request is same-origin
+PASS  10 no WebGL: page still becomes ready
+PASS  10 no WebGL: reports webgl false
+PASS  10 no WebGL: page is not blank  (6478 chars)
+PASS  10 no WebGL: every room's text is present
+PASS  10 no WebGL: every room's text is readable (visible)
+PASS  10 no WebGL: no video plays  (playing=0)
+PASS  10 no WebGL: no .mp4 requested
+PASS  10 no WebGL: still backdrops for all 10 rooms  (stills=10)
+PASS  10 no WebGL: opening is the still band picture (no loop), and no particle field anywhere  ({"img":true,"video":null,"canvases":0})
+PASS  10 no WebGL: no uncaught errors
+
+ACCEPT V3 PASS (94/94)

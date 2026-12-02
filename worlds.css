@@ -75,9 +75,7 @@ h2{font-size:clamp(2.4rem,4vw,4.2rem)}h3{font-size:1.5rem;letter-spacing:-.02em}
 .hl-line{display:block}
 .hero-tagline{font-size:14px;line-height:1.6;color:#efe6ee;max-width:46ch;margin:28px 0 0}
 .hero-cta{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:14px}
-/* The live particle field sits exactly over the photo it was sampled from. */
-.stage-particles{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s var(--out)}
-.band-frame>img{transition:opacity 1.3s var(--out)}.band-frame.is-particles>img{opacity:0}.band-frame.is-particles .stage-particles{opacity:1}
+.hero-listen{display:none;margin-top:22px}.js .hero-listen{display:block}
 .scroll-cue{position:absolute;z-index:4;left:50%;bottom:26px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:44px;padding:6px 8px 0;font:500 10px 'Martian Mono',monospace;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;color:#f4e4da;text-decoration:none;text-shadow:0 1px 8px #0b070d;transition:opacity .7s var(--out),translate .7s var(--out)}
 .scroll-cue i{position:relative;display:block;width:1px;height:46px;background:#ffffff73;overflow:hidden}
 .scroll-cue i::after{content:'';position:absolute;left:0;top:0;width:1px;height:45%;background:#fff;animation:cue 2s cubic-bezier(.65,0,.35,1) infinite}
@@ -230,7 +228,7 @@ h2{font-size:clamp(2.4rem,4vw,4.2rem)}h3{font-size:1.5rem;letter-spacing:-.02em}
 .project-room[data-room='claudex'] .room-copy p{color:#1c232d;margin:0;font-size:14px}
 .project-room[data-room='claudex'] .room-copy .act{margin:0}
 
-/* ================= album: the red-bass photo as a particle field, the player and the tracklist ================= */
+/* ================= album: the red-bass photo, the player and the tracklist ================= */
 .album{--room-accent:#ffd0c4}
 [data-atmosphere='album'] .room-shade{background:linear-gradient(90deg,#0d0304f5 0,#0d0304d9 22%,#0d030466 34%,#0d030400 46%),linear-gradient(0deg,#0d0304 0,#0d0304eb 20%,#0d030400 40%),linear-gradient(#0d0304e6 0,#0d030400 24%)}
 .band-stage{position:absolute;z-index:1;right:0;top:calc(50% + 14px);width:min(calc(100vw - 404px),calc((100svh - 176px) * 3 / 2));margin:0;transform:translateY(-50%)}

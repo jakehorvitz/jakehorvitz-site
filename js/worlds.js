@@ -19,7 +19,7 @@ let graphics = null, offsets = [], pendingFrame = 0, progress = 0;
 let activeSource = null, opener = null, selectedScreen = null, screenHome = null;
 let screenNext = null, flight = null, readingMode = root.classList.contains('static-mode');
 let bootFinished = false;
-let rooms = null, music = null, particles = null, atmosFixed = false;
+let rooms = null, music = null, atmosFixed = false;
 const LAST = sections.length - 1;
 // Which nav link a scene belongs to.
 const NAV = { stage: 'top', agents: 'agents', wall: 'projects', album: 'album', contact: 'contact' };
@@ -353,7 +353,6 @@ function staticMode() {
   $$('.room-shot').forEach(el => el.style.removeProperty('translate'));
   rooms?.still();
   music?.still();
-  stopParticles(); syncStageBand();
   // Preserve GIF stillness as well as camera and video stillness in the fallback.
   for (const [animated, still] of [['invisible/vanish.gif','invisible/vanish-still.jpg'], ['album-particles/scene.gif','album-particles/scene-still.jpg']]) {
     $$(`img[src="assets/img/${animated}"]`).forEach(img => { img.src = `assets/img/${still}`; });
@@ -365,53 +364,7 @@ function ready() {
   clearTimeout(window.__worldSafety);
   bootFinished = true; site.ready = true; loader.hidden = true;
   measure(); openHash();
-  // The particle field is built after first paint; until then (and as the fallback) the photo shows.
-  setTimeout(() => { syncParticles(); syncStageBand(); }, 60);
 }
-/* ---------- album: the red-bass photo as a particle field (desktop, motion allowed, WebGL) ---------- */
-site.particles = { live: false, count: 0, src: null };
-const particlesWanted = () => !!graphics && !readingMode && !motion.matches && innerWidth >= 900;
-let particlesLoading = false;
-function syncParticles() {
-  if (!particlesWanted()) { stopParticles(); return; }
-  if (particles || particlesLoading) return;
-  particlesLoading = true;
-  import('./particles.js').then(({ createParticles }) => {
-    particlesLoading = false;
-    if (!particlesWanted() || particles) return;
-    particles = createParticles({ figure: $('.band-frame'), img: $('[data-band-poster]'), section: $('#album'), scatter: [.58, .4],
-      onState: state => { site.particles = state; } });
-    particles.ready.catch(() => stopParticles());
-  }).catch(() => { particlesLoading = false; });
-}
-function stopParticles() { particles?.dispose(); particles = null; }
-/* ---------- opening: the band on one stage, looping silently under the headline (same conditions) ---------- */
-let stageVideo = null, stageWatcher = null;
-function syncStageBand() {
-  const figure = $('[data-stage-photo]');
-  if (!particlesWanted()) {
-    stageWatcher?.disconnect(); stageWatcher = null;
-    stageVideo?.pause(); stageVideo?.remove(); stageVideo = null;
-    figure.classList.remove('is-moving');
-    return;
-  }
-  if (stageVideo) return;
-  const video = stageVideo = document.createElement('video');
-  video.className = 'stage-video';
-  video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
-  video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
-  video.preload = 'auto';
-  video.src = 'assets/img/album/band.mp4';
-  // If the loop cannot play, the still picture stays.
-  video.addEventListener('error', () => { if (stageVideo === video) { video.remove(); stageVideo = null; figure.classList.remove('is-moving'); } });
-  video.addEventListener('playing', () => figure.classList.add('is-moving'));
-  $('img', figure).after(video);
-  stageWatcher = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) video.play().catch(() => {}); else video.pause();
-  });
-  stageWatcher.observe(figure);
-}
-addEventListener('resize', () => { if (bootFinished) { syncParticles(); syncStageBand(); } }, { passive: true });
 function loadImages(urls) {
   let complete = 0;
   return Promise.all(urls.map(url => new Promise(resolve => {

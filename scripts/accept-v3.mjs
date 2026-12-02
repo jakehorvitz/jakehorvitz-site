@@ -19,10 +19,10 @@
 // ADDED (each verifies a note; none relaxes an existing check)
 // - 3 no 3D bass, no E/A/D/G or sound controls (note 1).
 // - 3 scroll cue present at the opening and fades once scrolled (note 1).
-// - 8b particle field (album room since round 3f): >= 20000 points, live, correlates with the red-bass photo (r >= 0.6).
-// - 3 opening (round 3f): the one-stage band picture, with its silent loop on desktop.
+// - 3 opening (rounds 3f, 3h): the one-stage band picture; still until its own Play No Promises, then the
+//   preview loops and the band plays along. No particle field anywhere (round 3h: "drop the particles").
 // - 9 removed rooms and the "How I build" nav link are gone (notes 2, 4, 5).
-// - 8b album player: no autoplay; Play starts the audio; pause stops it; end resets;
+// - 8b album player: no autoplay; Play starts the audio; pause stops it; the preview loops;
 //   leaving the room pauses; the No Promises row highlights; an analyser draws from the audio (note 3).
 // - 10 reduced / no WebGL: the opening is the still band picture, no loop, no particle canvas.
 // - 11 phone: Play works with audio only and still requests no .mp4 (note 3 + existing phone rule).
@@ -128,30 +128,6 @@ async function openingPhoto(page) {
     return { img, video: v ? { paused: v.paused, t: v.currentTime, muted: v.muted, src: v.currentSrc.split('/').pop() } : null };
   });
 }
-// Correlate the rendered particle field with the photo it claims to be (luminance on a 32x20 grid,
-// right 60% and top 75% of the frame, away from the feathered edge and the floor gradient).
-async function particleCorrelation(page) {
-  const box = await page.evaluate(() => { const c = document.querySelector('[data-scene="album"] canvas[data-particles]'); if (!c) return null; const r = c.getBoundingClientRect(); return { x: r.left, y: Math.max(0, r.top), w: r.width, h: Math.min(r.height, innerHeight) }; });
-  if (!box || box.w < 100) return 0;
-  await page.waitForTimeout(2600);
-  const png = await page.screenshot({ clip: { x: box.x, y: box.y, width: box.w, height: box.h } });
-  return page.evaluate(async ({ b64 }) => {
-    const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-    const shot = await load('data:image/png;base64,' + b64);
-    const el = document.querySelector('[data-scene="album"] [data-band-poster]');
-    const photo = await load(el.currentSrc || el.src);
-    const W = 32, H = 20, x0 = 0.4, y1 = 0.75;
-    const grid = (draw) => { const c = document.createElement('canvas'); c.width = 400; c.height = 250; const g = c.getContext('2d'); draw(g, c); const d = g.getImageData(0, 0, c.width, c.height).data; const out = [];
-      for (let gy = 0; gy < H; gy++) for (let gx = 0; gx < W; gx++) { let s = 0, n = 0; const xa = Math.floor((x0 + (1 - x0) * gx / W) * c.width), xb = Math.floor((x0 + (1 - x0) * (gx + 1) / W) * c.width), ya = Math.floor(y1 * gy / H * c.height), yb = Math.floor(y1 * (gy + 1) / H * c.height);
-        for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) { const i = (y * c.width + x) * 4; s += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; n++; } out.push(s / n); } return out; };
-    const a = grid((g, c) => g.drawImage(shot, 0, 0, c.width, c.height));
-    const [px, py] = getComputedStyle(el).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
-    const b = grid((g, c) => { const sc = Math.max(c.width / photo.naturalWidth, c.height / photo.naturalHeight); const dw = photo.naturalWidth * sc, dh = photo.naturalHeight * sc; g.drawImage(photo, (c.width - dw) * px, (c.height - dh) * py, dw, dh); });
-    const m = (v) => v.reduce((p, q) => p + q, 0) / v.length; const ma = m(a), mb = m(b);
-    let sab = 0, saa = 0, sbb = 0; for (let i = 0; i < a.length; i++) { sab += (a[i] - ma) * (b[i] - mb); saa += (a[i] - ma) ** 2; sbb += (b[i] - mb) ** 2; }
-    return saa && sbb ? sab / Math.sqrt(saa * sbb) : 0;
-  }, { b64: png.toString('base64') });
-}
 
 // ---------- desktop ----------
 async function desktop(browser) {
@@ -193,9 +169,18 @@ async function desktop(browser) {
     await scrollToF(page, 0); await page.waitForTimeout(300);
     const shown = await openingPhoto(page);
     check('3 opening shows the one-stage band picture (assets/img/album/band.jpg)', shown.img, JSON.stringify(shown));
-    await page.waitForTimeout(1500);
-    const loop = (await openingPhoto(page)).video;
-    check('3 opening band loop plays silently under the headline', !!loop && !loop.paused && loop.t > 0.3 && loop.muted && loop.src === 'band.mp4', JSON.stringify(loop));
+    await page.waitForTimeout(1200);
+    const idle = await page.evaluate(() => ({ audio: document.querySelector('[data-preview]').paused && document.querySelector('[data-preview]').currentTime === 0, videos: [...document.querySelectorAll('[data-scene="stage"] video')].filter((v) => !v.paused).length, canvases: document.querySelectorAll('canvas[data-particles]').length }));
+    check('3 opening band is still and silent until Play; no particle field (round 3h)', idle.audio && idle.videos === 0 && idle.canvases === 0, JSON.stringify(idle));
+    const heroPlay = page.locator('[data-scene="stage"] [data-play]').first();
+    const heroState = () => page.evaluate(() => { const a = document.querySelector('[data-preview]'); const v = document.querySelector('[data-scene="stage"] [data-stage-photo] video');
+      return { t: a.currentTime, paused: a.paused, loop: a.loop, v: v ? { paused: v.paused, t: v.currentTime, muted: v.muted, loop: v.loop, src: v.currentSrc.split('/').pop() } : null, pressed: document.querySelector('[data-scene="stage"] [data-play]')?.getAttribute('aria-pressed') }; });
+    await heroPlay.click(); await page.waitForTimeout(2800);
+    const hOn = await heroState();
+    check('3 opening Play No Promises starts the preview on a loop and the band plays along', !hOn.paused && hOn.t > 1 && hOn.loop && !!hOn.v && !hOn.v.paused && hOn.v.t > 0.5 && hOn.v.muted && hOn.v.loop && hOn.v.src === 'band.mp4' && hOn.pressed === 'true', JSON.stringify(hOn));
+    await heroPlay.click(); await page.waitForTimeout(500);
+    const hOff = await heroState();
+    check('3 pressing again pauses the music and the band', hOff.paused && hOff.v?.paused === true && hOff.pressed === 'false', JSON.stringify(hOff));
     const noBass = await page.evaluate(() => !document.querySelector('[data-bass], .stage-instrument, [data-string], [data-fret-string], .bass-sound')
       && ![...document.querySelectorAll('[data-scene="stage"] button')].some((b) => /^(E|A|D|G|Sound (on|off))$/.test(b.textContent.trim())));
     check('3 no 3D bass model, E/A/D/G or sound controls in the opening', noBass);
@@ -386,14 +371,11 @@ async function desktop(browser) {
 
   await group('8b album player', async () => {
     const before = await page.evaluate(() => { const a = document.querySelector('[data-preview]'); return a ? { paused: a.paused, t: a.currentTime } : null; });
-    check('8b album audio never autoplays', !!before && before.paused && before.t === 0, JSON.stringify(before));
+    check('8b album audio is not playing on arrival (it never starts on its own; t=0 at load is checked in 3)', !!before && before.paused, JSON.stringify(before));
     const idx = SCENES.indexOf('album');
     if (!(await goScene(page, idx))) await sceneBlock(page, 'album').scrollIntoViewIfNeeded();
     await page.waitForTimeout(1600);
-    const field = await page.evaluate(() => window.__site?.particles || null);
-    const corr = await particleCorrelation(page);
-    check('8b album particle field is live, dense (>= 20000 points) and reads as the photo (r >= 0.6)', !!field?.live && field.count >= 20000 && /campaign\/bass/.test(field.src || '') && corr >= 0.6,
-      `live=${field?.live} count=${field?.count} r=${corr.toFixed(2)}`);
+    check('8b no particle field in the album room (round 3h)', (await page.locator('canvas[data-particles]').count()) === 0);
     const btn = page.locator('[data-scene="album"] [data-play]').first();
     const label = (await btn.count()) ? norm(await btn.innerText()) : '';
     const poster = await page.evaluate(() => { const i = document.querySelector('[data-band-poster]'); return !!i && /assets\/img\/campaign\/bass\.jpg/.test(i.currentSrc || i.src) && i.naturalWidth >= 1280; });
@@ -414,16 +396,16 @@ async function desktop(browser) {
     const off = await state(); await page.waitForTimeout(600); const off2 = await state();
     check('8b pressing again pauses the audio', off.paused && off.pressed === 'false' && Math.abs(off2.t - off.t) < 0.01, JSON.stringify(off));
     // The test server (python http.server) has no Range support, so the media cannot seek; run the rest of
-    // the preview at 16x instead to reach its natural end.
+    // the preview at 16x instead to pass its natural end (57 s of audio in 3.6 s).
     await page.evaluate(() => { document.querySelector('[data-preview]').playbackRate = 16; });
     await btn.click(); await page.waitForTimeout(3600);
     await page.evaluate(() => { document.querySelector('[data-preview]').playbackRate = 1; });
     const end = await state();
-    check('8b when the preview ends, the control resets', end.paused && end.pressed === 'false' && end.t < 0.5 && !end.row && norm(await btn.innerText()) === 'Play No Promises', JSON.stringify(end));
-    await btn.click(); await page.waitForTimeout(1200);
+    check('8b the preview loops: past its end it is still playing from the start', !end.paused && end.pressed === 'true' && end.t > 0 && end.t < 30 && norm(await btn.innerText()) === 'Pause No Promises', JSON.stringify(end));
+    await page.waitForTimeout(600);
     await goScene(page, 3); await page.waitForTimeout(800);
     const away = await state();
-    check('8b scrolling out of the album room pauses the music', away.paused && away.vPaused !== false, JSON.stringify(away));
+    check('8b scrolling away from the opening and the album room pauses the music', away.paused && away.vPaused !== false, JSON.stringify(away));
   });
 
   await group('13 contrast', async () => {

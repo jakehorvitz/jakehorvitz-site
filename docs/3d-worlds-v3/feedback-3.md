@@ -74,3 +74,9 @@ Change: the opening figure is now `assets/img/album/band.jpg`, scaled to the ful
 Owner note, verbatim: "also any chance you can switch the top of the guitarist". Asked what he should wear, he chose "White T-shirt".
 
 Change: the stage still was edited so only the guitarist's black tank top became a plain white T-shirt, then re-animated the same way (first and last frame pinned). New `assets/img/album/band.jpg` / `band.mp4`. Credits: 12 (still 2, clip 10); 26 of the 40 allowed used in total.
+
+## Round 3h, 2026-12-02: no particles; the band is playable on a loop
+
+Owner notes, verbatim: "drop the particles its on the first shit" and "also make them playable on a loop".
+
+Change: the particle effect is removed from the site (`js/particles.js` deleted); the album room shows the red-bass photo as a plain photo. The opening has its own "Play No Promises" button: the band is still until it is pressed, then the 30 s preview plays on a loop and the band plays along; pressing again pauses both. The album room's button drives the same audio, which now loops instead of stopping at 0:30. Scrolling away from both the opening and the album room pauses it. My reading of "them" = the band in the opening. accept-v3 (proposed, not approved) follows: 94/94.
