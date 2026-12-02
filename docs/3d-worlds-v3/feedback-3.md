@@ -92,3 +92,5 @@ Change: the opening picture is back in the original frame (right 70% of the stag
 Owner note, verbatim: "nvm fuck this restore it to the way it was before where it was at the bottom but just have the white shirt on the guy I als don't like the particles at the top make a different shit". Then, on the album room: "can you fix the drummers face it looks fucked up as well as pianist".
 
 Change: the page is back to the round 3e arrangement (one-stage band in the album room, played by "Play No Promises"), with the white T-shirt version of the band. The particle effect stays removed: the opening shows the red-bass photo as a plain photo in its original frame. The preview still loops (round 3h). accept-v3 (proposed): 91/91. A different opening treatment is not chosen yet.
+
+Round 3j follow-up: the drummer's and pianist's faces were redrawn in the still (only those two faces changed, using his real photos as references) and the clip re-animated with all faces held still. New `band.jpg` / `band.mp4`. Credits: 12 (still 2, clip 10); 38 of the 40 allowed used. accept-v3: 91/91.
