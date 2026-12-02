@@ -68,3 +68,9 @@ Change: `assets/img/album/band.jpg` / `band.mp4` are now one generated stage pic
 Owner note, verbatim, on a screenshot of the album room with the one-stage band: "honestly put this as the starting thing instead of the particles switch em tbh". Asked which swap, he chose "Swap the pictures" (opening keeps its headline and buttons with the band picture behind it; the red-bass particle photo moves into the album room).
 
 Change: the opening figure is now `assets/img/album/band.jpg`, scaled to the full width so nobody is cropped, with `band.mp4` looping silently over it on desktop when motion is allowed. The album room's frame (3:2) holds `assets/img/campaign/bass.jpg` as the particle field, which scatters late in the room's scroll. "Play No Promises" now plays the audio and the level line only; there is no video in the album room. accept-v3 (proposed, not approved) follows the swap: particle check moved to 8b, opening checks the band picture and its loop. 92/92.
+
+## Round 3g, 2026-12-02: guitarist's top
+
+Owner note, verbatim: "also any chance you can switch the top of the guitarist". Asked what he should wear, he chose "White T-shirt".
+
+Change: the stage still was edited so only the guitarist's black tank top became a plain white T-shirt, then re-animated the same way (first and last frame pinned). New `assets/img/album/band.jpg` / `band.mp4`. Credits: 12 (still 2, clip 10); 26 of the 40 allowed used in total.
