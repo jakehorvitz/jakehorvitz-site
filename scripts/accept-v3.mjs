@@ -19,11 +19,12 @@
 // ADDED (each verifies a note; none relaxes an existing check)
 // - 3 no 3D bass, no E/A/D/G or sound controls (note 1).
 // - 3 scroll cue present at the opening and fades once scrolled (note 1).
-// - 3 particle field: >= 20000 points, live, and the rendered field correlates with the photo (r >= 0.6) (note 1).
+// - 8b particle field (album room since round 3f): >= 20000 points, live, correlates with the red-bass photo (r >= 0.6).
+// - 3 opening (round 3f): the one-stage band picture, with its silent loop on desktop.
 // - 9 removed rooms and the "How I build" nav link are gone (notes 2, 4, 5).
-// - 8b album player: no autoplay; Play starts audio and band loop together; pause stops both; end resets;
+// - 8b album player: no autoplay; Play starts the audio; pause stops it; end resets;
 //   leaving the room pauses; the No Promises row highlights; an analyser draws from the audio (note 3).
-// - 10 reduced / no WebGL: the opening is the plain still photo, no particle canvas (note 1 fallback).
+// - 10 reduced / no WebGL: the opening is the still band picture, no loop, no particle canvas.
 // - 11 phone: Play works with audio only and still requests no .mp4 (note 3 + existing phone rule).
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -116,27 +117,28 @@ async function openClose(page, ctl, title, how) {
   return info;
 }
 
-// Is the red-bass photo actually painted at the opening, as the <img> or as a live particle canvas?
+// Round 3f (owner: "put this as the starting thing instead of the particles switch em"): the opening shows the
+// one-stage band picture; the red-bass particle field lives in the album room. Is the band picture painted at the opening?
 async function openingPhoto(page) {
   return page.evaluate(() => {
     const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.width > 200 && r.height > 150 && r.bottom > 0 && r.top < innerHeight; };
     const opacity = (el) => { let o = 1; for (let e = el; e; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
-    const img = [...document.querySelectorAll('[data-scene="stage"] img')].some((el) => /campaign\/bass/.test(el.currentSrc || el.src) && el.naturalWidth > 0 && onScreen(el) && opacity(el) > 0.5);
-    const particles = [...document.querySelectorAll('[data-scene="stage"] canvas[data-particles]')].some((el) => /campaign\/bass/.test(el.dataset.src || '') && onScreen(el) && opacity(el) > 0.5 && window.__site?.particles?.live === true);
-    return { img, particles };
+    const img = [...document.querySelectorAll('[data-scene="stage"] [data-stage-photo] img')].some((el) => /album\/band\.jpg/.test(el.currentSrc || el.src) && el.naturalWidth > 0 && onScreen(el) && opacity(el) > 0.5);
+    const v = document.querySelector('[data-scene="stage"] [data-stage-photo] video');
+    return { img, video: v ? { paused: v.paused, t: v.currentTime, muted: v.muted, src: v.currentSrc.split('/').pop() } : null };
   });
 }
 // Correlate the rendered particle field with the photo it claims to be (luminance on a 32x20 grid,
 // right 60% and top 75% of the frame, away from the feathered edge and the floor gradient).
 async function particleCorrelation(page) {
-  const box = await page.evaluate(() => { const c = document.querySelector('[data-scene="stage"] canvas[data-particles]'); if (!c) return null; const r = c.getBoundingClientRect(); return { x: r.left, y: Math.max(0, r.top), w: r.width, h: Math.min(r.height, innerHeight) }; });
+  const box = await page.evaluate(() => { const c = document.querySelector('[data-scene="album"] canvas[data-particles]'); if (!c) return null; const r = c.getBoundingClientRect(); return { x: r.left, y: Math.max(0, r.top), w: r.width, h: Math.min(r.height, innerHeight) }; });
   if (!box || box.w < 100) return 0;
   await page.waitForTimeout(2600);
   const png = await page.screenshot({ clip: { x: box.x, y: box.y, width: box.w, height: box.h } });
   return page.evaluate(async ({ b64 }) => {
     const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
     const shot = await load('data:image/png;base64,' + b64);
-    const el = document.querySelector('[data-scene="stage"] [data-stage-photo] img');
+    const el = document.querySelector('[data-scene="album"] [data-band-poster]');
     const photo = await load(el.currentSrc || el.src);
     const W = 32, H = 20, x0 = 0.4, y1 = 0.75;
     const grid = (draw) => { const c = document.createElement('canvas'); c.width = 400; c.height = 250; const g = c.getContext('2d'); draw(g, c); const d = g.getImageData(0, 0, c.width, c.height).data; const out = [];
@@ -190,7 +192,10 @@ async function desktop(browser) {
     check('3 opening has the headline', (await stage.count()) > 0 && lc(await stage.innerText().catch(() => '')).includes(HEADLINE.toLowerCase()));
     await scrollToF(page, 0); await page.waitForTimeout(300);
     const shown = await openingPhoto(page);
-    check('3 opening shows the red-bass photo (assets/img/campaign/bass), as the photo or its particle field', shown.img || shown.particles, JSON.stringify(shown));
+    check('3 opening shows the one-stage band picture (assets/img/album/band.jpg)', shown.img, JSON.stringify(shown));
+    await page.waitForTimeout(1500);
+    const loop = (await openingPhoto(page)).video;
+    check('3 opening band loop plays silently under the headline', !!loop && !loop.paused && loop.t > 0.3 && loop.muted && loop.src === 'band.mp4', JSON.stringify(loop));
     const noBass = await page.evaluate(() => !document.querySelector('[data-bass], .stage-instrument, [data-string], [data-fret-string], .bass-sound')
       && ![...document.querySelectorAll('[data-scene="stage"] button')].some((b) => /^(E|A|D|G|Sound (on|off))$/.test(b.textContent.trim())));
     check('3 no 3D bass model, E/A/D/G or sound controls in the opening', noBass);
@@ -201,10 +206,6 @@ async function desktop(browser) {
     await scrollToF(page, 0); await page.waitForTimeout(900);
     const cueBack = (await cue.evaluate((el) => +getComputedStyle(el).opacity).catch(() => 0)) > 0.8;
     check('3 scroll cue shows at the opening and fades once the visitor scrolls', cueVisible && cueGone && cueBack, `visible=${cueVisible} fades=${cueGone} returns=${cueBack}`);
-    const field = await page.evaluate(() => window.__site?.particles || null);
-    const corr = await particleCorrelation(page);
-    check('3 particle field is live, dense (>= 20000 points) and reads as the photo (r >= 0.6)', !!field?.live && field.count >= 20000 && /campaign\/bass/.test(field.src || '') && corr >= 0.6,
-      `live=${field?.live} count=${field?.count} r=${corr.toFixed(2)}`);
     const html = norm(await page.evaluate(() => document.body.textContent));
     check('3 opening paragraph says "Thirteen projects"', /Thirteen projects, all built solo/.test(html) && !/Ten projects/.test(html));
   });
@@ -388,11 +389,16 @@ async function desktop(browser) {
     check('8b album audio never autoplays', !!before && before.paused && before.t === 0, JSON.stringify(before));
     const idx = SCENES.indexOf('album');
     if (!(await goScene(page, idx))) await sceneBlock(page, 'album').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1600);
+    const field = await page.evaluate(() => window.__site?.particles || null);
+    const corr = await particleCorrelation(page);
+    check('8b album particle field is live, dense (>= 20000 points) and reads as the photo (r >= 0.6)', !!field?.live && field.count >= 20000 && /campaign\/bass/.test(field.src || '') && corr >= 0.6,
+      `live=${field?.live} count=${field?.count} r=${corr.toFixed(2)}`);
     const btn = page.locator('[data-scene="album"] [data-play]').first();
     const label = (await btn.count()) ? norm(await btn.innerText()) : '';
-    const poster = await page.evaluate(() => { const i = document.querySelector('[data-band-poster]'); return !!i && /assets\/img\/album\/band\.jpg/.test(i.currentSrc || i.src) && i.naturalWidth >= 1280; });
+    const poster = await page.evaluate(() => { const i = document.querySelector('[data-band-poster]'); return !!i && /assets\/img\/campaign\/bass\.jpg/.test(i.currentSrc || i.src) && i.naturalWidth >= 1280; });
     const caption = lc(await sceneBlock(page, 'album').textContent());
-    check('8b band picture (poster) and one "Play No Promises" control; "The real photos" caption', label === 'Play No Promises' && poster && caption.includes('the real photos'), `label="${label}" poster=${poster}`);
+    check('8b red-bass photo and one "Play No Promises" control; "The real photos" caption', label === 'Play No Promises' && poster && caption.includes('the real photos'), `label="${label}" poster=${poster}`);
     const state = () => page.evaluate(() => { const a = document.querySelector('[data-preview]'); const v = document.querySelector('[data-band] video');
       const m = document.querySelector('[data-band-meter]'); let bars = 0;
       if (m) { const g = m.getContext('2d'); const d = g.getImageData(0, 0, m.width, Math.max(1, m.height - 4)).data; for (let i = 3; i < d.length; i += 4) if (d[i] > 40) bars++; }
@@ -401,20 +407,19 @@ async function desktop(browser) {
     await btn.click();
     await page.waitForTimeout(2600);
     const on = await state();
-    check('8b Play starts the audio and the band loop together', !on.paused && on.t > 1 && on.vPaused === false && on.vT > 0.5 && /band\.mp4/.test(on.vSrc) && on.pressed === 'true', JSON.stringify(on));
+    check('8b Play starts the audio (no video in the album room)', !on.paused && on.t > 1 && on.vPaused === null && on.pressed === 'true', JSON.stringify(on));
     check('8b while playing, the No Promises row is highlighted and elapsed time shows', on.row === true && /^0:0[1-9]/.test(on.time || ''), `row=${on.row} time=${on.time}`);
     check('8b an analyser on the audio draws the level line', on.bars > 20, `bars=${on.bars}`);
     await btn.click(); await page.waitForTimeout(500);
     const off = await state(); await page.waitForTimeout(600); const off2 = await state();
-    check('8b pressing again pauses audio and band', off.paused && off.vPaused === true && off.pressed === 'false' && Math.abs(off2.t - off.t) < 0.01 && Math.abs(off2.vT - off.vT) < 0.01, JSON.stringify(off));
+    check('8b pressing again pauses the audio', off.paused && off.pressed === 'false' && Math.abs(off2.t - off.t) < 0.01, JSON.stringify(off));
     // The test server (python http.server) has no Range support, so the media cannot seek; run the rest of
     // the preview at 16x instead to reach its natural end.
     await page.evaluate(() => { document.querySelector('[data-preview]').playbackRate = 16; });
     await btn.click(); await page.waitForTimeout(3600);
     await page.evaluate(() => { document.querySelector('[data-preview]').playbackRate = 1; });
     const end = await state();
-    const moving = await page.evaluate(() => document.querySelector('.band-frame')?.classList.contains('is-moving'));
-    check('8b when the preview ends, the band stops and the control resets', end.paused && end.vPaused !== false && end.pressed === 'false' && end.t < 0.5 && !moving && !end.row && norm(await btn.innerText()) === 'Play No Promises', JSON.stringify({ ...end, moving }));
+    check('8b when the preview ends, the control resets', end.paused && end.pressed === 'false' && end.t < 0.5 && !end.row && norm(await btn.innerText()) === 'Play No Promises', JSON.stringify(end));
     await btn.click(); await page.waitForTimeout(1200);
     await goScene(page, 3); await page.waitForTimeout(800);
     const away = await state();
@@ -497,7 +502,7 @@ async function staticChecks(page, label, requests) {
   await scrollToF(page, 0); await page.waitForTimeout(300);
   const op = await openingPhoto(page);
   const canvases = await page.locator('canvas[data-particles]').count();
-  check(`10 ${label}: opening is the plain still photo, no particle field`, op.img && canvases === 0, JSON.stringify({ ...op, canvases }));
+  check(`10 ${label}: opening is the still band picture (no loop), and no particle field anywhere`, op.img && !op.video && canvases === 0, JSON.stringify({ ...op, canvases }));
 }
 
 async function reduced(browser) {
@@ -536,7 +541,7 @@ async function phone(browser) {
     await play.tap().catch(() => play.click());
     await page.waitForTimeout(2200);
     const ph = await page.evaluate(() => { const a = document.querySelector('[data-preview]'); return { t: a.currentTime, paused: a.paused, videos: document.querySelectorAll('[data-band] video').length }; });
-    check('11 phone: Play No Promises plays the audio over the still band (no loop)', !ph.paused && ph.t > 0.8 && ph.videos === 0, JSON.stringify(ph));
+    check('11 phone: Play No Promises plays the audio over the still photo (no video)', !ph.paused && ph.t > 0.8 && ph.videos === 0, JSON.stringify(ph));
     check('11 phone: no .mp4 requested', !requests.some((u) => /\.mp4(\?|$)/.test(u)), requests.filter((u) => /\.mp4/.test(u)).slice(0, 2).join(' '));
     check('11 phone: no errors', errors.length === 0, errors.slice(0, 2).join(' | '));
     const foreign = sameOriginOnly(requests);

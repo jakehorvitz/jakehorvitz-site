@@ -1,5 +1,5 @@
 /* The album room's one control, and the contact room's moving photo.
-   "Play No Promises" starts the real 30-second preview and the band loop together; the
+   "Play No Promises" starts the real 30-second preview; the
    picture listens to the audio through a WebAudio analyser. Audio never starts on its own. */
 const $ = (selector, parent = document) => parent.querySelector(selector);
 
@@ -16,7 +16,7 @@ export function createMusic({ motion, phone, isLive = () => true }) {
   const meter = $('[data-band-meter]');
   const light = $('.band-light');
   const g = meter?.getContext('2d');
-  let video = null, context = null, analyser = null, bins = null, wave = null, frameId = 0, playing = false;
+  let context = null, analyser = null, bins = null, wave = null, frameId = 0, playing = false;
   const videoAllowed = () => !phone.matches && !motion.matches && isLive();
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const duration = () => (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30);
@@ -24,21 +24,6 @@ export function createMusic({ motion, phone, isLive = () => true }) {
   function showTime() {
     time.firstChild.textContent = `${clock(audio.currentTime)} `;
     time.lastElementChild.textContent = `/ ${clock(Math.round(duration()))}`;
-  }
-  function ensureVideo() {
-    if (video || !videoAllowed()) return video;
-    video = document.createElement('video');
-    video.className = 'band-video';
-    video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
-    video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
-    video.preload = 'auto';
-    video.poster = poster.getAttribute('src');
-    video.src = 'assets/img/album/band.mp4';
-    // If the loop cannot play, the poster stays: the music still plays over the still band.
-    video.addEventListener('error', () => { video?.remove(); video = null; frame.classList.remove('is-moving'); });
-    video.addEventListener('playing', () => frame.classList.add('is-moving'));
-    poster.after(video);
-    return video;
   }
   function ensureAnalyser() {
     if (analyser) return true;
@@ -111,18 +96,13 @@ export function createMusic({ motion, phone, isLive = () => true }) {
   button.addEventListener('click', () => (audio.paused ? play() : pause()));
   audio.addEventListener('playing', () => {
     setState(true);
-    const v = ensureVideo();
-    v?.play().catch(() => {});
   });
   audio.addEventListener('pause', () => {
     if (audio.ended) return;
-    video?.pause();
     setState(false);
   });
   audio.addEventListener('ended', () => {
-    // The preview is over: the band stops and the room returns to the still picture.
-    if (video) { video.pause(); video.currentTime = 0; }
-    frame.classList.remove('is-moving');
+    // The preview is over: the control resets.
     audio.currentTime = 0;
     setState(false);
     row?.classList.remove('is-playing');
@@ -163,7 +143,6 @@ export function createMusic({ motion, phone, isLive = () => true }) {
     still() {
       // Reading mode: keep the music available, but no moving pictures.
       uprightVideo?.pause(); uprightVideo?.remove(); uprightVideo = null;
-      if (video) { video.pause(); video.remove(); video = null; frame.classList.remove('is-moving'); }
     },
   };
 }

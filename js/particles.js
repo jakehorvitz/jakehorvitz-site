@@ -1,9 +1,9 @@
 import * as THREE from '../assets/vendor/three.module.min.js';
 
-/* The opening photo as a live particle field. Every point takes its position and colour from the
+/* The album room's red-bass photo as a live particle field. Every point takes its position and colour from the
    photo's own pixels, cropped exactly like the <img> it replaces (object-fit: cover and the same
    object-position), so the picture reads as the photo at rest. It drifts, gives way to the pointer
-   and blows apart as the visitor scrolls on. The <img> stays in the DOM as the fallback. */
+   and blows apart as the visitor scrolls on to the next room. The <img> stays in the DOM as the fallback. */
 const VERTEX = /* glsl */`
   uniform vec2 uSize;
   uniform float uTime, uScatter, uIntro, uDpr, uSpacing, uPointerOn;
@@ -53,7 +53,7 @@ const FRAGMENT = /* glsl */`
     gl_FragColor = vec4(vColor * a, a);
   }`;
 
-export function createParticles({ figure, img, section, onState }) {
+export function createParticles({ figure, img, section, onState, scatter = [.04, .82] }) {
   const canvas = document.createElement('canvas');
   canvas.className = 'stage-particles';
   canvas.setAttribute('aria-hidden', 'true');
@@ -131,7 +131,7 @@ export function createParticles({ figure, img, section, onState }) {
   function scatterFromScroll() {
     const span = Math.max(1, section.offsetHeight - innerHeight * .4);
     const t = (scrollY - section.offsetTop) / span;
-    return Math.max(0, Math.min(1, (t - .04) / .82));
+    return Math.max(0, Math.min(1, (t - scatter[0]) / scatter[1]));
   }
   function render(now) {
     frame = 0;

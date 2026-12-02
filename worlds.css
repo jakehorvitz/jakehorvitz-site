@@ -65,20 +65,19 @@ h2{font-size:clamp(2.4rem,4vw,4.2rem)}h3{font-size:1.5rem;letter-spacing:-.02em}
 /* ================= 1 stage ================= */
 .hero{--room-accent:#ffc39a}
 [data-atmosphere='stage'] .room-shade{background:linear-gradient(90deg,#0b070dcc 0%,#0b070d80 30%,transparent 55%),linear-gradient(0deg,#0b070dcc,transparent 40%)}
-.stage-photo{position:absolute;top:0;bottom:0;right:0;left:30%;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
-.stage-photo img{width:100%;height:100%;object-fit:cover;object-position:42% 30%}
-.stage-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b070de6 0%,#0b070d00 32%)}
+/* The whole band, edge to edge: scaled to the width so nobody is cropped, and faded into the dark floor the headline stands on. */
+.stage-photo{position:absolute;inset:0;z-index:0;margin:0}
+.stage-photo img,.stage-video{position:absolute;top:0;left:0;width:100%;height:auto;max-height:100%;aspect-ratio:1934/1080;object-fit:cover;object-position:50% 20%}
+.stage-video{opacity:0;transition:opacity .35s}.stage-photo.is-moving .stage-video{opacity:1}
+.stage-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b070d 0%,#0b070df2 12%,#0b070d99 38%,#0b070d00 64%),linear-gradient(90deg,#0b070dcc 0,#0b070d00 44%)}
 .hero-inner{position:absolute;z-index:2;left:48px;bottom:56px;max-width:600px}
 .hero-title{font-size:clamp(2.8rem,4.6vw,5.4rem);font-weight:820;line-height:.95;letter-spacing:-.04em}
 .hl-line{display:block}
 .hero-tagline{font-size:14px;line-height:1.6;color:#efe6ee;max-width:46ch;margin:28px 0 0}
 .hero-cta{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:14px}
-.stage-photo img{transition:opacity 1.3s var(--out)}
-.stage-photo::before{content:'';position:absolute;inset:0;z-index:-1;background:#0b070d;opacity:0}
-.stage-photo.is-particles::before{opacity:var(--ground,1)}
 /* The live particle field sits exactly over the photo it was sampled from. */
 .stage-particles{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s var(--out)}
-.stage-photo.is-particles img{opacity:0}.stage-photo.is-particles .stage-particles{opacity:1}
+.band-frame>img{transition:opacity 1.3s var(--out)}.band-frame.is-particles>img{opacity:0}.band-frame.is-particles .stage-particles{opacity:1}
 .scroll-cue{position:absolute;z-index:4;left:50%;bottom:26px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:44px;padding:6px 8px 0;font:500 10px 'Martian Mono',monospace;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;color:#f4e4da;text-decoration:none;text-shadow:0 1px 8px #0b070d;transition:opacity .7s var(--out),translate .7s var(--out)}
 .scroll-cue i{position:relative;display:block;width:1px;height:46px;background:#ffffff73;overflow:hidden}
 .scroll-cue i::after{content:'';position:absolute;left:0;top:0;width:1px;height:45%;background:#fff;animation:cue 2s cubic-bezier(.65,0,.35,1) infinite}
@@ -231,15 +230,13 @@ h2{font-size:clamp(2.4rem,4vw,4.2rem)}h3{font-size:1.5rem;letter-spacing:-.02em}
 .project-room[data-room='claudex'] .room-copy p{color:#1c232d;margin:0;font-size:14px}
 .project-room[data-room='claudex'] .room-copy .act{margin:0}
 
-/* ================= album: the band, four real photos of me, one per instrument ================= */
+/* ================= album: the red-bass photo as a particle field, the player and the tracklist ================= */
 .album{--room-accent:#ffd0c4}
 [data-atmosphere='album'] .room-shade{background:linear-gradient(90deg,#0d0304f5 0,#0d0304d9 22%,#0d030466 34%,#0d030400 46%),linear-gradient(0deg,#0d0304 0,#0d0304eb 20%,#0d030400 40%),linear-gradient(#0d0304e6 0,#0d030400 24%)}
-.band-stage{position:absolute;z-index:1;right:0;top:calc(50% + 14px);width:min(calc(100vw - 404px),calc((100svh - 176px) * 1934 / 1080));margin:0;transform:translateY(-50%)}
+.band-stage{position:absolute;z-index:1;right:0;top:calc(50% + 14px);width:min(calc(100vw - 404px),calc((100svh - 176px) * 3 / 2));margin:0;transform:translateY(-50%)}
 /* Feathered into the red stage behind it, so the band stands in the room rather than in a frame. */
-.band-frame{position:relative;aspect-ratio:1934/1080;background:#1a0406;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%),linear-gradient(0deg,transparent 0,#000 6%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 8%),linear-gradient(0deg,transparent 0,#000 6%,#000 96%,transparent);mask-composite:intersect}
-.band-frame>img,.band-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.band-video{opacity:0;transition:opacity .35s}
-.band-frame.is-moving .band-video{opacity:1}
+.band-frame{position:relative;aspect-ratio:3/2;background:#0d0304;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%),linear-gradient(0deg,transparent 0,#000 6%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 8%),linear-gradient(0deg,transparent 0,#000 6%,#000 96%,transparent);mask-composite:intersect}
+.band-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .band-frame.is-missing{display:none}
 .band-light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 50% 0%,#ffd9b8,transparent 72%);mix-blend-mode:soft-light;opacity:calc(var(--level,0) * .85)}
 .band-meta{display:flex;align-items:flex-end;gap:24px;padding:10px 48px 0 9%}
@@ -345,7 +342,7 @@ h2{font-size:clamp(2.4rem,4vw,4.2rem)}h3{font-size:1.5rem;letter-spacing:-.02em}
   .hero-inner{left:32px}.agents-head{left:32px}.wall-layout{left:32px}
   .room-copy p{font-size:13.5px}
   .project-room[data-room='academic'] .room-copy,.project-room[data-room='songsheet'] .room-copy,.project-room[data-room='vfx'] .room-copy,.album-copy,.music-photos{left:32px}
-  .band-stage{width:min(calc(100vw - 344px),calc((100svh - 176px) * 1934 / 1080))}.album-copy{width:280px}
+  .band-stage{width:min(calc(100vw - 344px),calc((100svh - 176px) * 3 / 2))}.album-copy{width:280px}
   .console{left:32px;right:32px}.console-main,.readout{padding-left:36px}.readout+.readout{padding-left:24px}
 }
 /* Short desktop windows: tighten the alcove captions so they stay on the floor. */
@@ -368,9 +365,9 @@ h2{font-size:clamp(2.4rem,4vw,4.2rem)}h3{font-size:1.5rem;letter-spacing:-.02em}
   .room-atmosphere .room-shade{background:linear-gradient(#0b090cb3,#0b090ce6)!important}
   :is(.has-world,.static-mode,.js) .scene>.room-atmosphere{position:sticky;top:0;height:100svh;margin-bottom:-100svh;inset:auto}
   /* stage */
-  .stage-photo{position:relative;left:auto;inset:auto;order:-1;margin:0 -20px;height:62svh;-webkit-mask-image:linear-gradient(0deg,transparent,#000 30%);mask-image:linear-gradient(0deg,transparent,#000 30%)}
+  .stage-photo{position:relative;inset:auto;order:-1;margin:0 -20px;aspect-ratio:1934/1080}
   .stage-photo::after{display:none}
-  .hero .scene-pin{padding-top:56px}.hero-inner{margin-top:-90px}
+  .hero .scene-pin{padding-top:56px}.hero-inner{margin-top:22px}
   .hero-title{font-size:clamp(2.4rem,11vw,3.6rem)}
   .scroll-cue{display:none}
   /* agents */
