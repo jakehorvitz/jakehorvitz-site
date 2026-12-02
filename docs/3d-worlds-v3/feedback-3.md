@@ -94,3 +94,9 @@ Owner note, verbatim: "nvm fuck this restore it to the way it was before where i
 Change: the page is back to the round 3e arrangement (one-stage band in the album room, played by "Play No Promises"), with the white T-shirt version of the band. The particle effect stays removed: the opening shows the red-bass photo as a plain photo in its original frame. The preview still loops (round 3h). accept-v3 (proposed): 91/91. A different opening treatment is not chosen yet.
 
 Round 3j follow-up: the drummer's and pianist's faces were redrawn in the still (only those two faces changed, using his real photos as references) and the clip re-animated with all faces held still. New `band.jpg` / `band.mp4`. Credits: 12 (still 2, clip 10); 38 of the 40 allowed used. accept-v3: 91/91.
+
+## Round 3l, 2026-12-02: drummer redrawn sharp
+
+Owner note, verbatim, on a zoomed crop of the drummer: "bro fix this shit make it clear and look like me high quality also make my biceps bigger". Asked about credits (the 40 were used up), he chose "Yes, up to 20 more".
+
+Change: the drummer was cut out as a close-up, redrawn from his real photos (sharp face, bigger biceps and shoulders), animated on his own at full resolution, and blended back into the stage still and clip with a feathered mask. The band loop is now served at 1934x1080. Credits: 12 (still 2, clip 10); 8 of the extra 20 left. accept-v3: 91/91.
