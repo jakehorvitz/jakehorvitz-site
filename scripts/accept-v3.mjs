@@ -23,7 +23,7 @@
 // - 9 removed rooms and the "How I build" nav link are gone (notes 2, 4, 5).
 // - 8b album player: no autoplay; Play starts audio and band loop together; pause stops both; end resets;
 //   leaving the room pauses; the No Promises row highlights; an analyser draws from the audio (note 3).
-// - 10 reduced / no WebGL: the opening is the plain still photo, no particle canvas (note 1 fallback).
+// - 10 reduced / no WebGL: the opening is the still tool picture, no loop, no particle canvas.
 // - 11 phone: Play works with audio only and still requests no .mp4 (note 3 + existing phone rule).
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -121,7 +121,7 @@ async function openingPhoto(page) {
   return page.evaluate(() => {
     const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.width > 200 && r.height > 150 && r.bottom > 0 && r.top < innerHeight; };
     const opacity = (el) => { let o = 1; for (let e = el; e; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
-    const img = [...document.querySelectorAll('[data-scene="stage"] img')].some((el) => /campaign\/bass/.test(el.currentSrc || el.src) && el.naturalWidth > 0 && onScreen(el) && opacity(el) > 0.5);
+    const img = [...document.querySelectorAll('[data-scene="stage"] [data-stage-photo] img')].some((el) => /opening\/tools\.jpg/.test(el.currentSrc || el.src) && el.naturalWidth > 0 && onScreen(el) && opacity(el) > 0.5);
     const particles = [...document.querySelectorAll('[data-scene="stage"] canvas[data-particles]')].some((el) => /campaign\/bass/.test(el.dataset.src || '') && onScreen(el) && opacity(el) > 0.5 && window.__site?.particles?.live === true);
     return { img, particles };
   });
@@ -166,7 +166,10 @@ async function desktop(browser) {
     check('3 opening has the headline', (await stage.count()) > 0 && lc(await stage.innerText().catch(() => '')).includes(HEADLINE.toLowerCase()));
     await scrollToF(page, 0); await page.waitForTimeout(300);
     const shown = await openingPhoto(page);
-    check('3 opening shows the red-bass photo (assets/img/campaign/bass) as a plain photo', shown.img, JSON.stringify(shown));
+    check('3 opening shows the tool picture (assets/img/opening/tools.jpg) (round 3m)', shown.img, JSON.stringify(shown));
+    await page.waitForTimeout(1500);
+    const tool = await page.evaluate(() => { const v = document.querySelector('[data-scene="stage"] [data-stage-photo] video'); return v ? { paused: v.paused, t: v.currentTime, muted: v.muted, loop: v.loop, src: v.currentSrc.split('/').pop() } : null; });
+    check('3 opening tool animation loops silently (round 3m)', !!tool && !tool.paused && tool.t > 0.3 && tool.muted && tool.loop && tool.src === 'tools.mp4', JSON.stringify(tool));
     const noBass = await page.evaluate(() => !document.querySelector('[data-bass], .stage-instrument, [data-string], [data-fret-string], .bass-sound')
       && ![...document.querySelectorAll('[data-scene="stage"] button')].some((b) => /^(E|A|D|G|Sound (on|off))$/.test(b.textContent.trim())));
     check('3 no 3D bass model, E/A/D/G or sound controls in the opening', noBass);
@@ -469,7 +472,7 @@ async function staticChecks(page, label, requests) {
   await scrollToF(page, 0); await page.waitForTimeout(300);
   const op = await openingPhoto(page);
   const canvases = await page.locator('canvas[data-particles]').count();
-  check(`10 ${label}: opening is the plain still photo, no particle field`, op.img && canvases === 0, JSON.stringify({ ...op, canvases }));
+  check(`10 ${label}: opening is the still tool picture (no loop), no particle field`, op.img && canvases === 0, JSON.stringify({ ...op, canvases }));
 }
 
 async function reduced(browser) {

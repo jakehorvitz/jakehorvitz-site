@@ -100,3 +100,11 @@ Round 3j follow-up: the drummer's and pianist's faces were redrawn in the still 
 Owner note, verbatim, on a zoomed crop of the drummer: "bro fix this shit make it clear and look like me high quality also make my biceps bigger". Asked about credits (the 40 were used up), he chose "Yes, up to 20 more".
 
 Change: the drummer was cut out as a close-up, redrawn from his real photos (sharp face, bigger biceps and shoulders), animated on his own at full resolution, and blended back into the stage still and clip with a feathered mask. The band loop is now served at 1934x1080. Credits: 12 (still 2, clip 10); 8 of the extra 20 left. accept-v3: 91/91.
+
+## Round 3m, 2026-12-02: the opening is a tool that transforms
+
+Owner note, verbatim, on what replaces the particles: "make like a tool tansforming into different shits like high quality animations btw". Asked, he chose "Your work" (wrench, bass guitar, studio microphone, laptop, back to the wrench) and "Generated video, ~32 credits".
+
+Change: the opening figure is now `assets/img/opening/tools.mp4` over `tools.jpg`: a chrome wrench on a dark stage that turns into a red bass, a studio microphone and a laptop, looping silently on desktop when motion is allowed (still picture otherwise). The red-bass photo is no longer in the opening.
+
+Incomplete: the account ran out of credits after two of the four morph clips (wrench to bass, microphone to laptop). The other two changes (bass to microphone, laptop to wrench) are one-second dissolves, not morphs. My credit estimates were too low: image edits cost 3.5 to 4.75 each, not 2. Balance after this round: 4.86. accept-v3 (proposed): 92/92.

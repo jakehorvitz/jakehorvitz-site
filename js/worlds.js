@@ -353,6 +353,7 @@ function staticMode() {
   $$('.room-shot').forEach(el => el.style.removeProperty('translate'));
   rooms?.still();
   music?.still();
+  syncStageLoop();
   // Preserve GIF stillness as well as camera and video stillness in the fallback.
   for (const [animated, still] of [['invisible/vanish.gif','invisible/vanish-still.jpg'], ['album-particles/scene.gif','album-particles/scene-still.jpg']]) {
     $$(`img[src="assets/img/${animated}"]`).forEach(img => { img.src = `assets/img/${still}`; });
@@ -364,7 +365,37 @@ function ready() {
   clearTimeout(window.__worldSafety);
   bootFinished = true; site.ready = true; loader.hidden = true;
   measure(); openHash();
+  setTimeout(syncStageLoop, 60);
 }
+/* ---------- opening: a tool that keeps turning into what I make with it (desktop, motion allowed, WebGL) ---------- */
+const stageLoopWanted = () => !!graphics && !readingMode && !motion.matches && innerWidth >= 900;
+let stageVideo = null, stageWatcher = null;
+function syncStageLoop() {
+  const figure = $('[data-stage-photo]');
+  if (!stageLoopWanted()) {
+    stageWatcher?.disconnect(); stageWatcher = null;
+    stageVideo?.pause(); stageVideo?.remove(); stageVideo = null;
+    figure.classList.remove('is-moving');
+    return;
+  }
+  if (stageVideo) return;
+  const video = stageVideo = document.createElement('video');
+  video.className = 'stage-video';
+  video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
+  video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
+  video.preload = 'auto';
+  video.poster = $('img', figure).getAttribute('src');
+  video.src = 'assets/img/opening/tools.mp4';
+  // If the loop cannot play, the still picture stays.
+  video.addEventListener('error', () => { if (stageVideo === video) { video.remove(); stageVideo = null; figure.classList.remove('is-moving'); } });
+  video.addEventListener('playing', () => figure.classList.add('is-moving'));
+  $('img', figure).after(video);
+  stageWatcher = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) video.play().catch(() => {}); else video.pause();
+  });
+  stageWatcher.observe(figure);
+}
+addEventListener('resize', () => { if (bootFinished) syncStageLoop(); }, { passive: true });
 function loadImages(urls) {
   let complete = 0;
   return Promise.all(urls.map(url => new Promise(resolve => {
@@ -383,7 +414,7 @@ function loadImages(urls) {
 async function boot() {
   measure();
   const started = performance.now();
-  const initialAssets = ['assets/backdrops/stage.jpg','assets/img/campaign/bass.jpg',
+  const initialAssets = ['assets/backdrops/stage.jpg','assets/img/opening/tools.jpg',
     ...$$('.agent-face img').map(img => img.getAttribute('src'))];
   await loadImages([...new Set(initialAssets)]);
   if (!motion.matches && !readingMode) {
