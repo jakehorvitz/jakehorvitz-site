@@ -56,3 +56,9 @@ Change: contact caption is now "Upright bass."; the same wording under the band 
 Owner note, verbatim: "also can we get the full video involved or the full bass I mean make sure nothing is cut off". Asked how to get the full bass in, he chose "Rebuild the hidden part" (remove the saxophonist's side, model draws the covered part of the bass, re-animate, about 8 credits over the 150 cap).
 
 Change: `upright-stage.jpg` extended to the right with an outpaint (original pixels kept, right side of the bass body and the curtain behind it are generated), trimmed to 1150x2048 and re-animated. New `assets/img/music/upright-loop.mp4` / `.jpg`; contact frame and labels resized to match. The band strip uses the same full-bass clip and is now 2086:1080 so no panel is cropped to fit.
+
+## Round 3e, 2026-12-01: one-stage band
+
+Owner note, verbatim, on the four-panel band: "yes right idea but I liked it the way they were all on stage keep the faces as realistic as possible and have me play the upright drums keyboard (or paino) drums nad guitar and make sure I play the whole song". Asked, he chose: "Up to 40 more" credits; lineup "Upright, drums, piano, guitar"; full song "find the file on my mac or on drive". The full No Promises track was not found on the Mac or Drive; told so, he said: "bet band plays 30 thats chill".
+
+Change: `assets/img/album/band.jpg` / `band.mp4` are now one generated stage picture (four of him: upright bass, drums, piano, guitar) made from his four real photos as references, animated with the first and last frame pinned to the still so the faces hold. 1934x1080 poster, 1612x900 loop, 280 frames. The band frame is 1934:1080. The stage picture is generated, not a photograph; the "The real photos" strip below is unchanged. Audio is still the 30 s preview. Credits this round: 14 (two stills 4, one clip 10).
