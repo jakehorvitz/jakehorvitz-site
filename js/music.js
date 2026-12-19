@@ -18,7 +18,7 @@ export function createMusic({ motion, phone, isLive = () => true }) {
   const light = $('.band-light');
   const g = meter?.getContext('2d');
   let video = null, context = null, analyser = null, bins = null, wave = null, frameId = 0, playing = false;
-  const videoAllowed = () => !phone.matches && !motion.matches && isLive();
+  const uprightVideoAllowed = () => !phone.matches && !motion.matches && isLive();
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const duration = () => (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30);
 
@@ -27,7 +27,9 @@ export function createMusic({ motion, phone, isLive = () => true }) {
     time.lastElementChild.textContent = `/ ${clock(Math.round(duration()))}`;
   }
   function ensureVideo() {
-    if (video || !videoAllowed()) return video;
+    // The band is user-initiated and independent of the WebGL scene.
+    if (motion.matches) return null;
+    if (video) return video;
     video = document.createElement('video');
     video.className = 'band-video';
     video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
@@ -145,7 +147,7 @@ export function createMusic({ motion, phone, isLive = () => true }) {
   let uprightVideo = null;
   function uprightNear(on) {
     if (!upright) return;
-    if (on && videoAllowed()) {
+    if (on && uprightVideoAllowed()) {
       if (!uprightVideo) {
         uprightVideo = document.createElement('video');
         uprightVideo.muted = true; uprightVideo.defaultMuted = true; uprightVideo.loop = true; uprightVideo.playsInline = true;
@@ -162,9 +164,9 @@ export function createMusic({ motion, phone, isLive = () => true }) {
 
   return {
     still() {
-      // Reading mode: keep the music available, but no moving pictures.
+      // Stop ambient motion. The user-started band only stops for reduced motion.
       uprightVideo?.pause(); uprightVideo?.remove(); uprightVideo = null;
-      if (video) { video.pause(); video.remove(); video = null; frame.classList.remove('is-moving'); }
+      if (motion.matches && video) { video.pause(); video.remove(); video = null; frame.classList.remove('is-moving'); }
     },
   };
 }

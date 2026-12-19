@@ -1,3 +1,5 @@
+import { gallery } from './gallery.js';
+import { setupDemos } from './demos.js';
 /* The original HTML copy remains canonical. Motion progressively enhances the rooms. */
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -12,12 +14,11 @@ const sources = new Map($$('.project-source').map(el => [el.id.slice(2), el]));
 sources.set('pipeline', sources.get('horvitz-pipeline'));
 const atmospheres = $$('[data-atmosphere]');
 const homes = new Map(atmospheres.map(el => [el, el.parentElement]));
-const screens = new Map($$('[data-project-screen]').map(el => [el.dataset.projectScreen, el]));
 const videos = new Map();
 const agentThresholds = [.1, .3, .5];
 let graphics = null, offsets = [], pendingFrame = 0, progress = 0;
-let activeSource = null, opener = null, selectedScreen = null, screenHome = null;
-let screenNext = null, flight = null, readingMode = root.classList.contains('static-mode');
+let activeSource = null, opener = null;
+let readingMode = root.classList.contains('static-mode');
 let bootFinished = false;
 let rooms = null, music = null, atmosFixed = false;
 const LAST = sections.length - 1;
@@ -63,7 +64,7 @@ function update() {
     else a.removeAttribute('aria-current');
   });
   $$('[data-agent]').forEach((agent, i) => {
-    const arrived = readingMode || index > 2 || (index === 2 && fraction >= agentThresholds[i]);
+    const arrived = readingMode || index >= 2;
     agent.classList.toggle('is-in', arrived);
   });
   if (graphics) {
@@ -218,43 +219,34 @@ function initCarousel(article) {
     show(0);
   });
 }
-function preview(slug) {
-  screens.forEach((screen, name) => screen.classList.toggle('is-preview', name === slug));
-  $$('[data-project]').forEach(a => a.classList.toggle('is-active', a.dataset.project === slug));
+const order = $$('[data-piece]').map(button => button.dataset.piece);
+const next = $('[data-next]');
+function restoreArticle(){
+  if (!activeSource) return;
+  const article = $('.proj', dialog);
+  $('h3', article).removeAttribute('id');
+  $$('audio,video', article).forEach(media => media.pause());
+  activeSource.append(article);
+  activeSource = null;
 }
-$('.work-list').addEventListener('pointerleave', () => { if (!dialog.open) preview(null); });
-$('.work-list').addEventListener('focusout', event => { if (!event.relatedTarget?.closest?.('.work-list') && !dialog.open) preview(null); });
 function openProject(slug, trigger) {
   const source = sources.get(slug);
-  if (!source || dialog.open) return;
-  activeSource = source;
+  if (!source) return;
   const canonical = slug === 'horvitz-pipeline' ? 'pipeline' : slug;
-  opener = trigger || $(`[data-project="${canonical}"]`);
+  if (!dialog.open) opener = trigger || $(`[data-piece="${canonical}"]`);
+  restoreArticle();
+  activeSource = source;
   const article = $('.proj', source);
   initCarousel(article);
   $('h3', article).id = 'project-dialog-title';
   $('.detail-content', dialog).append(article);
-  const screen = screens.get(canonical);
-  const start = screen?.getBoundingClientRect();
-  if (screen) {
-    ['transform', 'opacity', 'z-index'].forEach(k => screen.style.removeProperty(k));
-    selectedScreen = screen; screenHome = screen.parentElement; screenNext = screen.nextSibling;
-    $('.detail-screen-slot', dialog).append(screen);
-    screen.classList.add('is-front'); screen.removeAttribute('aria-hidden');
-    $$('img', screen).forEach(img => { img.loading = 'eager'; });
-  }
-  root.style.overflow = 'hidden';
-  dialog.showModal(); dialog.scrollTop = 0;
-  if (screen && start?.width && start?.height && innerWidth >= 900 && !motion.matches && !readingMode) {
-    const end = screen.getBoundingClientRect();
-    const dx = start.left + start.width / 2 - end.left - end.width / 2;
-    const dy = start.top + start.height / 2 - end.top - end.height / 2;
-    flight = screen.animate([
-      { transform: `translate(${dx}px,${dy}px) scale(${start.width / end.width}) rotateY(-22deg) rotateZ(3deg)` },
-      { transform: 'translate(0,0) scale(1) rotateY(0) rotateZ(0)' }
-    ], { duration: 1250, easing: 'cubic-bezier(.16,1,.3,1)' });
-  }
-  $('[data-close-detail]').focus({ preventScroll: true });
+  const i = order.indexOf(canonical);
+  const following = i<0 ? 'websites' : order[i+1];
+  next.textContent = i<0 ? '← Websites' : following ? 'Next · '+$('summary',sources.get(following)).textContent+' →' : 'Back to gallery';
+  next.onclick = () => following ? openProject(following) : dialog.close();
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  $('[data-close-detail]').focus({preventScroll:true});
 }
 function closeProject() { if (dialog.open) dialog.close(); }
 $('[data-close-detail]').addEventListener('click', closeProject);
@@ -265,36 +257,57 @@ dialog.addEventListener('click', event => {
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeProject();
 });
 dialog.addEventListener('close', () => {
-  flight?.cancel(); flight = null;
-  if (activeSource) {
-    const article = $('.proj', dialog);
-    $('h3', article)?.removeAttribute('id');
-    activeSource.append(article);
-  }
-  if (selectedScreen) {
-    selectedScreen.classList.remove('is-front'); selectedScreen.setAttribute('aria-hidden', 'true');
-    screenHome.insertBefore(selectedScreen, screenNext);
-  }
-  selectedScreen = screenHome = screenNext = activeSource = null;
-  root.style.overflow = '';
-  opener?.focus({ preventScroll: true }); opener = null;
+  restoreArticle();
+  opener?.focus({preventScroll:true});
+  opener = null;
   measure();
 });
-$$('[data-project], [data-room-open]').forEach(control => {
+$$('[data-project], [data-room-open], [data-site]').forEach(control => {
   control.addEventListener('click', event => {
-    event.preventDefault(); openProject(control.dataset.project || control.dataset.roomOpen, control);
+    event.preventDefault();
+    openProject(control.dataset.project || control.dataset.roomOpen || control.dataset.site, control);
   });
-  if (control.hasAttribute('data-project')) {
-    control.addEventListener('pointerenter', () => preview(control.dataset.project));
-    control.addEventListener('focus', () => preview(control.dataset.project));
-  }
 });
+$$('[data-meet]').forEach(button=>{
+  const card = button.nextElementSibling;
+  button.onclick=()=>card.showModal();
+  card.addEventListener('click',event=>{
+    const r=card.getBoundingClientRect();
+    if (event.target===card && (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)) card.close();
+  });
+  const portrait=button.closest('article').querySelector('.agent-call');
+  portrait.onclick=()=>button.click();
+});
+const roster = $('.roster');
+const cast = $$('.cast button');
+function highlightAgent() {
+  const mid=roster.getBoundingClientRect().left+roster.clientWidth/2;
+  const distances=$$('.agent',roster).map(el=>{
+    const rect=el.getBoundingClientRect();
+    return Math.abs(rect.left+rect.width/2-mid);
+  });
+  const current=distances.indexOf(Math.min(...distances));
+  cast.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+}
+cast.forEach((button,i)=>button.onclick=()=>{
+  const el=roster.children[i];
+  roster.scrollTo({left:el.offsetLeft-(roster.clientWidth-el.clientWidth)/2,behavior:motion.matches?'instant':'smooth'});
+});
+roster.addEventListener('scroll',highlightAgent,{passive:true});
+addEventListener('resize',highlightAgent);
+highlightAgent();
+gallery(openProject,dialog,motion);
+setupDemos(motion);
 // Native details remain the complete reading path if the enhancement cannot boot.
 $('.project-library').hidden = true;
 function openHash() {
   const slug = location.hash.startsWith('#p-') ? location.hash.slice(3) : null;
   if (slug && sources.has(slug)) {
     $('#projects').scrollIntoView(); openProject(slug);
+  }
+  if (['#album','#contact','#projects','#agents'].includes(location.hash)) {
+    $(location.hash).scrollIntoView({behavior:'instant'});
+    return;
   }
   const agent = $(`[data-agent][id="${location.hash.slice(1).replace(/[^a-z-]/g, '')}"]`);
   if (agent) revealAgent(agent);
@@ -367,13 +380,37 @@ function ready() {
   measure(); openHash();
   setTimeout(syncStageLoop, 60);
 }
-/* ---------- opening: a tool that keeps turning into what I make with it (desktop, motion allowed, WebGL) ---------- */
-const stageLoopWanted = () => !!graphics && !readingMode && !motion.matches && innerWidth >= 900;
+/* ---------- opening: a tool that keeps turning into what I make with it (user-controlled motion) ---------- */
+const stageLoopWanted = () => !motion.matches && !navigator.connection?.saveData;
+const cues = $('.stage-cues');
+let stagePaused = false;
+function wireCues(video) {
+  const toggle = $('[data-toggle]', cues);
+  function updateCues() {
+    const t = video.currentTime;
+    const active = t<2 || t>=19 ? -1 : t<7 ? 0 : t<13 ? 1 : 2;
+    $$('[data-cue]', cues).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+    toggle.textContent=video.paused?'▶':'Ⅱ';
+    toggle.setAttribute('aria-label',video.paused?'Play animation':'Pause animation');
+  }
+  video.addEventListener('loadedmetadata',()=>{ cues.hidden=false; updateCues(); });
+  for (const event of ['timeupdate','play','pause']) video.addEventListener(event,updateCues);
+  toggle.onclick=()=>{
+    stagePaused=!video.paused;
+    if (stagePaused) video.pause();
+    else video.play().catch(updateCues);
+  };
+  $$('[data-cue]',cues).forEach(b=>b.onclick=()=>{
+    video.currentTime=Number(b.dataset.cue);
+    if (!stagePaused) video.play().catch(updateCues);
+    updateCues();
+  });
+}
 let stageVideo = null, stageWatcher = null;
 function syncStageLoop() {
   const figure = $('[data-stage-photo]');
   if (!stageLoopWanted()) {
-    stageWatcher?.disconnect(); stageWatcher = null;
+    cues.hidden=true; stageWatcher?.disconnect(); stageWatcher = null;
     stageVideo?.pause(); stageVideo?.remove(); stageVideo = null;
     figure.classList.remove('is-moving');
     return;
@@ -385,13 +422,14 @@ function syncStageLoop() {
   video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
   video.preload = 'auto';
   video.poster = $('img', figure).getAttribute('src');
+  wireCues(video);
   video.src = 'assets/img/opening/tools.mp4';
   // If the loop cannot play, the still picture stays.
-  video.addEventListener('error', () => { if (stageVideo === video) { video.remove(); stageVideo = null; figure.classList.remove('is-moving'); } });
+  video.addEventListener('error', () => { if (stageVideo === video) { cues.hidden=true; video.remove(); stageVideo = null; figure.classList.remove('is-moving'); } });
   video.addEventListener('playing', () => figure.classList.add('is-moving'));
   $('img', figure).after(video);
   stageWatcher = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) video.play().catch(() => {}); else video.pause();
+    if (!stagePaused && entries.some(e => e.isIntersecting)) video.play().catch(() => {}); else video.pause();
   });
   stageWatcher.observe(figure);
 }
@@ -439,13 +477,14 @@ async function boot() {
 }
 motion.addEventListener('change', event => {
   site.reducedMotion = event.matches;
-  if (event.matches) { flight?.cancel(); staticMode(); }
+  if (event.matches) { staticMode(); }
+  syncStageLoop();
 });
 import('./music.js').then(({ createMusic }) => {
   music = createMusic({ motion, phone: matchMedia('(max-width: 899px)'), isLive: () => !!graphics && !readingMode });
 }).catch(() => {});
 import('./rooms.js').then(({ createRooms }) => {
-  rooms = createRooms({ site, screens, dialog, motion, phone, isLive: () => !!graphics && !readingMode });
+  rooms = createRooms({ site, motion, phone, isLive: () => !!graphics && !readingMode });
   rooms.tick(site.scene);
 }).catch(() => {});
 boot().catch(() => { staticMode(); if (!bootFinished) ready(); });

@@ -3,25 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jake Horvitz | AI Projects</title>
-<meta name="description" content="Ten projects engineered solo by Jake Horvitz using Claude Code: a gated deployment pipeline, three voice/video-interactive agents, a personal voice assistant, and custom operations platforms driving live music, real estate, and campus governance.">
+<title>Jake Horvitz | Musician & AI Entrepreneur</title>
+<meta name="description" content="Jake Horvitz, a musician and AI entrepreneur at UCSB, builds tools for creative work. Explore SongSheet, meet the agents and hear his first jazz EP.">
 <meta name="theme-color" content="#0d080b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jake Horvitz">
-<meta property="og:title" content="Jake Horvitz | AI Projects">
-<meta property="og:description" content="Ten projects engineered solo with Claude Code: a gated deployment pipeline, three voice/video-interactive agents, a personal voice assistant, and custom operations platforms driving live music, real estate, and campus governance.">
+<meta property="og:title" content="Jake Horvitz | Musician & AI Entrepreneur">
+<meta property="og:description" content="Jake Horvitz, a musician and AI entrepreneur at UCSB, builds tools for creative work. Explore SongSheet, meet the agents and hear his first jazz EP.">
 <meta property="og:url" content="https://jakehorvitz.com/">
 <meta property="og:image" content="https://jakehorvitz.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jake Horvitz | AI Projects">
-<meta name="twitter:description" content="Ten projects engineered solo with Claude Code, where AI meets live music.">
+<meta name="twitter:title" content="Jake Horvitz | Musician & AI Entrepreneur">
+<meta name="twitter:description" content="Jake Horvitz, a musician and AI entrepreneur at UCSB, builds tools for creative work. Explore SongSheet, meet the agents and hear his first jazz EP.">
 <meta name="twitter:image" content="https://jakehorvitz.com/assets/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d080b'/%3E%3Cpath d='M8 22 H56' stroke='%23e0418f' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M8 32 Q32 40 56 32' fill='none' stroke='%23f2c14e' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M8 42 H56' stroke='%23d9d2d6' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="worlds.css">
+<link rel="stylesheet" href="gallery.css">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Jake Horvitz","url":"https://jakehorvitz.com/","affiliation":{"@type":"CollegeOrUniversity","name":"UC Santa Barbara"},"sameAs":["https://github.com/jakehorvitz","https://www.linkedin.com/in/jakehorvitz/"]}
@@ -29,7 +30,7 @@
 <script type="module" src="js/worlds.js"></script>
 <script>
 // Fail open to the complete static page if a module or a graphics driver fails.
-window.__site = {ready:false,scene:0,scenes:['loader','stage','agents','wall','room-academic','room-pipeline','room-songsheet','room-vfx','room-claudex','album','contact'],reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,webgl:false};
+window.__site = {ready:false,scene:0,scenes:['loader','stage','agents','wall','room-songsheet','room-pipeline','room-claudex','room-academic','room-vfx','album','contact'],reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,webgl:false};
 document.documentElement.classList.add('js');
 window.__worldSafety = setTimeout(function () {
   if (window.__site.ready) return;
@@ -49,12 +50,16 @@ window.__worldSafety = setTimeout(function () {
 <main id="journey"><div class="entry-marker" data-scene="loader" aria-hidden="true"></div>
 <section id="top" class="scene hero" data-scene="stage"><div class="room-atmosphere" data-atmosphere="stage" aria-hidden="true"><img data-backdrop="stage" src="assets/backdrops/stage.jpg" alt="" width="1920" height="1080" decoding="async" loading="eager"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
   <figure class="stage-photo" data-stage-photo><img src="assets/img/opening/tools.jpg" alt="A chrome wrench floating on a dark stage under magenta and amber lights. In the animation it turns into a red bass guitar, a studio microphone and a laptop." width="1376" height="768" fetchpriority="high"></figure>
+  <div class="stage-cues" hidden role="group" aria-label="Opening animation">
+    <button data-cue="4">Bass</button><button data-cue="9">Mic</button><button data-cue="16">Code</button>
+    <button data-toggle aria-label="Pause animation">Ⅱ</button>
+  </div>
   <div class="hero-inner">
     <h1 class="hero-title" id="heroTitle">
-      <span class="sr-only">I build the tools you need and run the operations behind them.</span>
-      <span class="hl" aria-hidden="true"><span class="hl-line">I build the tools</span> <span class="hl-line">you need and run</span> <span class="hl-line">the operations</span> <span class="hl-line">behind them.</span></span>
+      <span class="sr-only">I build AI tools for people who make music.</span>
+      <span class="hl" aria-hidden="true"><span class="hl-line">I build AI tools</span> <span class="hl-line">for people who</span> <span class="hl-line">make music.</span></span>
     </h1>
-    <p class="hero-tagline" id="heroTagline">Thirteen projects, all built solo. Three agents I video-call and hand tasks mid-call, a build pipeline that will not let me skip a step, a voice assistant that spawns its own coding agents, and the operations software behind live music, real estate, and campus politics.</p>
+    <p class="hero-tagline" id="heroTagline">I’m Jake Horvitz, a musician and AI entrepreneur at UCSB. I want artists to have more freedom to create, control over what they share, and credit for their work.</p>
     <div class="hero-cta">
       <a class="act" href="#agents">Meet the agents <span class="arrow" aria-hidden="true">&darr;</span></a>
       <a class="act" href="#projects">See the projects</a>
@@ -65,36 +70,49 @@ window.__worldSafety = setTimeout(function () {
 </div></section>
 <section id="agents" class="scene agents" data-scene="agents"><div class="room-atmosphere" data-atmosphere="agents" aria-hidden="true"><img data-backdrop="agents" data-still src="assets/backdrops/agents.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="alcove-haze"></div></div><div class="scene-pin">
   <div class="agents-head">
-    <h2>Three agents. They draft, I send.</h2>
-    <p>Bartok finds work, JARVIS runs errands, and the Philosopher asks questions. I video-call all three through Agent FaceTime, a mobile portal I built where each one shows up as a photoreal avatar. I say a trigger word mid-call, a runner on my Mac or a cloud droplet picks up the task, and the agent reads the result back on the call.</p>
+    <h2>Meet the agents</h2>
+    <p>I built Agent FaceTime so I could talk through an idea, hand off a project or ask for a second opinion.</p>
   </div>
+  <div class="cast" role="group" aria-label="Choose an agent"><button>Bartok</button><button>JARVIS</button><button>Philosopher</button></div>
   <div class="roster">
     <article class="agent" id="agent-bartok" data-agent="bartok">
       <div class="agent-call" data-name="Bartok"><span class="agent-glow" aria-hidden="true"></span><div class="agent-face"><img src="assets/img/agents/avatar-bartok.jpg" alt="Bartok's avatar: a woman with long blonde hair and round glasses in a sage sweater, lit by window light." loading="lazy" decoding="async" width="800" height="800"></div></div>
       <div class="agent-body">
-        <div class="agent-head"><h3>Bartok</h3><span class="agent-tag">revenue agent &middot; all business</span></div>
-        <p>Bartok runs on a DigitalOcean droplet and looks for work around the clock: website mockups for local businesses, gigs, inbound leads. It is direct and thinks in unit economics. It says "that is queued for your approval" instead of pretending something already went out, and it does not inflate numbers. When I say "commit" on a call, that is a logged decision.</p>
-        <div class="agent-rules"><span class="rule no">spends money</span><span class="rule no">sends without approval</span><span class="rule yes">drafts, pitches, deliverables</span><span class="rule yes">runs on the droplet</span></div>
+        <div class="agent-head"><h3>Bartok</h3><span class="agent-tag">Revenue</span></div>
+        <p>Bartok looks for paid work online, builds sample websites for local businesses and drafts pitches for me to review.</p>
+        <button class="meet" data-meet="bartok" aria-haspopup="dialog">Meet Bartok ↗</button>
+        <dialog class="intro-card" aria-label="Bartok"><form method="dialog"><button>Close ×</button></form>
+          <img src="assets/img/agents/avatar-bartok.jpg" alt=""><small>Agent FaceTime · Example</small>
+          <h3>Bartok</h3><p>I might spot a venue with an out-of-date calendar, build a sample shows page and draft a pitch for Jake.</p>
+        </dialog>
       </div>
     </article>
     <article class="agent" id="agent-jarvis" data-agent="jarvis">
       <div class="agent-call" data-name="JARVIS"><span class="agent-glow" aria-hidden="true"></span><div class="agent-face"><img src="assets/img/agents/avatar-jarvis.jpg" alt="JARVIS's avatar: a photoreal clone of Jake's own face, smiling, in a light blue polo." loading="lazy" decoding="async" width="800" height="800"></div></div>
       <div class="agent-body">
-        <div class="agent-head"><h3>JARVIS</h3><span class="agent-tag">butler wit &middot; wears my face</span></div>
-        <p>The generalist. During our FaceTime sessions, JARVIS wears a photoreal clone of my face. Dry, one or two sentences at a time. I hand it an errand, it responds "Task accepted," and a runner on my Mac picks it up. When I ask for something bigger, JARVIS responds "Build accepted," and a Claude Code session starts on my machine while we keep talking. If JARVIS is unsure about any task, it follows up by asking me questions, all while logging the change in my Claude Code memory.</p>
-        <div class="agent-rules"><span class="rule yes">task accepted: Mac runner</span><span class="rule yes">build accepted: Claude Code</span><span class="rule no">invents facts</span></div>
+        <div class="agent-head"><h3>JARVIS</h3><span class="agent-tag">Orchestration</span></div>
+        <p>I call JARVIS to coordinate projects. He hands coding tasks to Claude Code. Yes, that’s my face.</p>
+        <button class="meet" data-meet="jarvis" aria-haspopup="dialog">Meet JARVIS ↗</button>
+        <dialog class="intro-card" aria-label="JARVIS"><form method="dialog"><button>Close ×</button></form>
+          <img src="assets/img/agents/avatar-jarvis.jpg" alt=""><small>Agent FaceTime · Example</small>
+          <h3>JARVIS</h3><p>Imagine Jake calls between rehearsals and asks for a setlist timer. I can brief Claude Code on the build and bring the result back.</p>
+        </dialog>
       </div>
     </article>
     <article class="agent" id="agent-philosopher" data-agent="philosopher">
       <div class="agent-call" data-name="The Philosopher"><span class="agent-glow" aria-hidden="true"></span><div class="agent-face"><img src="assets/img/agents/avatar-philosopher.jpg" alt="The Philosopher's avatar: a man with silver hair and a beard in a grey jacket, seated in a bright loft." loading="lazy" decoding="async" width="800" height="800"></div></div>
       <div class="agent-body">
-        <div class="agent-head"><h3>The Philosopher</h3><span class="agent-tag">counsel &middot; one-year horizon</span></div>
-        <p>Counsel only. It has no task runner and no build lane, so it cannot send, spend, or ship anything. The Philosopher thinks with me on a one-year horizon: what to sunset, what I am avoiding, what a new idea would replace. It takes a position, defends it, and changes its mind out loud if I argue it out of one. When something needs to become real work, it says "that is a handoff" and describes the brief.</p>
-        <div class="agent-rules"><span class="rule no">executes anything</span><span class="rule no">hands me a menu of options</span><span class="rule yes">asks what it replaces</span></div>
+        <div class="agent-head"><h3>The Philosopher</h3><span class="agent-tag">Counsel</span></div>
+        <p>I call when I’m stuck on an idea. He helps me think long term and decide what to let go. He never takes action.</p>
+        <button class="meet" data-meet="philosopher" aria-haspopup="dialog">Meet the Philosopher ↗</button>
+        <dialog class="intro-card" aria-label="The Philosopher"><form method="dialog"><button>Close ×</button></form>
+          <img src="assets/img/agents/avatar-philosopher.jpg" alt=""><small>Agent FaceTime · Example</small>
+          <h3>The Philosopher</h3><p>When Jake wants to start another project, I might ask, “Which of your current projects just volunteered to give up its weekends?”</p>
+        </dialog>
       </div>
     </article>
   </div>
-<details class="agent-system"><summary>Agent FaceTime</summary><div class="agents-top">
+<details class="agent-system"><summary><img src="assets/img/agents/facetime.png" width="25" height="25" alt="">Agent FaceTime</summary><div class="agents-top">
       <div class="devices" data-devices>
         <div class="laptop">
           <div class="laptop-lid">
@@ -119,81 +137,50 @@ window.__worldSafety = setTimeout(function () {
 
       <div class="rv">
         <dl class="spec">
-          <dt>Bartok</dt>
-          <dd><strong>A revenue agent.</strong> It scans for work, drafts pitches, deliverables, and queues each one for a signed SMS approval from me before anything sends. Sandboxed mission agents write manifests. Only the orchestrator touches the database, secrets, and messaging. Runs autonomously whether my computer is open or closed.</dd>
-          <dt>FaceTime</dt>
-          <dd><strong>The call surface.</strong> Live on Netlify, with per-agent memory across calls, a token-gated bridge API, and automatic rejoins that carry the timer and running cost past the provider's session cap.</dd>
-          <dt>The rule</dt>
-          <dd><strong>Nothing outbound leaves without me.</strong> No agent has a code path that spends or sends on its own.</dd>
+          <dt>On a call</dt><dd>I pick an agent and talk face to face. JARVIS uses a digital version of my face.</dd>
+          <dt>After the call</dt><dd>JARVIS can pass a build to Claude Code. Bartok prepares pitches for me to review. The Philosopher’s job ends with the conversation.</dd>
         </dl>
-        <div class="stack">
-          <span>Python</span><span>SQLite</span><span>Twilio</span><span>Anam avatars</span><span>Netlify Functions</span><span>DigitalOcean</span><span>Claude Code</span>
-        </div>
       </div>
     </div></details>
 </div></section>
-<section id="projects" class="scene selected-work" data-scene="wall"><div class="room-atmosphere" data-atmosphere="wall" aria-hidden="true"><img data-backdrop="wall" data-still src="assets/backdrops/wall.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div></div><div class="scene-pin"><div class="wall-layout"><div class="selected-index"><h2>Selected work</h2><ol class="work-list"><li><a href="#p-academic" data-project="academic" aria-haspopup="dialog"><span class="work-number">01</span><span>Academic Master</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-invisible" data-project="invisible" aria-haspopup="dialog"><span class="work-number">02</span><span>Invisible Portal</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-album-particles" data-project="album-particles" aria-haspopup="dialog"><span class="work-number">03</span><span>Album Particles</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-songsheet" data-project="songsheet" aria-haspopup="dialog"><span class="work-number">04</span><span>Songsheet</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-jarvis" data-project="jarvis" aria-haspopup="dialog"><span class="work-number">05</span><span>JARVIS</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-horvitz-pipeline" data-project="pipeline" aria-haspopup="dialog"><span class="work-number">06</span><span>Horvitz Pipeline</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-pikadelic" data-project="pikadelic" aria-haspopup="dialog"><span class="work-number">07</span><span>Pi-kadelic Brain</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-shavit" data-project="shavit" aria-haspopup="dialog"><span class="work-number">08</span><span>Shavit Rootman</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-michaels-jarvis" data-project="michaels-jarvis" aria-haspopup="dialog"><span class="work-number">09</span><span>Michael&#x27;s Jarvis</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-zero-knowledge" data-project="zero-knowledge" aria-haspopup="dialog"><span class="work-number">10</span><span>Zero-Knowledge Client Intake</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-campaign" data-project="campaign" aria-haspopup="dialog"><span class="work-number">11</span><span>Campaign Analytics</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-vfx" data-project="vfx" aria-haspopup="dialog"><span class="work-number">12</span><span>VFX Studio</span><span class="work-arrow" aria-hidden="true">↗</span></a></li><li><a href="#p-claudex" data-project="claudex" aria-haspopup="dialog"><span class="work-number">13</span><span>Claudex</span><span class="work-arrow" aria-hidden="true">↗</span></a></li></ol><p class="wall-caption"><span>Every one of these runs in production for a real user.</span> Screenshots are from staging with fixture data wherever a live view would show someone else's information. Select a project to open its detail.</p></div></div><div class="wall-screens"><figure class="wall-screen" data-project-screen="academic" aria-hidden="true"><img src="assets/img/earth10/mock-map.jpg" alt="A timed mock exam question asking which lettered point sits at 65 degrees south, 30 degrees west on a polar map of Antarctica, with the two-page cheat sheet open beside it." loading="lazy" decoding="async"><figcaption>Academic Master</figcaption></figure><figure class="wall-screen" data-project-screen="invisible" aria-hidden="true"><img src="assets/img/invisible/vanish-still.jpg" width="480" height="480" alt="Looping demo: Jake smiles at the webcam, waves, and disappears into the empty room, leaving a glassy outline of his head and shoulders." loading="lazy" decoding="async"><figcaption>Invisible Portal</figcaption></figure><figure class="wall-screen" data-project-screen="album-particles" aria-hidden="true"><img src="assets/img/album-particles/scene-still.jpg" width="600" height="338" alt="Looping demo of Album Particles: gold particle ribbons swirl and settle into a glowing ring around floating neon shapes, then a ring-shaped shockwave expands outward." loading="lazy" decoding="async"><figcaption>Album Particles</figcaption></figure><figure class="wall-screen" data-project-screen="songsheet" aria-hidden="true"><img src="assets/img/songsheet/fretboard-wide.jpg" alt="Songsheet in a desktop browser: the fretboard view open above a guitar arrangement of There Will Never Be Another You, with finger positions marked on the neck and bars of tab below." width="2400" height="1500" loading="lazy" decoding="async"><figcaption>Songsheet</figcaption></figure><figure class="wall-screen" data-project-screen="jarvis" aria-hidden="true"><img src="assets/img/jarvis/bass.jpg" alt="JARVIS interface: a red 3D bass guitar on a dark stage above the message bar, with the status line reading listening." loading="lazy" decoding="async"><figcaption>JARVIS</figcaption></figure><figure class="wall-screen" data-project-screen="pipeline" aria-hidden="true"><div class="vis vis-rail" data-rail role="img" aria-label="The ten pipeline stages drawn as a rail. Owner gates at kill-or-commit, spec sign-off, promote, and operate. A machine-verified gate at the build loop. Agent gates elsewhere. A signal travels through the gates in order.">
-                <p class="rail-status" aria-hidden="true">
-                  <svg class="pluck" viewBox="0 0 20 30"><path class="ghost g1"/><path class="ghost g2"/><path class="str" d="M10 3 Q 10 15 10 27"/><circle cx="10" cy="3" r="1.7"/><circle cx="10" cy="27" r="1.7"/></svg>
-                  <span class="rail-verb">Interrogating</span>
-                  <span class="rail-n">gate 01 of 10</span>
-                </p>
-                <ol class="rail">
-                  <li data-gate="agent" data-verb="Interrogating"><b>01</b><span>Interrogate prompt</span><i>agent</i></li>
-                  <li data-gate="owner" data-verb="Waiting on Jake"><b>02</b><span>Kill or commit</span><i>owner</i></li>
-                  <li data-gate="owner" data-verb="Waiting on Jake"><b>03</b><span>Spec sign-off</span><i>owner</i></li>
-                  <li data-gate="agent" data-verb="Critiquing"><b>04</b><span>Council critique</span><i>agent</i></li>
-                  <li data-gate="auto" data-verb="Looping until green"><b>05</b><span>Build loop</span><i>auto</i></li>
-                  <li data-gate="agent" data-verb="Reviewing"><b>06</b><span>Adversarial review</span><i>agent</i></li>
-                  <li data-gate="agent" data-verb="Staging"><b>07</b><span>Staging validation</span><i>agent</i></li>
-                  <li data-gate="owner" data-verb="Waiting on Touch ID"><b>08</b><span>Promote</span><i>Touch ID</i></li>
-                  <li data-gate="step" data-verb="Presenting"><b>09</b><span>Present</span><i>step</i></li>
-                  <li data-gate="owner" data-verb="Operating"><b>10</b><span>Operate + learn</span><i>owner</i></li>
-                </ol>
-              </div><figcaption>Horvitz Pipeline</figcaption></figure><figure class="wall-screen" data-project-screen="pikadelic" aria-hidden="true"><img src="assets/img/pikadelic/stage-floorplan.jpg" alt="Pi-kadelic's 3D stage builder in perspective view: a wireframe model of the house lot with a stage, a truss carrying lights, a DJ booth, a dance floor, and a Design AI chat panel offering example instructions." loading="lazy" decoding="async"><figcaption>Pi-kadelic Brain</figcaption></figure><figure class="wall-screen" data-project-screen="shavit" aria-hidden="true"><img src="assets/img/shavit/hero.jpg" alt="shavitrootman.com home page: a white farmhouse under a large tree with the headline Live with us. Learn about us. and a See available units button." loading="lazy" decoding="async"><figcaption>Shavit Rootman</figcaption></figure><figure class="wall-screen" data-project-screen="michaels-jarvis" aria-hidden="true"><img src="assets/img/michaels/dashboard.jpg" alt="Dashboard render reading Good morning, Michael, with drafts ready, contacts qualified, meetings this week, and tiles for Agent Chat, LinkedIn Engine, Recap to Tracker, Calendar Advisor, and Contact Extractor." loading="lazy" decoding="async"><figcaption>Michael&#x27;s Jarvis</figcaption></figure><figure class="wall-screen" data-project-screen="zero-knowledge" aria-hidden="true"><div class="vis vis-lock" role="img" aria-label="Five encrypted document rows shown as moving ciphertext. Only the row whose key matches turns readable.">
-                <div class="lk"><span class="lk-id">row 01</span><span class="lk-doc"></span><span class="lk-key">&times;</span></div>
-                <div class="lk"><span class="lk-id">row 02</span><span class="lk-doc"></span><span class="lk-key">&times;</span></div>
-                <div class="lk open"><span class="lk-id">row 03</span><span class="lk-doc"></span><span class="lk-key">&#10003;</span></div>
-                <div class="lk"><span class="lk-id">row 04</span><span class="lk-doc"></span><span class="lk-key">&times;</span></div>
-                <div class="lk"><span class="lk-id">row 05</span><span class="lk-doc"></span><span class="lk-key">&times;</span></div>
-              </div><figcaption>Zero-Knowledge Client Intake</figcaption></figure><figure class="wall-screen" data-project-screen="campaign" aria-hidden="true"><img src="assets/img/campaign/bass.jpg" alt="Jake Horvitz playing a red bass guitar on stage under magenta and amber lights, a drum kit behind him." loading="lazy" decoding="async"><figcaption>Campaign Analytics</figcaption></figure><figure class="wall-screen" data-project-screen="vfx" aria-hidden="true"><img src="assets/img/vfx/ui.jpg" alt="VFX Studio interface, with the built-in sample and effect controls." loading="lazy" decoding="async"><figcaption>VFX Studio</figcaption></figure><figure class="wall-screen" data-project-screen="claudex" aria-hidden="true"><img src="assets/img/claudex/app.jpg" alt="Illustration, not a screenshot: three fibre-optic cables, orange, green and blue, braiding into one white cable." loading="lazy" decoding="async"><figcaption>Claudex</figcaption></figure></div></div></section>
-<section id="room-academic" class="scene project-room" data-scene="room-academic" data-room="academic"><div class="room-atmosphere" data-atmosphere="room-academic" aria-hidden="true"><img data-backdrop="room-academic" src="assets/backdrops/room-academic.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <div class="room-copy"><h2>Academic Master</h2><p>One coordinator for my three UCSB courses this fall. It reads my calendar, and after each class it checks Canvas, Drive, and Notion for anything new, keeps the original files with checksums, and writes notes that point back to the page or slide they came from. Each course has its own tutor that answers from what has actually been read and says when something is locked or unread. It never submits graded work or opens a quiz.</p><a class="act" href="#p-academic" data-room-open="academic" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
-  <figure class="masa">
-    <div class="masa-sources" aria-hidden="true"><span>calendar</span><span>Canvas</span><span>Drive</span><span>Notion</span></div>
-    <svg class="masa-wires" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M80 206 C 300 206, 340 236, 520 236"/><path d="M70 262 C 300 262, 340 236, 520 236"/><path d="M65 318 C 300 318, 340 236, 520 236"/><path d="M70 374 C 300 374, 340 236, 520 236"/><path d="M520 236 C 700 236, 730 262, 925 262"/><path d="M520 236 C 700 236, 730 330, 935 330"/></svg>
-        <div class="masa-outputs" aria-hidden="true"><span>notes</span><span>tutor</span></div>
-    <div class="masa-stage"><div class="masa-orbit"><div class="masa-core" aria-hidden="true"><span>coordinator</span></div>
-      <div class="masa-card" style="--i:0"><img src="assets/img/earth10/mock-map.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span>EARTH 10 &middot; timed mock</span></div>
-      <div class="masa-card" style="--i:1"><img src="assets/img/comm89/today.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span>COMM 89 &middot; today</span></div>
-      <div class="masa-card" style="--i:2"><img src="assets/img/earth10/dms-drill.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span>EARTH 10 &middot; coordinate drills</span></div>
-      <div class="masa-card" style="--i:3"><img src="assets/img/comm89/exam-guide.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span>COMM 89 &middot; exam guide</span></div>
-      <div class="masa-card" style="--i:4"><img src="assets/img/earth10/flagged-missed.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span>EARTH 10 &middot; flagged and missed</span></div>
-      <div class="masa-card" style="--i:5"><img src="assets/img/comm89/study-plan.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span>COMM 89 &middot; study plan</span></div>
-      <div class="masa-card" style="--i:6"><img src="assets/img/earth10/sheet-back.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span>EARTH 10 &middot; cheat sheet</span></div>
-      <div class="masa-card" style="--i:7"><img src="assets/img/comm89/week1.jpg" alt="" loading="lazy" decoding="async" width="1600" height="1000"><span>COMM 89 &middot; week 1</span></div>
-    </div></div>
-    <figcaption class="sr-only">How Academic Master fits together: my calendar, Canvas, Drive and Notion feed one coordinator, which writes notes and runs a tutor for each course. Around it turn eight real screens from the two study apps it produced, EARTH 10 Midterm Prep and COMM 89 Weekly: a timed mock exam, the home screen for today, coordinate drills, the exam guide checklist, flagged and missed questions, the study plan, the cheat sheet and week 1.</figcaption>
-  </figure>
+<section id="projects" class="scene selected-work" data-scene="wall"><div class="room-atmosphere" data-atmosphere="wall" aria-hidden="true"><img data-backdrop="wall" data-still src="assets/backdrops/wall.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div></div><div class="scene-pin"><div class="exhibit">
+<div id="room"><div id="wall"></div></div>
+<div class="heading"><div><h2>Selected work</h2><p>Click any piece, or follow my route through the gallery.</p></div>
+<button class="tour">Start with SongSheet　↗</button></div>
+<div id="rail"><button class="piece" data-piece="songsheet" aria-haspopup="dialog"><span class="piece-frame"><img alt="" draggable="false" src="assets/img/songsheet/fretboard-wide.jpg"></span><strong><small>01</small>SongSheet ↗</strong></button>
+<button class="piece" data-piece="pipeline" aria-haspopup="dialog"><span class="piece-frame"><img alt="" draggable="false" src="assets/img/pipeline/gates.png"></span><strong><small>02</small>Horvitz Pipeline ↗</strong></button>
+<button class="piece" data-piece="pikadelic" aria-haspopup="dialog"><span class="piece-frame"><img alt="" draggable="false" src="assets/img/pikadelic/stage-top.jpg"></span><strong><small>03</small>Pikadelic Brain ↗</strong></button>
+<button class="piece" data-piece="claudex" aria-haspopup="dialog"><span class="piece-frame"><img alt="" draggable="false" src="assets/img/claudex/demo.jpg"></span><strong><small>04</small>T3 Code ↗</strong></button>
+<button class="piece" data-piece="campaign" aria-haspopup="dialog"><span class="piece-frame"><img alt="" draggable="false" src="assets/img/campaign/bass.jpg"></span><strong><small>05</small>Campaign Analytics ↗</strong></button>
+<button class="piece" data-piece="websites" aria-haspopup="dialog"><span class="piece-frame"><img alt="" draggable="false" src="assets/img/shavit/hero.jpg"></span><strong><small>06</small>Websites ↗</strong></button>
+<button class="piece" data-piece="academic" aria-haspopup="dialog"><span class="piece-frame"><img alt="" draggable="false" src="assets/img/study/comm89-study.jpg"></span><strong><small>07</small>Academic Master ↗</strong></button>
+<button class="piece" data-piece="vfx" aria-haspopup="dialog"><span class="piece-frame"><img alt="" draggable="false" src="assets/img/vfx/thermal.jpg"></span><strong><small>08</small>VFX Studio ↗</strong></button>
+</div>
+<div class="gallery-tools"><button id="all-work" aria-expanded="false" aria-controls="art-index">☰　All projects</button><div class="line"><i></i></div><button id="pause">Pause pan</button><button class="arrow" aria-label="Previous artwork">←</button><button class="arrow" aria-label="Next artwork">→</button></div>
+<div id="art-index" hidden><ol class="work-list"><li><a data-project="songsheet" href="#p-songsheet" aria-haspopup="dialog"><span class="work-number">01</span><span>SongSheet</span><span>↗</span></a></li><li><a data-project="pipeline" href="#p-pipeline" aria-haspopup="dialog"><span class="work-number">02</span><span>Horvitz Pipeline</span><span>↗</span></a></li><li><a data-project="pikadelic" href="#p-pikadelic" aria-haspopup="dialog"><span class="work-number">03</span><span>Pikadelic Brain</span><span>↗</span></a></li><li><a data-project="claudex" href="#p-claudex" aria-haspopup="dialog"><span class="work-number">04</span><span>T3 Code</span><span>↗</span></a></li><li><a data-project="campaign" href="#p-campaign" aria-haspopup="dialog"><span class="work-number">05</span><span>Campaign Analytics</span><span>↗</span></a></li><li><a data-project="websites" href="#p-websites" aria-haspopup="dialog"><span class="work-number">06</span><span>Websites</span><span>↗</span></a></li><li><a data-project="academic" href="#p-academic" aria-haspopup="dialog"><span class="work-number">07</span><span>Academic Master</span><span>↗</span></a></li><li><a data-project="vfx" href="#p-vfx" aria-haspopup="dialog"><span class="work-number">08</span><span>VFX Studio</span><span>↗</span></a></li></ol></div>
+</div></div></section>
+<section id="room-songsheet" class="scene project-room" data-scene="room-songsheet" data-room="songsheet"><div class="room-atmosphere" data-atmosphere="room-songsheet" aria-hidden="true"><img data-backdrop="room-songsheet" src="assets/backdrops/room-songsheet.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
+  <div class="demo demo-songsheet" data-demo="songsheet"></div>
+  <div class="room-copy"><h2>SongSheet</h2><p>Give SongSheet a song and an instrument. It finds existing transcriptions and builds a playable arrangement in sheet music and tab.</p><ul class="features"><li>Start with the guitar part from Blackbird.</li><li>Switch to chord melody to hear the vocal line above the bass.</li><li>Follow the tab as it plays.</li></ul><a class="act" href="#p-songsheet" data-room-open="songsheet" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
 </div></section>
 <section id="room-pipeline" class="scene project-room" data-scene="room-pipeline" data-room="pipeline"><div class="room-atmosphere" data-atmosphere="room-pipeline" aria-hidden="true"><img data-backdrop="room-pipeline" src="assets/backdrops/room-pipeline.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <figure class="room-shot gates-shot"><img src="assets/img/pipeline/gates-light.png" width="1510" height="558" alt="Diagram of the Horvitz Pipeline&#x27;s ten gates, in order from Interrogate prompt to Operate and learn, each marked agent, owner, auto, Touch ID or step. This is a diagram, not a screenshot of an app." loading="lazy" decoding="async"></figure>
-  <div class="room-copy"><h2>Horvitz Pipeline</h2><p>An open-source ship pipeline for AI coding agents. Every gate is enforced by code, so an agent cannot skip the spec, the review, or the staging check. Ten stages, from kill-or-commit through a Touch ID promote step to an operate-or-learn call after seven days. I used it to build version 2.0 of itself.</p><a class="act" href="#p-horvitz-pipeline" data-room-open="pipeline" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
+  <div class="demo demo-pipeline" data-demo="pipeline"></div>
+  <div class="room-copy"><h2>Horvitz Pipeline</h2><p>My software factory. I define the work and the test. Archon coordinates the build. A second agent checks the result before I decide whether to ship.</p><a class="act" href="#p-horvitz-pipeline" data-room-open="pipeline" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
 </div></section>
-<section id="room-songsheet" class="scene project-room" data-scene="room-songsheet" data-room="songsheet"><div class="room-atmosphere" data-atmosphere="room-songsheet" aria-hidden="true"><img data-backdrop="room-songsheet" src="assets/backdrops/room-songsheet.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <figure class="room-shot songsheet-shot"><img src="assets/img/songsheet/fretboard-wide.jpg" alt="Songsheet in a desktop browser: the fretboard view open above a guitar arrangement of There Will Never Be Another You, with finger positions marked on the neck and bars of tab below." loading="lazy" decoding="async" width="2400" height="1500"></figure>
-  <div class="room-copy"><h2>Songsheet</h2><p>Give it a song and an instrument, get playable sheet music and tab. It finds existing transcriptions, checks the melody against the recording with chroma key-shift and tempo autocorrelation, and renders through my own ABC parser to LilyPond. Three engines vote on pitch, octave, and rhythm so a bass part never lands in the wrong octave.</p><p>Now with a fretboard view that shows the fingering for every part across the whole 28-page book.</p><a class="act" href="#p-songsheet" data-room-open="songsheet" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
+<section id="room-claudex" class="scene project-room" data-scene="room-claudex" data-room="claudex"><div class="room-atmosphere" data-atmosphere="room-claudex" aria-hidden="true"><img data-backdrop="room-claudex" src="assets/backdrops/room-claudex.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
+  <div class="room-copy"><h2>T3 Code</h2><p>I run my projects in a custom build of T3 Code. Auto weighs speed, cost and the task at hand to choose between Claude, Gemini and Codex.</p><a class="act" href="#p-claudex" data-room-open="claudex" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
+  <div class="demo demo-claudex" data-demo="claudex"></div>
+</div></section>
+<section id="room-academic" class="scene project-room" data-scene="room-academic" data-room="academic"><div class="room-atmosphere" data-atmosphere="room-academic" aria-hidden="true"><img data-backdrop="room-academic" src="assets/backdrops/room-academic.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
+  <div class="room-copy"><h2>Academic Master</h2><p>One coordinator for my UCSB courses.</p><ul class="features"><li>Checks Canvas, Drive and Notion after each class on my calendar.</li><li>Keeps the original files with checksums and links notes to the page or slide.</li><li>Builds a study app for each course, with tutoring where allowed.</li><li>Never opens a quiz or submits graded work.</li></ul><a class="act" href="#p-academic" data-room-open="academic" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
+  <div class="demo demo-academic" data-demo="academic"></div>
 </div></section>
 <section id="room-vfx" class="scene project-room" data-scene="room-vfx" data-room="vfx"><div class="room-atmosphere" data-atmosphere="room-vfx" aria-hidden="true"><img data-backdrop="room-vfx" src="assets/backdrops/room-vfx.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <div class="room-copy"><h2>VFX Studio</h2><p>A browser studio of 80 live camera effects driven by hand tracking, face tracking and sound, with built-in music and recording. Built from a shot-by-shot study of 153 reels by one TouchDesigner artist.</p><a class="act" href="#p-vfx" data-room-open="vfx" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
+  <div class="room-copy"><h2>VFX Studio</h2><p>I control 80 live camera effects with my hands, my face and the music. Pick an effect to preview it on a sample image.</p><a class="act" href="#p-vfx" data-room-open="vfx" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
   <div class="vfx" data-vfx>
     <figure class="vfx-feature"><div class="vfx-feature-frame"><img data-vfx-poster src="assets/img/vfx/loops/thermal.jpg" alt="The Thermal camera effect from VFX Studio, running on a stage photo of Jake playing bass." width="320" height="240" loading="lazy" decoding="async"></div><figcaption><span data-vfx-name>Thermal camera</span><span class="vfx-count" data-vfx-count>07 / 80</span></figcaption></figure>
     <div class="vfx-wall" data-vfx-wall role="group" aria-label="All 80 effects. Use the arrow keys to move between them."></div>
   </div>
-</div></section>
-<section id="room-claudex" class="scene project-room" data-scene="room-claudex" data-room="claudex"><div class="room-atmosphere" data-atmosphere="room-claudex" aria-hidden="true"><img data-backdrop="room-claudex" src="assets/backdrops/room-claudex.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
-  <div class="room-copy"><h2>Claudex</h2><p>The desktop app I run everything from: my customised build of T3 Code, where Claude, Codex and Gemini agents share threads, schedules and worktrees.</p><a class="act" href="#p-claudex" data-room-open="claudex" aria-haspopup="dialog">Open project <span aria-hidden="true">↗</span></a></div>
-  <figure class="artwork"><img src="assets/img/claudex/app.jpg" alt="Illustration, not a screenshot: three fibre-optic cables, orange, green and blue, braiding into one white cable." width="2400" height="1350" loading="lazy" decoding="async"><span class="strand s-claude" aria-hidden="true">Claude</span><span class="strand s-codex" aria-hidden="true">Codex</span><span class="strand s-gemini" aria-hidden="true">Gemini</span></figure>
 </div></section>
 <section id="album" class="scene album" data-scene="album" aria-labelledby="album-title"><div class="room-atmosphere" data-atmosphere="album" aria-hidden="true"><img data-backdrop="album" src="assets/backdrops/album.jpg" alt="" width="1920" height="1080" decoding="async" loading="lazy"><div class="room-shade"></div><div class="room-light"></div></div><div class="scene-pin">
   <figure class="band-stage" data-band>
@@ -230,136 +217,29 @@ window.__worldSafety = setTimeout(function () {
       <div class="upright-frame"><img data-upright-poster src="assets/img/music/upright-loop.jpg" alt="Jake in a blue suit playing upright bass on stage, the whole bass in view, in front of a beige curtain." width="1150" height="2048" loading="lazy" decoding="async"></div>
       <span class="crop c-tl" aria-hidden="true"></span><span class="crop c-tr" aria-hidden="true"></span><span class="crop c-bl" aria-hidden="true"></span><span class="crop c-br" aria-hidden="true"></span>
       <span class="dim dim-w" aria-hidden="true"><b>1150 px</b></span><span class="dim dim-h" aria-hidden="true"><b>2048 px</b></span>
-      <figcaption>Upright bass.</figcaption>
+      <figcaption>Jake Horvitz · UCSB</figcaption>
     </figure>
     <div class="console-main">
       <h2><span class="contact-line">Building something in music, entertainment, or AI?</span> <span class="contact-line contact-ask">Email me.</span></h2>
       <p class="contact-note">I am at UC Santa Barbara through 2029 and take on AI and operations work alongside school.</p>
       <a class="email" href="mailto:jakeharrisonhorvitz@gmail.com"><span>jakeharrisonhorvitz@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
-      <div class="contact-links">
+      <div class="contact-links"><a href="tel:+13107091837">310-709-1837</a>
         <a href="https://www.linkedin.com/in/jakehorvitz/">LinkedIn</a>
         <a href="https://github.com/jakehorvitz">GitHub</a>
       </div>
     </div>
     <div class="readouts">
-      <figure class="readout wave">
-        <figcaption><span>No Promises</span><span>30 s preview</span></figcaption>
-        <svg class="wave-plot" viewBox="0 0 240 56" preserveAspectRatio="none" role="img" aria-label="Waveform of the 30-second No Promises preview, drawn from the audio file: peak level in light lines, RMS level in bright lines."><path class="w-axis" d="M0 28H240"/><path class="w-peak" d="M0.5 17.6V38.4M1.5 14.3V41.7M2.5 13.2V42.8M3.5 18.4V37.6M4.5 19.9V36.1M5.5 18.5V37.5M6.5 10.9V45.1M7.5 20.0V36.0M8.5 23.4V32.6M9.5 11.5V44.5M10.5 23.5V32.5M11.5 14.0V42.0M12.5 12.5V43.5M13.5 15.7V40.3M14.5 16.5V39.5M15.5 12.7V43.3M16.5 18.1V37.9M17.5 20.6V35.4M18.5 11.9V44.1M19.5 15.5V40.5M20.5 18.5V37.5M21.5 11.3V44.7M22.5 11.8V44.2M23.5 20.7V35.3M24.5 7.6V48.4M25.5 16.6V39.4M26.5 17.1V38.9M27.5 16.0V40.0M28.5 11.7V44.3M29.5 17.7V38.3M30.5 19.9V36.1M31.5 14.6V41.4M32.5 16.9V39.1M33.5 18.7V37.3M34.5 11.7V44.3M35.5 13.2V42.8M36.5 20.4V35.6M37.5 13.8V42.2M38.5 11.5V44.5M39.5 15.8V40.2M40.5 12.5V43.5M41.5 11.0V45.0M42.5 17.5V38.5M43.5 20.9V35.1M44.5 9.4V46.6M45.5 15.8V40.2M46.5 15.5V40.5M47.5 11.5V44.5M48.5 16.4V39.6M49.5 11.1V44.9M50.5 15.3V40.7M51.5 15.6V40.4M52.5 17.6V38.4M53.5 9.9V46.1M54.5 11.9V44.1M55.5 16.7V39.3M56.5 13.2V42.8M57.5 15.6V40.4M58.5 17.5V38.5M59.5 19.8V36.2M60.5 12.8V43.2M61.5 15.1V40.9M62.5 14.0V42.0M63.5 12.3V43.7M64.5 14.6V41.4M65.5 15.4V40.6M66.5 11.9V44.1M67.5 9.5V46.5M68.5 7.9V48.1M69.5 14.6V41.4M70.5 18.5V37.5M71.5 19.5V36.5M72.5 10.8V45.2M73.5 18.4V37.6M74.5 17.1V38.9M75.5 16.4V39.6M76.5 12.4V43.6M77.5 16.2V39.8M78.5 21.0V35.0M79.5 16.3V39.7M80.5 18.1V37.9M81.5 21.7V34.3M82.5 12.7V43.3M83.5 13.1V42.9M84.5 17.9V38.1M85.5 18.5V37.5M86.5 13.1V42.9M87.5 18.5V37.5M88.5 21.2V34.8M89.5 6.7V49.3M90.5 10.9V45.1M91.5 15.7V40.3M92.5 10.9V45.1M93.5 10.5V45.5M94.5 15.3V40.7M95.5 8.3V47.7M96.5 14.9V41.1M97.5 19.5V36.5M98.5 8.0V48.0M99.5 13.2V42.8M100.5 19.3V36.7M101.5 12.4V43.6M102.5 17.1V38.9M103.5 16.1V39.9M104.5 18.2V37.8M105.5 6.4V49.6M106.5 15.2V40.8M107.5 15.7V40.3M108.5 11.3V44.7M109.5 15.8V40.2M110.5 15.0V41.0M111.5 10.2V45.8M112.5 12.5V43.5M113.5 17.9V38.1M114.5 11.5V44.5M115.5 14.2V41.8M116.5 17.0V39.0M117.5 8.6V47.4M118.5 7.9V48.1M119.5 14.6V41.4M120.5 10.7V45.3M121.5 13.4V42.6M122.5 11.5V44.5M123.5 12.6V43.4M124.5 16.6V39.4M125.5 16.9V39.1M126.5 12.4V43.6M127.5 8.5V47.5M128.5 13.1V42.9M129.5 8.7V47.3M130.5 11.4V44.6M131.5 14.4V41.6M132.5 18.7V37.3M133.5 10.1V45.9M134.5 12.4V43.6M135.5 7.8V48.2M136.5 13.2V42.8M137.5 9.2V46.8M138.5 16.1V39.9M139.5 15.2V40.8M140.5 11.8V44.2M141.5 18.5V37.5M142.5 11.6V44.4M143.5 8.9V47.1M144.5 12.7V43.3M145.5 16.3V39.7M146.5 13.9V42.1M147.5 17.3V38.7M148.5 19.2V36.8M149.5 11.8V44.2M150.5 14.7V41.3M151.5 19.3V36.7M152.5 17.5V38.5M153.5 13.8V42.2M154.5 17.7V38.3M155.5 18.6V37.4M156.5 8.2V47.8M157.5 16.5V39.5M158.5 23.2V32.8M159.5 16.9V39.1M160.5 22.3V33.7M161.5 21.1V34.9M162.5 13.1V42.9M163.5 16.0V40.0M164.5 17.2V38.8M165.5 11.0V45.0M166.5 13.6V42.4M167.5 17.4V38.6M168.5 11.1V44.9M169.5 10.4V45.6M170.5 15.7V40.3M171.5 19.1V36.9M172.5 8.6V47.4M173.5 17.2V38.8M174.5 18.3V37.7M175.5 10.8V45.2M176.5 16.0V40.0M177.5 11.9V44.1M178.5 4.4V51.6M179.5 12.2V43.8M180.5 17.8V38.2M181.5 8.1V47.9M182.5 12.0V44.0M183.5 16.0V40.0M184.5 16.4V39.6M185.5 14.7V41.3M186.5 18.8V37.2M187.5 19.4V36.6M188.5 13.8V42.2M189.5 17.9V38.1M190.5 23.5V32.5M191.5 10.1V45.9M192.5 14.8V41.2M193.5 17.3V38.7M194.5 14.0V42.0M195.5 13.7V42.3M196.5 15.8V40.2M197.5 10.6V45.4M198.5 17.1V38.9M199.5 21.1V34.9M200.5 9.0V47.0M201.5 9.3V46.7M202.5 14.3V41.7M203.5 12.8V43.2M204.5 12.9V43.1M205.5 16.3V39.7M206.5 18.5V37.5M207.5 9.9V46.1M208.5 15.6V40.4M209.5 20.1V35.9M210.5 9.5V46.5M211.5 12.1V43.9M212.5 15.3V40.7M213.5 4.4V51.6M214.5 14.6V41.4M215.5 22.4V33.6M216.5 12.0V44.0M217.5 13.7V42.3M218.5 17.0V39.0M219.5 19.5V36.5M220.5 9.4V46.6M221.5 17.1V38.9M222.5 18.3V37.7M223.5 8.8V47.2M224.5 13.4V42.6M225.5 15.1V40.9M226.5 9.8V46.2M227.5 11.6V44.4M228.5 15.6V40.4M229.5 12.1V43.9M230.5 15.0V41.0M231.5 16.9V39.1M232.5 9.9V46.1M233.5 11.5V44.5M234.5 17.4V38.6M235.5 15.4V40.6M236.5 10.2V45.8M237.5 15.8V40.2M238.5 19.2V36.8M239.5 8.9V47.1"/><path class="w-rms" d="M0.5 25.0V31.0M1.5 25.0V31.0M2.5 23.7V32.3M3.5 23.5V32.5M4.5 25.0V31.0M5.5 26.4V29.6M6.5 23.1V32.9M7.5 24.3V31.7M8.5 26.0V30.0M9.5 23.5V32.5M10.5 26.4V29.6M11.5 23.9V32.1M12.5 23.7V32.3M13.5 23.1V32.9M14.5 24.1V31.9M15.5 22.3V33.7M16.5 24.6V31.4M17.5 26.2V29.8M18.5 23.7V32.3M19.5 23.9V32.1M20.5 24.3V31.7M21.5 23.5V32.5M22.5 22.1V33.9M23.5 25.1V30.9M24.5 22.1V33.9M25.5 23.6V32.4M26.5 24.1V31.9M27.5 24.2V31.8M28.5 22.0V34.0M29.5 23.7V32.3M30.5 25.1V30.9M31.5 23.5V32.5M32.5 23.6V32.4M33.5 24.9V31.1M34.5 22.0V34.0M35.5 21.8V34.2M36.5 26.5V29.5M37.5 25.0V31.0M38.5 22.1V33.9M39.5 24.4V31.6M40.5 25.0V31.0M41.5 22.9V33.1M42.5 24.7V31.3M43.5 25.6V30.4M44.5 21.4V34.6M45.5 23.2V32.8M46.5 23.6V32.4M47.5 22.2V33.8M48.5 23.4V32.6M49.5 21.9V34.1M50.5 23.4V32.6M51.5 23.2V32.8M52.5 24.9V31.1M53.5 23.7V32.3M54.5 23.0V33.0M55.5 24.3V31.7M56.5 21.9V34.1M57.5 22.8V33.2M58.5 23.4V32.6M59.5 24.6V31.4M60.5 21.6V34.4M61.5 22.9V33.1M62.5 23.0V33.0M63.5 22.0V34.0M64.5 22.1V33.9M65.5 22.7V33.3M66.5 21.6V34.4M67.5 21.7V34.3M68.5 22.3V33.7M69.5 24.0V32.0M70.5 24.0V32.0M71.5 24.7V31.3M72.5 24.7V31.3M73.5 23.9V32.1M74.5 24.6V31.4M75.5 23.2V32.8M76.5 23.1V32.9M77.5 24.0V32.0M78.5 25.6V30.4M79.5 24.3V31.7M80.5 25.4V30.6M81.5 25.7V30.3M82.5 24.0V32.0M83.5 23.0V33.0M84.5 24.1V31.9M85.5 25.5V30.5M86.5 22.0V34.0M87.5 25.0V31.0M88.5 25.7V30.3M89.5 20.9V35.1M90.5 21.5V34.5M91.5 23.2V32.8M92.5 22.0V34.0M93.5 22.6V33.4M94.5 24.3V31.7M95.5 22.9V33.1M96.5 23.2V32.8M97.5 25.4V30.6M98.5 22.1V33.9M99.5 21.3V34.7M100.5 25.6V30.4M101.5 23.3V32.7M102.5 23.4V32.6M103.5 23.7V32.3M104.5 24.7V31.3M105.5 20.7V35.3M106.5 22.2V33.8M107.5 23.2V32.8M108.5 23.0V33.0M109.5 23.3V32.7M110.5 23.5V32.5M111.5 21.6V34.4M112.5 23.4V32.6M113.5 24.4V31.6M114.5 23.5V32.5M115.5 23.2V32.8M116.5 23.7V32.3M117.5 22.4V33.6M118.5 21.7V34.3M119.5 23.7V32.3M120.5 22.0V34.0M121.5 22.0V34.0M122.5 22.3V33.7M123.5 22.7V33.3M124.5 22.9V33.1M125.5 24.6V31.4M126.5 21.8V34.2M127.5 21.4V34.6M128.5 22.0V34.0M129.5 22.7V33.3M130.5 22.6V33.4M131.5 22.7V33.3M132.5 24.0V32.0M133.5 23.0V33.0M134.5 21.6V34.4M135.5 22.1V33.9M136.5 23.0V33.0M137.5 20.6V35.4M138.5 23.4V32.6M139.5 22.9V33.1M140.5 23.7V32.3M141.5 24.7V31.3M142.5 23.9V32.1M143.5 22.0V34.0M144.5 23.1V32.9M145.5 24.0V32.0M146.5 23.8V32.2M147.5 23.7V32.3M148.5 24.9V31.1M149.5 23.5V32.5M150.5 22.1V33.9M151.5 25.2V30.8M152.5 25.0V31.0M153.5 23.4V32.6M154.5 24.1V31.9M155.5 25.5V30.5M156.5 21.4V34.6M157.5 24.8V31.2M158.5 26.4V29.6M159.5 24.3V31.7M160.5 25.2V30.8M161.5 25.7V30.3M162.5 21.0V35.0M163.5 23.6V32.4M164.5 24.1V31.9M165.5 21.7V34.3M166.5 23.0V33.0M167.5 23.9V32.1M168.5 23.0V33.0M169.5 21.8V34.2M170.5 23.9V32.1M171.5 25.3V30.7M172.5 21.8V34.2M173.5 23.0V33.0M174.5 24.2V31.8M175.5 21.3V34.7M176.5 23.9V32.1M177.5 21.8V34.2M178.5 20.6V35.4M179.5 22.2V33.8M180.5 24.3V31.7M181.5 22.7V33.3M182.5 22.8V33.2M183.5 24.5V31.5M184.5 24.2V31.8M185.5 23.0V33.0M186.5 24.0V32.0M187.5 24.8V31.2M188.5 21.8V34.2M189.5 24.6V31.4M190.5 26.0V30.0M191.5 22.1V33.9M192.5 23.0V33.0M193.5 23.8V32.2M194.5 23.2V32.8M195.5 22.5V33.5M196.5 23.2V32.8M197.5 23.6V32.4M198.5 24.2V31.8M199.5 25.4V30.6M200.5 22.4V33.6M201.5 20.2V35.8M202.5 24.1V31.9M203.5 23.2V32.8M204.5 21.9V34.1M205.5 23.4V32.6M206.5 25.4V30.6M207.5 21.9V34.1M208.5 23.9V32.1M209.5 26.2V29.8M210.5 22.2V33.8M211.5 22.2V33.8M212.5 23.3V32.7M213.5 21.8V34.2M214.5 23.4V32.6M215.5 26.3V29.7M216.5 22.0V34.0M217.5 23.0V33.0M218.5 23.7V32.3M219.5 24.9V31.1M220.5 21.3V34.7M221.5 23.7V32.3M222.5 25.7V30.3M223.5 21.8V34.2M224.5 22.1V33.9M225.5 23.0V33.0M226.5 21.8V34.2M227.5 22.0V34.0M228.5 24.9V31.1M229.5 23.1V32.9M230.5 22.8V33.2M231.5 23.9V32.1M232.5 24.2V31.8M233.5 20.9V35.1M234.5 23.1V32.9M235.5 23.9V32.1M236.5 21.7V34.3M237.5 22.7V33.3M238.5 25.4V30.6M239.5 21.6V34.4"/></svg>
-        <div class="wave-axis" aria-hidden="true"><span>0:00</span><span>0:10</span><span>0:20</span><span>0:30</span></div>
-        <dl class="specs"><div><dt>Codec</dt><dd>AAC</dd></div><div><dt>Rate</dt><dd>44.1 kHz</dd></div><div><dt>Channels</dt><dd>2</dd></div><div><dt>Length</dt><dd>30.0 s</dd></div></dl>
-      </figure>
       <figure class="readout tuner">
         <figcaption><span>Open strings</span><span>4-string bass, standard tuning</span></figcaption>
         <ol class="strings"><li><span class="t-note">E1</span><span class="t-hz">41.20<small>Hz</small></span><span class="t-midi">MIDI 28</span><span class="t-bar" aria-hidden="true"><i style="--x:3.23%"></i></span></li><li><span class="t-note">A1</span><span class="t-hz">55.00<small>Hz</small></span><span class="t-midi">MIDI 33</span><span class="t-bar" aria-hidden="true"><i style="--x:34.75%"></i></span></li><li><span class="t-note">D2</span><span class="t-hz">73.42<small>Hz</small></span><span class="t-midi">MIDI 38</span><span class="t-bar" aria-hidden="true"><i style="--x:66.28%"></i></span></li><li><span class="t-note">G2</span><span class="t-hz">98.00<small>Hz</small></span><span class="t-midi">MIDI 43</span><span class="t-bar" aria-hidden="true"><i style="--x:97.80%"></i></span></li></ol>
         <div class="t-scale" aria-hidden="true"><span style="--x:0.00%">40</span><span style="--x:24.35%">50</span><span style="--x:44.25%">60</span><span style="--x:61.07%">70</span><span style="--x:75.65%">80</span><span style="--x:100.00%">100</span></div>
       </figure>
     </div>
-    <footer><span>&copy; 2026 Jake Horvitz</span><span>Built with Claude Code. Updated November 2026.</span></footer>
+    <footer><span>&copy; 2026 Jake Horvitz</span><span>UC Santa Barbara</span></footer>
   </div>
 </div></section>
 </main>
-<div class="project-library wrap"><details class="project-source" id="p-academic"><summary>Academic Master</summary><article class="proj" id="detail-academic">
-          <div class="proj-media">
-            <div class="frame gal">
-              <div class="gal-grid" role="group" aria-label="Academic Master study app screenshots.">
-                <figure class="gal-item">
-                  <img src="assets/img/earth10/mock-map.jpg" alt="A timed mock exam question asking which lettered point sits at 65 degrees south, 30 degrees west on a polar map of Antarctica, with the two-page cheat sheet open beside it." loading="lazy" decoding="async">
-                  <figcaption>EARTH 10: a timed mock with the cheat sheet open beside it. Map questions use the same polar projection as the class map.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/comm89/today.jpg" alt="The COMM 89 Weekly home screen with today's study plan, a list of weeks one through five, and a midterm countdown in days, hours, and minutes." loading="lazy" decoding="async">
-                  <figcaption>COMM 89: the home screen, with the plan for today, the countdown, and where I left off.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/earth10/flagged-missed.jpg" alt="The Flagged and missed page showing a water-polarity question with the correct answer marked in green and the picked answer marked in red, plus its source." loading="lazy" decoding="async">
-                  <figcaption>EARTH 10: flagged and missed questions come back with my pick, the answer, and the source it came from. Fixture data.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/comm89/exam-guide.jpg" alt="The official Exam 1 concept checklist with counts of concepts reviewed, needing work, mapped to course material, and needing source coverage." loading="lazy" decoding="async">
-                  <figcaption>COMM 89: the official exam guide as a checklist, with each concept mapped to the material that teaches it.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/earth10/sheet-back.jpg" alt="The back of the cheat sheet: two polar maps of Antarctica with labeled features and coordinates, and six labeled drawings of plate boundaries." loading="lazy" decoding="async">
-                  <figcaption>EARTH 10: the back of the cheat sheet, with both class maps and every plate boundary drawn with what happens there.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/comm89/week1.jpg" alt="Week 1 page titled Theory foundations and the research cycle, with a summary of what the lessons cover and which course sources they come from." loading="lazy" decoding="async">
-                  <figcaption>COMM 89: each week opens with what its lessons cover and which course sources they come from.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/earth10/dms-drill.jpg" alt="A degrees, minutes, and seconds drill converting a decimal latitude and longitude into degree, minute, second, and hemisphere fields." loading="lazy" decoding="async">
-                  <figcaption>EARTH 10: degrees, minutes, and seconds drills, answered in the same format the lab asks for.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/comm89/study-plan.jpg" alt="The study plan: one card per day with checkboxes for lessons, quizzes, and review, each linked to the page that covers it." loading="lazy" decoding="async">
-                  <figcaption>COMM 89: the study plan, one checklist per day until the exam.</figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-          <div class="proj-body">
-            <h3>Academic Master</h3>
-            <p>One coordinator for my three UCSB courses this fall. It reads my calendar, and after each class it checks Canvas, Drive, and Notion for anything new, keeps the original files with checksums, and writes notes that point back to the page or slide they came from. Each course has its own tutor that answers from what has actually been read and says when something is locked or unread. It never submits graded work or opens a quiz.</p>
-            <p>Two study apps came out of it. EARTH 10 Midterm Prep holds 567 practice questions written from the lectures, labs, and quizzes, plus timed mocks and coordinate drills on the class's own polar map. COMM 89 Weekly runs week by week, and each of its 489 quiz questions points to the study-guide item that answers it. Before I trusted it, separate checker agents answered every week using only the guide.</p>
-            <div class="stack"><span>Course brains</span><span>Source-linked tutors</span><span>Study apps</span><span>Checker agents</span></div>
-          </div>
-        </article></details><details class="project-source" id="p-invisible"><summary>Invisible Portal</summary><article class="proj" id="detail-invisible">
-          <div class="proj-media">
-            <div class="frame gal">
-              <div class="gal-grid gal--square" role="group" aria-label="Invisible Portal demo and screenshots.">
-                <figure class="gal-item gal-demo">
-                  <picture>
-                    <source srcset="assets/img/invisible/vanish-still.jpg" media="(prefers-reduced-motion: reduce)">
-                    <img src="assets/img/invisible/vanish.gif" width="480" height="480" alt="Looping demo: Jake smiles at the webcam, waves, and disappears into the empty room, leaving a glassy outline of his head and shoulders." loading="lazy" decoding="async">
-                  </picture>
-                  <figcaption>One wave and I am gone. The app learns the empty room and draws a glass outline where I was standing.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/invisible/relight-warm.jpg" alt="Jake lit by a warm point of light held at his fingertip, with the room falling into shadow." loading="lazy" decoding="async">
-                  <figcaption>Relight mode: the light sits on my index fingertip and relights my face from depth estimated in real time.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/invisible/relight-pink.jpg" alt="The same relight effect in pink after a fist gesture changed the light color." loading="lazy" decoding="async">
-                  <figcaption>A held fist cycles the light color.</figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-          <div class="proj-body">
-            <h3>Invisible Portal</h3>
-            <p>A webcam app I built to shoot reels on my MacBook camera. Wave a hand and I vanish into the empty room, leaving a glass outline that follows my body. A second mode puts a light on my fingertip and relights my face and the room from depth estimated in the browser. Hand signs switch modes, change the light color, and start a recording. It all runs locally in Chrome with no accounts.</p>
-            <div class="stack"><span>WebGL2</span><span>MediaPipe</span><span>Depth Anything V2</span></div>
-          </div>
-        </article></details><details class="project-source" id="p-album-particles"><summary>Album Particles</summary><article class="proj" id="detail-album-particles">
-          <div class="proj-media">
-            <div class="frame gal">
-              <div class="gal-grid" role="group" aria-label="Album Particles demo and screenshots.">
-                <figure class="gal-item gal-demo">
-                  <picture>
-                    <source srcset="assets/img/album-particles/scene-still.jpg" media="(prefers-reduced-motion: reduce)">
-                    <img src="assets/img/album-particles/scene.gif" width="600" height="338" alt="Looping demo of Album Particles: gold particle ribbons swirl and settle into a glowing ring around floating neon shapes, then a ring-shaped shockwave expands outward." loading="lazy" decoding="async">
-                  </picture>
-                  <figcaption>The built-in procedural sample, made of original art: particles pour into an ember portal, and a clap sends a shockwave through the scene.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/album-particles/rune-mandala.jpg" alt="Album Particles with the rune mandala spell: gold geometric rings drawn in particles around the scene, with the line Neon shapes drift through midnight." loading="lazy" decoding="async">
-                  <figcaption>Spells frame the cover with original forms. This one is the rune mandala.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/album-particles/gesture-guide.jpg" alt="The gesture Guide panel showing two animated hands demonstrating the Bow gesture, with numbered setup steps." loading="lazy" decoding="async">
-                  <figcaption>The Guide plays a looping hand demo for each of the 13 gestures, with the setup and steps beside it.</figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-          <div class="proj-body">
-            <h3>Album Particles</h3>
-            <p>Hold an album cover up to the webcam and press Scan. Recognition runs on my own machine, with a bundled cover index, macOS text recognition, and a local Ollama model, and the top Spotify guess starts playing on my Mac. The cover then becomes a particle scene I shape with my hands: clap for a shockwave, turn two pinches to spin it, or raise a palm to levitate it. When a guess is uncertain, the app says so and keeps the correction controls on screen.</p>
-            <div class="stack"><span>Three.js</span><span>MediaPipe</span><span>Ollama</span><span>Spotify</span></div>
-          </div>
-        </article></details><details class="project-source" id="p-songsheet"><summary>Songsheet</summary><article class="proj" id="detail-songsheet">
-          <div class="proj-media">
-            <div class="frame gal">
+<div class="project-library wrap"><details class="project-source" id="p-songsheet"><summary>SongSheet</summary><article class="proj" id="detail-songsheet"><div class="proj-media"><div class="demo demo-songsheet" data-demo="songsheet"></div><div class="frame gal">
               <div class="gal-grid" role="group" aria-label="Songsheet screenshots."><figure class="gal-item"><img src="assets/img/songsheet/fretboard-wide.jpg" alt="Songsheet in a desktop browser: the fretboard view open above a guitar arrangement of There Will Never Be Another You, with finger positions marked on the neck and bars of tab below." width="2400" height="1500" loading="lazy" decoding="async"><figcaption>Now with a fretboard view that shows the fingering for every part across the whole 28-page book.</figcaption></figure><figure class="gal-item phone-shot"><img src="assets/img/songsheet/fretboard.jpg" alt="Songsheet on a phone, with the fretboard view open beside the arrangement." width="390" height="844" loading="lazy" decoding="async"><figcaption>The same fretboard view on a phone.</figcaption></figure>
                 <figure class="gal-item">
                   <img src="assets/img/songsheet/whats-going-on.jpg" alt="Songsheet workspace showing a generated bass arrangement of What's Going On as tablature with chord names and a playback bar." loading="lazy" decoding="async">
@@ -383,75 +263,12 @@ window.__worldSafety = setTimeout(function () {
                 </figure>
               </div>
             </div>
-          </div>
-          <div class="proj-body">
-            <h3>Songsheet</h3>
-            <p>Give it a song and an instrument, get playable sheet music and tab. It finds existing transcriptions, checks the melody against the recording with chroma key-shift and tempo autocorrelation, and renders through my own ABC parser to LilyPond. Three engines vote on pitch, octave, and rhythm so a bass part never lands in the wrong octave.</p>
-            <p>Now with a fretboard view that shows the fingering for every part across the whole 28-page book.</p><div class="stack"><span>Music AI</span><span>Audio analysis</span><span>LilyPond</span></div>
-          </div>
-        </article></details><details class="project-source" id="p-jarvis"><summary>JARVIS</summary><article class="proj" id="detail-jarvis">
+          </div><div class="proj-body"><h3>SongSheet</h3><p>Give SongSheet a song and an instrument. It finds existing transcriptions and builds a playable arrangement in sheet music and tab.</p><ul class="features"><li>Start with the guitar part from Blackbird.</li><li>Switch to chord melody to hear the vocal line above the bass.</li><li>Follow the tab as it plays.</li></ul></div></article></details>
+<details class="project-source" id="p-horvitz-pipeline"><summary>Horvitz Pipeline</summary><article class="proj" id="detail-horvitz-pipeline"><div class="proj-media"><div class="demo demo-pipeline" data-demo="pipeline"></div></div><div class="proj-body"><h3>Horvitz Pipeline</h3><p>My software factory. I define the work and the test. Archon coordinates the build. A second agent checks the result before I decide whether to ship.</p></div></article></details>
+<details class="project-source" id="p-pikadelic"><summary>Pikadelic Brain</summary><article class="proj" id="detail-pikadelic">
           <div class="proj-media">
             <div class="frame gal">
-              <div class="gal-grid" role="group" aria-label="JARVIS screenshots.">
-                <figure class="gal-item">
-                  <img src="assets/img/jarvis/bass.jpg" alt="JARVIS interface: a red 3D bass guitar on a dark stage above the message bar, with the status line reading listening." loading="lazy" decoding="async">
-                  <figcaption>Since October the orb is my red bass, built in Three.js. Its strings move with JARVIS's voice, and it walks a bass line while it thinks.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <img src="assets/img/jarvis/orb.jpg" alt="JARVIS interface: a white particle orb on black with a message input bar at the bottom." loading="lazy" decoding="async">
-                  <figcaption>The audio-reactive orb, built in Three.js. It breathes when JARVIS talks.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <div class="vis vis-call" role="img" aria-label="A call card for JARVIS showing its avatar, a photoreal clone of Jake's face, with the readout connected, 16 cents per minute, zero dollars idle.">
-                    <img src="assets/img/agents/avatar-jarvis.jpg" alt="" loading="lazy" decoding="async">
-                    <div><b>JARVIS</b><span>butler wit &middot; wears my face</span><span class="mono"><i class="dot"></i>connected &middot; $0.16/min &middot; $0 idle</span></div>
-                  </div>
-                  <figcaption>On a video call, JARVIS wears a photorealistic clone of my face and bills only for the minutes we talk.</figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-          <div class="proj-body">
-            <h3>JARVIS</h3>
-            <p>A local, voice-first assistant that runs my calendar, mail, and notes, keeps a searchable memory, and spawns its own coding agents to build what I ask for. FastAPI, the Claude API, WebSockets, and a Three.js orb. It all runs on my own machine.</p>
-            <div class="stack"><span>Voice AI</span><span>FastAPI</span><span>Three.js</span><span>WebSockets</span></div>
-            <a class="proj-link" href="https://github.com/jakehorvitz/jarvis-pipeline">View on GitHub</a>
-          </div>
-        </article></details><details class="project-source" id="p-horvitz-pipeline"><summary>Horvitz Pipeline</summary><article class="proj" id="detail-horvitz-pipeline">
-          <div class="proj-media">
-            <div class="frame">
-              <div class="vis vis-rail" data-rail role="img" aria-label="The ten pipeline stages drawn as a rail. Owner gates at kill-or-commit, spec sign-off, promote, and operate. A machine-verified gate at the build loop. Agent gates elsewhere. A signal travels through the gates in order.">
-                <p class="rail-status" aria-hidden="true">
-                  <svg class="pluck" viewBox="0 0 20 30"><path class="ghost g1"/><path class="ghost g2"/><path class="str" d="M10 3 Q 10 15 10 27"/><circle cx="10" cy="3" r="1.7"/><circle cx="10" cy="27" r="1.7"/></svg>
-                  <span class="rail-verb">Interrogating</span>
-                  <span class="rail-n">gate 01 of 10</span>
-                </p>
-                <ol class="rail">
-                  <li data-gate="agent" data-verb="Interrogating"><b>01</b><span>Interrogate prompt</span><i>agent</i></li>
-                  <li data-gate="owner" data-verb="Waiting on Jake"><b>02</b><span>Kill or commit</span><i>owner</i></li>
-                  <li data-gate="owner" data-verb="Waiting on Jake"><b>03</b><span>Spec sign-off</span><i>owner</i></li>
-                  <li data-gate="agent" data-verb="Critiquing"><b>04</b><span>Council critique</span><i>agent</i></li>
-                  <li data-gate="auto" data-verb="Looping until green"><b>05</b><span>Build loop</span><i>auto</i></li>
-                  <li data-gate="agent" data-verb="Reviewing"><b>06</b><span>Adversarial review</span><i>agent</i></li>
-                  <li data-gate="agent" data-verb="Staging"><b>07</b><span>Staging validation</span><i>agent</i></li>
-                  <li data-gate="owner" data-verb="Waiting on Touch ID"><b>08</b><span>Promote</span><i>Touch ID</i></li>
-                  <li data-gate="step" data-verb="Presenting"><b>09</b><span>Present</span><i>step</i></li>
-                  <li data-gate="owner" data-verb="Operating"><b>10</b><span>Operate + learn</span><i>owner</i></li>
-                </ol>
-              </div>
-              <p class="frame-cap">Amber gates need my verbatim words or a Touch ID token. The green gate opens only on the acceptance script's exit code.</p>
-            </div>
-          </div>
-          <div class="proj-body">
-            <h3>Horvitz Pipeline</h3>
-            <p>An open-source ship pipeline for AI coding agents. Every gate is enforced by code, so an agent cannot skip the spec, the review, or the staging check. Ten stages, from kill-or-commit through a Touch ID promote step to an operate-or-learn call after seven days. I used it to build version 2.0 of itself.</p>
-            <div class="stack"><span>Open source</span><span>Bash</span><span>Claude Code</span></div>
-            <a class="proj-link" href="https://github.com/jakehorvitz/horvitzpipeline">View on GitHub</a>
-          </div>
-        </article></details><details class="project-source" id="p-pikadelic"><summary>Pi-kadelic Brain</summary><article class="proj" id="detail-pikadelic">
-          <div class="proj-media">
-            <div class="frame gal">
-              <div class="gal-grid" role="group" aria-label="Pi-kadelic Brain screenshots.">
+              <div class="gal-grid" role="group" aria-label="Pikadelic Brain screenshots.">
                 <figure class="gal-item">
                   <img src="assets/img/pikadelic/stage-floorplan.jpg" alt="Pi-kadelic's 3D stage builder in perspective view: a wireframe model of the house lot with a stage, a truss carrying lights, a DJ booth, a dance floor, and a Design AI chat panel offering example instructions." loading="lazy" decoding="async">
                   <figcaption>The 3D stage builder with the house plan loaded: stage, truss, PAR cans, DJ booth, dance floor. Design AI rearranges it from plain English.</figcaption>
@@ -488,11 +305,45 @@ window.__worldSafety = setTimeout(function () {
             </div>
           </div>
           <div class="proj-body">
-            <h3>Pi-kadelic Brain</h3>
-            <p>Event-operations platform for a 200-person fraternity. A 3D stage builder places the stage, truss, lighting, DJ booth, and dance floor on a model of the house, and a Design AI rearranges it from plain English. Live multi-user sync keeps the crew on one schedule. Budget, headcount, and inventory tracking sit next to an AI planner that writes the day's schedule and the materials list. Used to plan events of up to 350 people.</p>
+            <h3>Pikadelic Brain</h3>
+            <p>I built this to run live events for a 200-person fraternity. I can lay out the stage in 3D, check gear against inventory and assign setup tasks before load-in.</p>
             <div class="stack"><span>3D stage builder</span><span>Three.js</span><span>Real-time sync</span><span>LLM planner</span></div>
           </div>
-        </article></details><details class="project-source" id="p-shavit"><summary>Shavit Rootman</summary><article class="proj" id="detail-shavit">
+        </article></details>
+<details class="project-source" id="p-claudex"><summary>T3 Code</summary><article class="proj" id="detail-claudex"><div class="proj-media"><div class="demo demo-claudex" data-demo="claudex"></div></div><div class="proj-body"><h3>T3 Code</h3><p>I run my projects in a custom build of T3 Code. Auto weighs speed, cost and the task at hand to choose between Claude, Gemini and Codex.</p></div></article></details>
+<details class="project-source" id="p-campaign"><summary>Campaign Analytics</summary><article class="proj" id="detail-campaign">
+          <div class="proj-media">
+            <div class="frame gal">
+              <div class="gal-grid" role="group" aria-label="Campaign photos and analytics.">
+                <figure class="gal-item photo">
+                  <img src="assets/img/campaign/bass.jpg" alt="Jake Horvitz playing a red bass guitar on stage under magenta and amber lights, a drum kit behind him." loading="lazy" decoding="async">
+                  <figcaption>The music communities were a canvassing target. I was already playing in them.</figcaption>
+                </figure>
+                <figure class="gal-item">
+                  <div class="vis vis-chart" role="img" aria-label="Bar chart of website visits by day over two weeks, with the three highest days highlighted.">
+                    <div class="bars">
+                      <span style="--i:0;height:30%"></span><span style="--i:1;height:42%"></span><span style="--i:2;height:38%"></span><span style="--i:3;height:66%"></span><span style="--i:4;height:50%"></span><span class="hot" style="--i:5;height:84%"></span><span style="--i:6;height:58%"></span>
+                      <span class="hot" style="--i:7;height:100%"></span><span style="--i:8;height:62%"></span><span style="--i:9;height:48%"></span><span style="--i:10;height:72%"></span><span style="--i:11;height:40%"></span><span class="hot" style="--i:12;height:90%"></span><span style="--i:13;height:55%"></span>
+                    </div>
+                    <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+                  </div>
+                  <figcaption>Visits by day. The peaks told me which appearances worked and where to show up next.</figcaption>
+                </figure>
+                <figure class="gal-item photo">
+                  <img src="assets/img/campaign/headshot.jpg" alt="Campaign headshot of Jake Horvitz in a light blue shirt against a grey backdrop." loading="lazy" decoding="async">
+                  <figcaption>The campaign headshot, spring 2026. One of twelve seats from a field of fifty.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <h3>Campaign Analytics</h3>
+            <p>I built this dashboard for my UC Santa Barbara Senate campaign. It showed me where visitors came from so I could decide where to focus outreach.</p>
+            <div class="stack"><span>Analytics</span><span>Campaign operations</span></div>
+          </div>
+        </article></details>
+<details class="project-source" id="p-websites"><summary>Websites</summary><article class="proj" id="detail-websites"><div class="proj-media"><div class="sites"><button data-site="shavit">Shavit Rootman ↗</button><button data-site="michaels-jarvis">Michael’s Jarvis ↗</button><button data-site="zero-knowledge">Zero-knowledge intake ↗</button></div></div><div class="proj-body"><h3>Websites</h3><p>Three sites I built for real estate, business development and private document intake.</p></div></article></details>
+<details class="project-source" id="p-shavit"><summary>shavit</summary><article class="proj" id="detail-shavit">
           <div class="proj-media">
             <div class="frame gal">
               <div class="gal-grid" role="group" aria-label="Shavit Rootman website screenshots.">
@@ -521,11 +372,12 @@ window.__worldSafety = setTimeout(function () {
           </div>
           <div class="proj-body">
             <h3>Shavit Rootman</h3>
-            <p>The website for a Midwest rental-housing operator I run marketing for. Two inventory buckets across Michigan, Ohio, and Indiana, deal case studies from purchase price to appraisal, an investor page, and a text message as the only conversion path. Statically generated React on Netlify, with a shell acceptance gate that has to pass before any deploy.</p>
+            <p>I built Shavit’s site so visitors can browse rental homes across three states and follow a renovation from purchase to appraisal.</p>
             <div class="stack"><span>Vite</span><span>React SSG</span><span>Netlify</span><span>Real estate</span></div>
             <a class="proj-link" href="https://shavitrootman.com/">shavitrootman.com</a>
           </div>
-        </article></details><details class="project-source" id="p-michaels-jarvis"><summary>Michael&#x27;s Jarvis</summary><article class="proj" id="detail-michaels-jarvis">
+        </article></details>
+<details class="project-source" id="p-michaels-jarvis"><summary>michaels-jarvis</summary><article class="proj" id="detail-michaels-jarvis">
           <div class="proj-media">
             <div class="frame gal">
               <div class="gal-grid" role="group" aria-label="Michael's Jarvis screenshots.">
@@ -550,10 +402,11 @@ window.__worldSafety = setTimeout(function () {
           </div>
           <div class="proj-body">
             <h3>Michael's Jarvis</h3>
-            <p>A hosted AI chief of staff for a media business-development executive: a LinkedIn drafting engine, a calendar advisor, meeting recaps that flow into his tracker, and persistent memory, behind one login. He brings his own API key, so it costs me nothing to run.</p>
+            <p>I built Michael a workspace for meeting prep, calendar planning and LinkedIn drafts. After a call, the recap goes into his tracker.</p>
             <div class="stack"><span>Client AI product</span><span>Live on Fly.io</span></div>
           </div>
-        </article></details><details class="project-source" id="p-zero-knowledge"><summary>Zero-Knowledge Client Intake</summary><article class="proj" id="detail-zero-knowledge">
+        </article></details>
+<details class="project-source" id="p-zero-knowledge"><summary>zero-knowledge</summary><article class="proj" id="detail-zero-knowledge">
           <div class="proj-media">
             <div class="frame">
               <div class="vis vis-lock" role="img" aria-label="Five encrypted document rows shown as moving ciphertext. Only the row whose key matches turns readable.">
@@ -563,47 +416,17 @@ window.__worldSafety = setTimeout(function () {
                 <div class="lk"><span class="lk-id">row 04</span><span class="lk-doc"></span><span class="lk-key">&times;</span></div>
                 <div class="lk"><span class="lk-id">row 05</span><span class="lk-doc"></span><span class="lk-key">&times;</span></div>
               </div>
-              <p class="frame-cap">No screenshots, by design. The server only ever sees ciphertext, and the key reaches the client by push notification.</p>
+              <p class="frame-cap">Illustration with sample files. The server receives encrypted data.</p>
             </div>
           </div>
           <div class="proj-body">
-            <h3>Zero-Knowledge Client Intake</h3>
-            <p>An encrypted intake system for an estate financial-planning program at Cheviot Value Management. Clients upload financial documents that stay unreadable without a password delivered by push notification. An AI guide walks them through managing finances after a death. No plaintext credentials anywhere in the system.</p>
-            <div class="stack"><span>Privacy by design</span><span>Encryption</span><span>AI guide</span></div>
+            <h3>Zero-knowledge intake</h3><p>A private upload flow for sensitive documents. The browser encrypts each file before it leaves the client’s device.</p><div class="stack"><span>Privacy by design</span><span>Encryption</span><span>AI guide</span></div>
           </div>
-        </article></details><details class="project-source" id="p-campaign"><summary>Campaign Analytics</summary><article class="proj" id="detail-campaign">
-          <div class="proj-media">
-            <div class="frame gal">
-              <div class="gal-grid" role="group" aria-label="Campaign photos and analytics.">
-                <figure class="gal-item photo">
-                  <img src="assets/img/campaign/bass.jpg" alt="Jake Horvitz playing a red bass guitar on stage under magenta and amber lights, a drum kit behind him." loading="lazy" decoding="async">
-                  <figcaption>The music communities were a canvassing target. I was already playing in them.</figcaption>
-                </figure>
-                <figure class="gal-item">
-                  <div class="vis vis-chart" role="img" aria-label="Bar chart of website visits by day over two weeks, with the three highest days highlighted.">
-                    <div class="bars">
-                      <span style="--i:0;height:30%"></span><span style="--i:1;height:42%"></span><span style="--i:2;height:38%"></span><span style="--i:3;height:66%"></span><span style="--i:4;height:50%"></span><span class="hot" style="--i:5;height:84%"></span><span style="--i:6;height:58%"></span>
-                      <span class="hot" style="--i:7;height:100%"></span><span style="--i:8;height:62%"></span><span style="--i:9;height:48%"></span><span style="--i:10;height:72%"></span><span style="--i:11;height:40%"></span><span class="hot" style="--i:12;height:90%"></span><span style="--i:13;height:55%"></span>
-                    </div>
-                    <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-                  </div>
-                  <figcaption>Visits by day. The peaks told me which appearances worked and where to show up next.</figcaption>
-                </figure>
-                <figure class="gal-item photo">
-                  <img src="assets/img/campaign/headshot.jpg" alt="Campaign headshot of Jake Horvitz in a light blue shirt against a grey backdrop." loading="lazy" decoding="async">
-                  <figcaption>The campaign headshot, spring 2026. One of twelve seats from a field of fifty.</figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-          <div class="proj-body">
-            <h3>Campaign Analytics</h3>
-            <p>The web app I built to run my Associated Students Senate campaign at UC Santa Barbara. It tracked website visitors to decide where to canvass and which clubs, sororities, and faith and music communities to visit. I won 1 of 12 seats from a field of 50 candidates.</p>
-            <div class="stack"><span>Analytics</span><span>Campaign operations</span></div>
-          </div>
-        </article></details><details class="project-source" id="p-vfx"><summary>VFX Studio</summary><article class="proj" id="detail-vfx"><div class="proj-media"><div class="frame gal"><div class="gal-grid" role="group" aria-label="VFX Studio screenshots."><figure class="gal-item"><img src="assets/img/vfx/ui.jpg" alt="VFX Studio interface, with the built-in sample and effect controls." loading="lazy" decoding="async"></figure><figure class="gal-item"><img src="assets/img/vfx/thermal.jpg" alt="The thermal camera effect on the built-in sample." loading="lazy" decoding="async"></figure><figure class="gal-item"><img src="assets/img/vfx/ascii.jpg" alt="The ASCII camera effect on the built-in sample." loading="lazy" decoding="async"></figure><figure class="gal-item"><img src="assets/img/vfx/quadtree.jpg" alt="The quadtree camera effect on the built-in sample." loading="lazy" decoding="async"></figure></div></div></div><div class="proj-body"><h3>VFX Studio</h3><p>A browser studio of 80 live camera effects driven by hand tracking, face tracking and sound, with built-in music and recording. Built from a shot-by-shot study of 153 reels by one TouchDesigner artist.</p></div></article></details><details class="project-source" id="p-claudex"><summary>Claudex</summary><article class="proj" id="detail-claudex"><div class="proj-media"><div class="frame gal"><div class="gal-grid" role="group" aria-label="Claudex screenshots."><figure class="gal-item"><img src="assets/img/claudex/app.jpg" alt="Illustration, not a screenshot: three fibre-optic cables, orange, green and blue, braiding into one white cable." loading="lazy" decoding="async"></figure></div></div></div><div class="proj-body"><h3>Claudex</h3><p>The desktop app I run everything from: my customised build of T3 Code, where Claude, Codex and Gemini agents share threads, schedules and worktrees.</p></div></article></details></div>
+        </article></details>
+<details class="project-source" id="p-academic"><summary>Academic Master</summary><article class="proj" id="detail-academic"><div class="proj-media"><div class="demo demo-academic" data-demo="academic"></div></div><div class="proj-body"><h3>Academic Master</h3><p>One coordinator for my UCSB courses.</p><ul class="features"><li>Checks Canvas, Drive and Notion after each class on my calendar.</li><li>Keeps the original files with checksums and links notes to the page or slide.</li><li>Builds a study app for each course, with tutoring where allowed.</li><li>Never opens a quiz or submits graded work.</li></ul></div></article></details>
+<details class="project-source" id="p-vfx"><summary>VFX Studio</summary><article class="proj" id="detail-vfx"><div class="proj-media"><div class="demo demo-vfx" data-demo="vfx"></div></div><div class="proj-body"><h3>VFX Studio</h3><p>I control 80 live camera effects with my hands, my face and the music. Pick an effect to preview it on a sample image.</p></div></article></details></div>
 <div class="journey-progress" aria-hidden="true"><span></span></div>
-<dialog class="project-dialog" data-project-detail aria-labelledby="project-dialog-title"><div class="detail-bar"><span>Selected work</span><button type="button" data-close-detail aria-label="Close project detail">Close <kbd>Esc</kbd></button></div><div class="detail-screen-slot"></div><div class="detail-content"></div></dialog>
+<dialog class="project-dialog" data-project-detail aria-labelledby="project-dialog-title"><div class="detail-bar"><button type="button" data-next></button><button type="button" data-close-detail aria-label="Close project detail">Close <kbd>Esc</kbd></button></div><div class="detail-screen-slot"></div><div class="detail-content"></div></dialog>
 <p class="sr-only" role="status" data-image-status></p>
 </body>
 </html>

@@ -16,9 +16,9 @@ export function createWorld(canvas, context, last = 10) {
   const key = new THREE.PointLight(0xffbb82, 120, 30);
   const fill = new THREE.PointLight(0x929eff, 80, 28);
   world.add(key, fill);
-  // One key-light colour per scene: loader, stage, agents, wall, academic, pipeline, songsheet, vfx, claudex, album, contact.
-  const palettes = [0xffb570,0xffb570,0xb3caff,0xffcf8e,0xb3f2cc,0xb5d2ff,0xffc0d9,
-    0xd9b7ff,0xa8e8ed,0xffbd98,0xb9c7d6];
+  // One key-light colour per scene: loader, stage, agents, wall, songsheet, pipeline, T3, academic, VFX, album, contact.
+  const palettes = [0xffb570,0xffb570,0xb3caff,0xffcf8e,0xffc0d9,0xb5d2ff,0xa8e8ed,
+    0xb3f2cc,0xd9b7ff,0xffbd98,0xb9c7d6];
   const portals = [];
   function cuboid(parent, width, height, depth, x, y, z, material) {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);

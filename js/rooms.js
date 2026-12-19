@@ -1,99 +1,10 @@
-/* Room behaviour that is pure enhancement: the drifting screens on the wall
-   and the live effect wall in the VFX room.
-   Every room is complete and readable without any of this. */
+// Live effect wall in the VFX room.
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
-export function createRooms({ site, screens, dialog, motion, phone, isLive }) {
+export function createRooms({ site, motion, phone, isLive }) {
   const live = () => isLive() && !motion.matches;
-  const videosAllowed = () => live() && !phone.matches;
-
-  /* ---------- wall: curved screens drifting down the gallery ---------- */
-  const wallScreens = [...screens.values()];
-  const state = new Map(wallScreens.map((fig, i) => [fig, { x: 0, y: 0, z: -3000, ry: -24, o: 0, i }]));
-  let curvesBuilt = false, paradeFrame = 0, paradeOn = false, lastWidth = 0;
-  const STRIPS = 14, ARC = 58; // degrees of arc across one screen
-
-  function buildCurves() {
-    curvesBuilt = true;
-    wallScreens.forEach(fig => {
-      const img = $(':scope > img', fig);
-      if (!img) return;
-      const src = img.getAttribute('src');
-      const probe = new Image();
-      probe.onload = () => {
-        const ratio = probe.naturalWidth / probe.naturalHeight;
-        // Tall or square captures stay flat; only landscape screens bend.
-        if (!(ratio > 1.15)) return;
-        const curve = document.createElement('div');
-        curve.className = 'curve'; curve.setAttribute('aria-hidden', 'true');
-        curve.style.setProperty('--ar', ratio.toFixed(4));
-        for (let i = 0; i < STRIPS; i++) {
-          const strip = document.createElement('i');
-          strip.style.backgroundImage = `url("${src}")`;
-          strip.style.backgroundSize = `${STRIPS * 100}% 100%`;
-          strip.style.backgroundPosition = `${(i / (STRIPS - 1)) * 100}% 0`;
-          curve.append(strip);
-        }
-        fig.prepend(curve); fig.classList.add('is-curved');
-        layoutCurve(fig);
-      };
-      probe.src = src;
-    });
-  }
-  function layoutCurve(fig) {
-    const curve = $('.curve', fig);
-    if (!curve) return;
-    const width = fig.clientWidth || innerWidth * .28;
-    const w = width / STRIPS, step = ARC / STRIPS;
-    const radius = w / (2 * Math.tan((step * Math.PI) / 360));
-    $$('i', curve).forEach((strip, i) => {
-      const theta = -(i - (STRIPS - 1) / 2) * step;
-      strip.style.width = `${w + .6}px`;
-      strip.style.left = `${width / 2 - w / 2}px`;
-      strip.style.transform = `translateZ(${radius.toFixed(1)}px) rotateY(${theta.toFixed(2)}deg) translateZ(${(-radius).toFixed(1)}px)`;
-    });
-  }
-  addEventListener('resize', () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; wallScreens.forEach(layoutCurve); } }, { passive: true });
-
-  const PERIOD = 90000;
-  function paradeStep(now) {
-    paradeFrame = 0;
-    if (!paradeOn) return;
-    const W = innerWidth, H = innerHeight;
-    const previewing = wallScreens.find(f => f.classList.contains('is-preview') && !f.classList.contains('is-front'));
-    wallScreens.forEach((fig, i) => {
-      if (fig.classList.contains('is-front')) return;
-      const s = state.get(fig);
-      // A slow carousel around an axis standing in the right of the hall: the near
-      // side passes in front, the far side fades out. Every centre stays right of the middle third.
-      const phi = (now / PERIOD + i / wallScreens.length) * Math.PI * 2;
-      const depth = (Math.cos(phi) + 1) / 2; // 1 at the front
-      const lift = ((i * 37) % 9 - 4) / 4; // -1..1, fixed per screen
-      let t;
-      if (fig === previewing) t = { x: W * .8, y: H * .5, z: 160, ry: -12, o: 1 };
-      else t = {
-        x: W * (.815 + Math.sin(phi) * .13),
-        y: H * (.5 + lift * .21),
-        z: -560 + Math.cos(phi) * 620,
-        ry: -16 - Math.sin(phi) * 30,
-        o: Math.max(0, Math.min(1, (depth - .5) / .25)) * (previewing ? .22 : 1),
-      };
-      const ease = fig === previewing ? .12 : .06;
-      for (const key of ['x', 'y', 'z', 'ry', 'o']) s[key] += (t[key] - s[key]) * (s.o < .01 && key !== 'o' ? 1 : ease);
-      const w = fig.offsetWidth, h = fig.offsetHeight;
-      fig.style.transform = `translate3d(${(s.x - w / 2).toFixed(1)}px,${(s.y - h / 2).toFixed(1)}px,${s.z.toFixed(1)}px) rotateY(${s.ry.toFixed(2)}deg)`;
-      fig.style.opacity = s.o.toFixed(3);
-      fig.style.zIndex = String(Math.round(s.z + 4000));
-    });
-    paradeFrame = requestAnimationFrame(paradeStep);
-  }
-  function startParade() {
-    if (!curvesBuilt) buildCurves();
-    if (paradeOn) return;
-    paradeOn = true; paradeFrame = requestAnimationFrame(paradeStep);
-  }
-  function stopParade() { paradeOn = false; cancelAnimationFrame(paradeFrame); paradeFrame = 0; }
+  const videosAllowed = () => !motion.matches;
 
   /* ---------- vfx: eighty effects, four mosaics, one featured loop ---------- */
   const vfxRoot = $('[data-vfx]');
@@ -162,14 +73,15 @@ export function createRooms({ site, screens, dialog, motion, phone, isLive }) {
     poster.alt = `The ${effect.name} effect from VFX Studio, running on a stage photo of Jake playing bass.`;
     nameEl.textContent = effect.name;
     countEl.textContent = `${String(i + 1).padStart(2, '0')} / ${effects.length}`;
-    if (featureVideo) { featureVideo.src = `${BASE}${effect.id}.mp4`; featureVideo.play().catch(() => {}); }
+    if (featureVideo && vfxActive) { featureVideo.src = `${BASE}${effect.id}.mp4`; featureVideo.play().catch(() => {}); }
     if (!quiet) nameEl.closest('figure').classList.add('is-changed');
   }
   function vfxMedia(on) {
+    if (vfxActive === (on && videosAllowed())) return;
     vfxActive = on && videosAllowed();
     if (vfxActive) {
-      if (!mosaicVideos.length) {
-        $$('.vfx-mosaic', vfxWall).forEach(box => {
+      if (!featureVideo) {
+        if (!phone.matches && live() && !mosaicVideos.length) $$('.vfx-mosaic', vfxWall).forEach(box => {
           const video = document.createElement('video');
           video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
           video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
@@ -202,11 +114,9 @@ export function createRooms({ site, screens, dialog, motion, phone, isLive }) {
 
   return {
     tick(scene) {
-      const wall = site.scenes.indexOf('wall'), vfx = site.scenes.indexOf('room-vfx');
-      const wallNear = Math.abs(scene - wall) <= 1 && live() && innerWidth >= 900 && !dialog.open;
-      if (wallNear) startParade(); else if (paradeOn && !dialog.open) stopParade();
-      vfxMedia(Math.abs(scene - vfx) <= 1);
+      const vfx = site.scenes.indexOf('room-vfx');
+      vfxMedia(scene === vfx);
     },
-    still() { stopParade(); vfxMedia(false); },
+    still() { vfxMedia(false); },
   };
 }
