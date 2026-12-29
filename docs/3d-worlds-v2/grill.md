@@ -1,0 +1,20 @@
+# Grill record (v2)
+
+Asked in chat on 2026-11-30 after Jake walked through the v1 candidate. Answers are Jake's words or his selected option.
+
+**Jake's walkthrough (voice memo, verbatim):**
+"Okay, a couple shits when I go through it. Here's what I notice. So I go in and it's like my face. Can we make it my guitar shit? I think that would be a lot cooler and make it colorful. Also, the background, that's where I want Hicksfield to be because right now it just looks like shitty blender stuff. I want it to be like actual cool stuff. So we go in the particles. That's cool. Great. We go in, 3 agents. They draft, I send. Um, that's cool. Maybe we can do something with them where they each pop up and we can make that pretty cool. Go in, we cool it. And then we see all the shit, selected work. So it should be like you can select one of them. Oh, yes, this is exactly what I'm talking about. But I want it to be like in animation, you know what I mean? Like, it was like, boom, from the side it pops up, comes in front. You know what I mean? That's dope. Okay. And we keep going further. This needs to be a different scene, completely, something cool. Also, let's update this too. I feel like I've done some cool stuff since then, especially that whole portal of like hand animations, that could be cool. So we keep going. We can take out this thing where it's like Horvitz tonight, with this like the thing of the Sunset Strip. It gets too weird. I taught myself to code myself, my own problems, everything above shit because the process remains strict when the team is a single person. So I, it's just a little cluttered. I feel like maybe unnecessary. I like the corrections and reflections. Maybe we make a cool corrections and reflections room. Ooh, maybe we make separate rooms for each thing. Who knows? I don't know, one person clawed code and a pipeline that does not let me skip. Cool. That's interesting. Cool, I like this. Now campus and batters at UCSB Token Jew. We need some photos there, some cool stuff. And then building something music, entertainment, or AI, email me. This final room should be really cool. Um, I like it. It's cool. It's very creative. I like all the creativity of it. But, you know, more colors, more different, you know, more realistic, more like this is, this is like each, each project is a different room. You are coming. I'm inviting you into my room. Think about it that way. Use groom me, by the way, to really understand this. And I guess another Archon, Archon run. I am not sure."
+
+**Q: With 11 projects plus agents, album, process, campus and contact, how far should "each project is a different room" go?**
+A: "Hero rooms + wall (Recommended)": 5-6 standout projects each get their own room; the rest stay on the selected-work wall, where picking one swings it in from the side to the front. Separate rooms for the agents, Corrections and Reflections, campus, and the contact finale.
+
+**Q: What can I spend on Higgsfield to replace the Blender-looking backdrops?**
+A: "Video loops, up to 150".
+
+**Q: Which newer work should go on the site?**
+A: "the vfx studio for sure and add songsheet fretboard to the songbook engine updated and in addition add claudex"
+
+**Q: What do I build the opening and the campus photos from?**
+A: "and use the other photo of me and my red bass that you have make them all super high quality" (with four photos attached: upright bass in black and white, upright bass on stage in a suit, drums, and a guitar close-up shown in the Photos app).
+
+Decided by the coordinator without asking (reversible defaults, all listed in the spec for sign-off): which six projects get rooms (Academic Master, JARVIS, Horvitz Pipeline, Songsheet, VFX Studio, Claudex); "the other photo of me and my red bass" read as `assets/img/campaign/bass.jpg`; the four attached photos go in the album room; the other musician is cropped out of the stage photo; draft copy for VFX Studio, Claudex and the Songsheet line; generated backdrops are environments only, with no people, text or fake screens.

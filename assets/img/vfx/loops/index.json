@@ -1,0 +1,642 @@
+[
+ {
+  "id": "riso",
+  "name": "Risograph print",
+  "mosaic": 1,
+  "col": 0,
+  "row": 0,
+  "source": "sample"
+ },
+ {
+  "id": "cyanotype",
+  "name": "Cyanotype",
+  "mosaic": 1,
+  "col": 1,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "halftone-dots",
+  "name": "Halftone dots",
+  "mosaic": 1,
+  "col": 2,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "halftone-lines",
+  "name": "Halftone lines",
+  "mosaic": 1,
+  "col": 3,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "stippling",
+  "name": "Stippling",
+  "mosaic": 1,
+  "col": 4,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "linocut",
+  "name": "Linocut",
+  "mosaic": 1,
+  "col": 0,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "thermal",
+  "name": "Thermal camera",
+  "mosaic": 1,
+  "col": 1,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "night-vision",
+  "name": "Night vision",
+  "mosaic": 1,
+  "col": 2,
+  "row": 1,
+  "source": "sample"
+ },
+ {
+  "id": "crt",
+  "name": "CRT / TV scan",
+  "mosaic": 1,
+  "col": 3,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "vhs",
+  "name": "VHS",
+  "mosaic": 1,
+  "col": 4,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "dither-1bit",
+  "name": "1-bit dither",
+  "mosaic": 1,
+  "col": 0,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "ascii",
+  "name": "ASCII",
+  "mosaic": 1,
+  "col": 1,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "pixelate",
+  "name": "Pixelate",
+  "mosaic": 1,
+  "col": 2,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "quadtree",
+  "name": "Quadtree mosaic",
+  "mosaic": 1,
+  "col": 3,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "pixel-sort",
+  "name": "Pixel sorting",
+  "mosaic": 1,
+  "col": 4,
+  "row": 2,
+  "source": "sample"
+ },
+ {
+  "id": "slit-scan",
+  "name": "Slit scan",
+  "mosaic": 1,
+  "col": 0,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "time-machine",
+  "name": "Time machine smear",
+  "mosaic": 1,
+  "col": 1,
+  "row": 3,
+  "source": "sample"
+ },
+ {
+  "id": "datamosh",
+  "name": "Datamosh",
+  "mosaic": 1,
+  "col": 2,
+  "row": 3,
+  "source": "sample"
+ },
+ {
+  "id": "moire",
+  "name": "Moire",
+  "mosaic": 1,
+  "col": 3,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "frosted-glass",
+  "name": "Frosted glass",
+  "mosaic": 1,
+  "col": 4,
+  "row": 3,
+  "source": "sample"
+ },
+ {
+  "id": "vellum",
+  "name": "Vellum",
+  "mosaic": 2,
+  "col": 0,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "receipt-paper",
+  "name": "Receipt paper",
+  "mosaic": 2,
+  "col": 1,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "xray",
+  "name": "X-ray invert",
+  "mosaic": 2,
+  "col": 2,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "edge-wireframe",
+  "name": "Wireframe edges",
+  "mosaic": 2,
+  "col": 3,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "low-poly",
+  "name": "Low poly",
+  "mosaic": 2,
+  "col": 4,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "chromatic-fringe",
+  "name": "Chromatic fringe",
+  "mosaic": 2,
+  "col": 0,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "liquid-warp",
+  "name": "Liquid warp",
+  "mosaic": 2,
+  "col": 1,
+  "row": 1,
+  "source": "sample"
+ },
+ {
+  "id": "cached-motion",
+  "name": "Cached motion",
+  "mosaic": 2,
+  "col": 2,
+  "row": 1,
+  "source": "sample"
+ },
+ {
+  "id": "feedback",
+  "name": "Feedback trails",
+  "mosaic": 2,
+  "col": 3,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "depth-map",
+  "name": "Depth map (approximate)",
+  "mosaic": 2,
+  "col": 4,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "knockout",
+  "name": "Knockout",
+  "mosaic": 2,
+  "col": 0,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "blob-track",
+  "name": "Blob tracking",
+  "mosaic": 2,
+  "col": 1,
+  "row": 2,
+  "source": "sample"
+ },
+ {
+  "id": "unwrapped-uv",
+  "name": "Unwrapped UV face",
+  "mosaic": 2,
+  "col": 2,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "hand-skeleton",
+  "name": "Hand skeleton",
+  "mosaic": 2,
+  "col": 3,
+  "row": 2,
+  "source": "sample"
+ },
+ {
+  "id": "hand-window",
+  "name": "Hand window",
+  "mosaic": 2,
+  "col": 4,
+  "row": 2,
+  "source": "sample"
+ },
+ {
+  "id": "album-box",
+  "name": "Album box",
+  "mosaic": 2,
+  "col": 0,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "invisibility-box",
+  "name": "Invisibility box",
+  "mosaic": 2,
+  "col": 1,
+  "row": 3,
+  "source": "sample"
+ },
+ {
+  "id": "delay-window",
+  "name": "Delay window",
+  "mosaic": 2,
+  "col": 2,
+  "row": 3,
+  "source": "sample"
+ },
+ {
+  "id": "portal-ring",
+  "name": "Portal ring",
+  "mosaic": 2,
+  "col": 3,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "head-portal",
+  "name": "Head portal",
+  "mosaic": 2,
+  "col": 4,
+  "row": 3,
+  "source": "sample"
+ },
+ {
+  "id": "eye-window",
+  "name": "Eye window",
+  "mosaic": 3,
+  "col": 0,
+  "row": 0,
+  "source": "sample"
+ },
+ {
+  "id": "hand-pixelate",
+  "name": "Hand pixelate",
+  "mosaic": 3,
+  "col": 1,
+  "row": 0,
+  "source": "sample"
+ },
+ {
+  "id": "finger-paint",
+  "name": "Finger paint reveal",
+  "mosaic": 3,
+  "col": 2,
+  "row": 0,
+  "source": "sample"
+ },
+ {
+  "id": "finger-smoke",
+  "name": "Finger smoke",
+  "mosaic": 3,
+  "col": 3,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "finger-ripples",
+  "name": "Finger ripples",
+  "mosaic": 3,
+  "col": 4,
+  "row": 0,
+  "source": "sample"
+ },
+ {
+  "id": "shard-tiles",
+  "name": "Shard / ice tiles",
+  "mosaic": 3,
+  "col": 0,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "tile-repulse",
+  "name": "Palm repulsion tiles",
+  "mosaic": 3,
+  "col": 1,
+  "row": 1,
+  "source": "sample"
+ },
+ {
+  "id": "uv-slices",
+  "name": "UV slices",
+  "mosaic": 3,
+  "col": 2,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "dot-grid",
+  "name": "Dot / dice grid",
+  "mosaic": 3,
+  "col": 3,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "light-invisibility",
+  "name": "Light invisibility",
+  "mosaic": 3,
+  "col": 4,
+  "row": 1,
+  "source": "sample"
+ },
+ {
+  "id": "finger-webs",
+  "name": "Electric finger webs",
+  "mosaic": 3,
+  "col": 0,
+  "row": 2,
+  "source": "sample"
+ },
+ {
+  "id": "ribbon-dragon",
+  "name": "Ribbon dragon",
+  "mosaic": 3,
+  "col": 1,
+  "row": 2,
+  "source": "sample"
+ },
+ {
+  "id": "energy-orb",
+  "name": "Energy orb",
+  "mosaic": 3,
+  "col": 2,
+  "row": 2,
+  "source": "sample"
+ },
+ {
+  "id": "glass-object",
+  "name": "Glass object",
+  "mosaic": 3,
+  "col": 3,
+  "row": 2,
+  "source": "sample"
+ },
+ {
+  "id": "particle-shapes",
+  "name": "Particle shapes",
+  "mosaic": 3,
+  "col": 4,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "pointcloud-cube",
+  "name": "Point cloud in a cube",
+  "mosaic": 3,
+  "col": 0,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "pointcloud-dissolve",
+  "name": "Point cloud dissolve",
+  "mosaic": 3,
+  "col": 1,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "fluid-cube",
+  "name": "Particle fluid cube",
+  "mosaic": 3,
+  "col": 2,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "snow-globe",
+  "name": "Snow globe",
+  "mosaic": 3,
+  "col": 3,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "octree",
+  "name": "Octree",
+  "mosaic": 3,
+  "col": 4,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "sand",
+  "name": "Shifting sands",
+  "mosaic": 4,
+  "col": 0,
+  "row": 0,
+  "source": "sample"
+ },
+ {
+  "id": "vortex-storm",
+  "name": "Vortex storm",
+  "mosaic": 4,
+  "col": 1,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "scene-switch",
+  "name": "Scene switcher",
+  "mosaic": 4,
+  "col": 2,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "flower-bloom",
+  "name": "Flower bloom",
+  "mosaic": 4,
+  "col": 3,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "face-particles",
+  "name": "Face particles",
+  "mosaic": 4,
+  "col": 4,
+  "row": 0,
+  "source": "photo"
+ },
+ {
+  "id": "light-particles",
+  "name": "Light particles",
+  "mosaic": 4,
+  "col": 0,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "time-cube",
+  "name": "Time stack cube",
+  "mosaic": 4,
+  "col": 1,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "cloth-reveal",
+  "name": "Cloth reveal",
+  "mosaic": 4,
+  "col": 2,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "memory-sphere",
+  "name": "Memory sphere",
+  "mosaic": 4,
+  "col": 3,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "perspective-window",
+  "name": "Perspective window",
+  "mosaic": 4,
+  "col": 4,
+  "row": 1,
+  "source": "photo"
+ },
+ {
+  "id": "box-tunnel",
+  "name": "Floating boxes",
+  "mosaic": 4,
+  "col": 0,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "polar-curves",
+  "name": "Polar curves",
+  "mosaic": 4,
+  "col": 1,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "cellular",
+  "name": "Cellular automata",
+  "mosaic": 4,
+  "col": 2,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "pisano",
+  "name": "Pisano circle",
+  "mosaic": 4,
+  "col": 3,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "gravity-balls",
+  "name": "Gravity balls",
+  "mosaic": 4,
+  "col": 4,
+  "row": 2,
+  "source": "photo"
+ },
+ {
+  "id": "oscilloscope",
+  "name": "XY oscilloscope",
+  "mosaic": 4,
+  "col": 0,
+  "row": 3,
+  "source": "sample"
+ },
+ {
+  "id": "piano-tiles",
+  "name": "Piano tiles",
+  "mosaic": 4,
+  "col": 1,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "drum-pad",
+  "name": "Finger drum pad",
+  "mosaic": 4,
+  "col": 2,
+  "row": 3,
+  "source": "sample"
+ },
+ {
+  "id": "step-sequencer",
+  "name": "Hand step sequencer",
+  "mosaic": 4,
+  "col": 3,
+  "row": 3,
+  "source": "photo"
+ },
+ {
+  "id": "rain-notes",
+  "name": "Rain notes",
+  "mosaic": 4,
+  "col": 4,
+  "row": 3,
+  "source": "sample"
+ }
+]

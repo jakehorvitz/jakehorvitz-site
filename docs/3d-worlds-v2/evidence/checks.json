@@ -1,0 +1,72 @@
+{
+  "environment": {
+    "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7",
+    "node": "v26.13.1",
+    "entrypoint": "index.html",
+    "data": "supplied local screenshots and photos; empty campus manifest; no production writes",
+    "browser_restriction": "Sandbox cannot bind a local port or open a browser; coordinator must run acceptance externally."
+  },
+  "checks": [
+    {
+      "check": "worlds-syntax",
+      "command": "node --input-type=module --check < js/worlds.js",
+      "exit_code": 0,
+      "evidence": "docs/3d-worlds-v2/evidence/worlds-syntax.log"
+    },
+    {
+      "check": "renderer-syntax",
+      "command": "node --input-type=module --check < js/world-renderer.js",
+      "exit_code": 0,
+      "evidence": "docs/3d-worlds-v2/evidence/renderer-syntax.log"
+    },
+    {
+      "check": "archive-worlds-syntax",
+      "command": "node --input-type=module --check < archive/2026-11-worlds-v1/js/worlds.js",
+      "exit_code": 0,
+      "evidence": "docs/3d-worlds-v2/evidence/archive-worlds-syntax.log"
+    },
+    {
+      "check": "archive-renderer-syntax",
+      "command": "node --input-type=module --check < archive/2026-11-worlds-v1/js/world-renderer.js",
+      "exit_code": 0,
+      "evidence": "docs/3d-worlds-v2/evidence/archive-renderer-syntax.log"
+    },
+    {
+      "check": "diff-check",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "evidence": "docs/3d-worlds-v2/evidence/diff-check.log"
+    },
+    {
+      "check": "pinned-hashes",
+      "command": "shasum -a 256 -c docs/3d-worlds-v2/approved-hashes.txt",
+      "exit_code": 0,
+      "evidence": "docs/3d-worlds-v2/evidence/pinned-hashes.log"
+    },
+    {
+      "check": "protected-files",
+      "command": "git diff --exit-code -- docs/3d-worlds-v2/spec.md docs/3d-worlds-v2/grill.md docs/3d-worlds-v2/approval.md scripts/accept-v2.sh scripts/accept-v2.mjs CNAME",
+      "exit_code": 0,
+      "evidence": "docs/3d-worlds-v2/evidence/protected-files.log"
+    },
+    {
+      "check": "source-audit",
+      "command": "python3 docs/3d-worlds-v2/evidence/source-audit.py",
+      "exit_code": 0,
+      "evidence": "docs/3d-worlds-v2/evidence/source-audit.json"
+    },
+    {
+      "check": "media-audit",
+      "command": "python3 docs/3d-worlds-v2/evidence/media-audit.py",
+      "exit_code": 0,
+      "evidence": "docs/3d-worlds-v2/evidence/backdrop-media.json"
+    },
+    {
+      "check": "acceptance",
+      "command": "./scripts/accept-v2.sh",
+      "exit_code": 1,
+      "evidence": "docs/3d-worlds-v2/evidence/acceptance.log"
+    }
+  ]
+}

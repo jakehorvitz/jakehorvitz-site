@@ -1,0 +1,17 @@
+PASS  all_original_content_text_nodes
+PASS  all_original_links
+PASS  all_local_html_assets_exist
+PASS  unique_ids
+PASS  all_fragment_targets_exist
+PASS  eleven_unique_project_controls
+PASS  eight_ordered_scenes
+PASS  seo_meta_preserved
+PASS  jsonld_preserved
+PASS  title_preserved
+PASS  cname_preserved
+PASS  archive_preserved
+PASS  vendored_three_exists
+PASS  pinned_docs/3d-worlds/spec.md
+PASS  pinned_scripts/accept-3d.sh
+PASS  pinned_scripts/accept-3d.mjs
+16/16 source checks passed; docs/3d-worlds/evidence/content-audit.json

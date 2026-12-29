@@ -1,0 +1,80 @@
+PASS  1 loader is shown on first paint
+PASS  1 site becomes ready
+PASS  1 loader is gone once ready
+PASS  1 WebGL canvas#world is running
+PASS  1 scenes equals the 14 names in order  (loader>stage>agents>wall>room-academic>room-jarvis>room-pipeline>room-songsheet>room-vfx>room-claudex>album>how>campus>contact)
+PASS  1 starts on scene 0
+PASS  1 scrolling top to bottom visits every scene index in order  (0,1,2,3,4,5,6,7,8,9,10,11,12,13)
+PASS  2 no "LIVE TONIGHT"
+PASS  2 no "I taught myself to code to solve my own problems"
+PASS  2 no request for assets/img/strip/
+PASS  2 no headshot image in the opening  (needs [data-scene="stage"])
+PASS  3 opening has the headline
+PASS  3 opening shows the red-bass photo (assets/img/campaign/bass)
+PASS  3 opening paragraph says "Thirteen projects"
+PASS  4 three agents present
+PASS  4 none has is-in at the start of the agents room  (false,false,false)
+PASS  4 scrolling adds is-in in order bartok, jarvis, philosopher  (bartok,jarvis,philosopher)
+PASS  4 agents arrive one at a time  ({"bartok":2,"jarvis":6,"philosopher":10})
+PASS  5 wall has 13 project controls  (count=13)
+PASS  5 all 13 are keyboard focusable  (focusable=13)
+PASS  5 slugs include vfx and claudex  (academic,invisible,album-particles,songsheet,jarvis,pipeline,pikadelic,shavit,michaels-jarvis,zero-knowledge,campaign,vfx,claudex)
+PASS  5 wall vfx by click  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  5 wall vfx by key  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  5 wall claudex by click  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  5 wall claudex by key  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  5 wall academic by click  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  5 wall academic by key  (is-front=true fromSide=true toMiddle=true title=true closed=true focusBack=true)
+PASS  6 six project rooms exist in order  (academic,jarvis,pipeline,songsheet,vfx,claudex)
+PASS  6 room academic: screenshot, title, opens right detail  (screens=8 title=true opens=true)
+PASS  6 room jarvis: screenshot, title, opens right detail  (screens=1 title=true opens=true)
+PASS  6 room pipeline: screenshot, title, opens right detail  (screens=1 title=true opens=true)
+PASS  6 room songsheet: screenshot, title, opens right detail  (screens=1 title=true opens=true)
+PASS  6 room vfx: screenshot, title, opens right detail  (screens=5 title=true opens=true)
+PASS  6 room claudex: screenshot, title, opens right detail  (screens=1 title=true opens=true)
+PASS  7 every scene 1-13 has a [data-backdrop]
+PASS  7 every backdrop poster/still loads from assets/backdrops/
+PASS  7 videos are muted, loop, playsinline and have a poster
+PASS  7 no backdrop file over 3 MB
+PASS  7 neighbouring rooms differ in dominant colour (>=25deg hue, or >=0.2 lightness if grey)
+PASS  8 album room has "Corrections and Reflections"
+PASS  8 album room has the four tracks
+PASS  8 Spotify and Apple Music listening links present
+PASS  8 album cover image present
+PASS  8 at least four [data-photo], each at least 2000 px on its long side  (2000,2400,2400,2400)
+PASS  9 campus room text present
+PASS  9 contact room text present
+PASS  9 contact mailto unchanged  (mailto:jakeharrisonhorvitz@gmail.com https://www.linkedin.com/in/jakehorvitz/ https://github.com/jakehorvitz)
+PASS  9 contact LinkedIn unchanged
+PASS  9 contact GitHub unchanged
+PASS  13 body text contrast >= 4.5:1 against its backdrop in every room  (measured=31 )
+PASS  12 no console or page errors
+PASS  12 no missing local files
+PASS  12 every request is same-origin
+PASS  12 first interactive under 4 s  (570 ms)
+PASS  10 reduced: site becomes ready
+PASS  10 reduced motion is detected
+PASS  10 reduced motion: every room's text is present
+PASS  10 reduced motion: every room's text is readable (visible)
+PASS  10 reduced motion: no video plays  (playing=0)
+PASS  10 reduced motion: no .mp4 requested
+PASS  10 reduced motion: still backdrops for all 13 rooms  (stills=13)
+PASS  10 reduced: no camera travel, page is still at rest
+PASS  10 reduced: no errors
+PASS  11 phone: site becomes ready
+PASS  11 phone: no sideways scroll
+PASS  11 phone: all 13 projects reachable  (count=13 reachable=13)
+PASS  11 phone: no .mp4 requested
+PASS  11 phone: no errors
+PASS  12 phone: every request is same-origin
+PASS  10 no WebGL: page still becomes ready
+PASS  10 no WebGL: reports webgl false
+PASS  10 no WebGL: page is not blank  (7497 chars)
+PASS  10 no WebGL: every room's text is present
+PASS  10 no WebGL: every room's text is readable (visible)
+PASS  10 no WebGL: no video plays  (playing=0)
+PASS  10 no WebGL: no .mp4 requested
+PASS  10 no WebGL: still backdrops for all 13 rooms  (stills=13)
+PASS  10 no WebGL: no uncaught errors
+
+ACCEPT V2 PASS (78/78)

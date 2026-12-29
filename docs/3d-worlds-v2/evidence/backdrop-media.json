@@ -1,0 +1,332 @@
+{
+  "kind": "media file inspection, not browser playback",
+  "posters": [
+    {
+      "path": "assets/backdrops/agents.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/album.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/campus.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/contact.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/how.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/room-academic.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/room-claudex.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/room-jarvis.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/room-pipeline.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/room-songsheet.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/room-vfx.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/stage.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    },
+    {
+      "path": "assets/backdrops/wall.jpg",
+      "size": [
+        1920,
+        1080
+      ],
+      "decodes": true
+    }
+  ],
+  "clips": [
+    {
+      "path": "assets/backdrops/agents.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    },
+    {
+      "path": "assets/backdrops/album.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    },
+    {
+      "path": "assets/backdrops/campus.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    },
+    {
+      "path": "assets/backdrops/contact.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    },
+    {
+      "path": "assets/backdrops/how.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "8.250000"
+      }
+    },
+    {
+      "path": "assets/backdrops/room-academic.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "8.250000"
+      }
+    },
+    {
+      "path": "assets/backdrops/room-claudex.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    },
+    {
+      "path": "assets/backdrops/room-jarvis.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    },
+    {
+      "path": "assets/backdrops/room-pipeline.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    },
+    {
+      "path": "assets/backdrops/room-songsheet.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    },
+    {
+      "path": "assets/backdrops/room-vfx.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    },
+    {
+      "path": "assets/backdrops/stage.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    },
+    {
+      "path": "assets/backdrops/wall.mp4",
+      "exit_code": 0,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.666667"
+      }
+    }
+  ]
+}

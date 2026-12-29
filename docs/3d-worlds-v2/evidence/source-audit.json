@@ -1,0 +1,182 @@
+{
+  "kind": "static source and asset audit, not E2E",
+  "checks": {
+    "balanced_html": true,
+    "unique_ids": true,
+    "scene_order": true,
+    "13_controls_and_matching_screens": true,
+    "six_rooms_and_matching_buttons": true,
+    "13_backdrop_stills": true,
+    "original_paragraphs_preserved": true,
+    "seo_and_jsonld_preserved": true,
+    "removed_strip_and_paragraph_absent": true,
+    "only_expected_missing_asset": true,
+    "empty_campus_manifest_and_no_static_people_photos": true,
+    "four_album_photos": true,
+    "all_music_photos_at_least_2000px": true,
+    "backdrops_below_3MB": true,
+    "approved_hashes_unchanged": true,
+    "archive_modules_and_styles_exist": true
+  },
+  "missing_files": [
+    "assets/img/claudex/app.jpg"
+  ],
+  "missing_original_paragraphs": [],
+  "html_issues": [],
+  "room_image_counts": {
+    "academic": 1,
+    "jarvis": 1,
+    "pipeline": 0,
+    "songsheet": 1,
+    "vfx": 1,
+    "claudex": 1
+  },
+  "photos": [
+    {
+      "path": "assets/img/music/drums.jpg",
+      "size": [
+        2400,
+        1798
+      ]
+    },
+    {
+      "path": "assets/img/music/guitar.jpg",
+      "size": [
+        2400,
+        1800
+      ]
+    },
+    {
+      "path": "assets/img/music/red-bass.jpg",
+      "size": [
+        2400,
+        1600
+      ]
+    },
+    {
+      "path": "assets/img/music/upright-bw.jpg",
+      "size": [
+        1390,
+        2000
+      ]
+    },
+    {
+      "path": "assets/img/music/upright-stage.jpg",
+      "size": [
+        976,
+        2400
+      ]
+    }
+  ],
+  "backdrops": [
+    {
+      "path": "assets/backdrops/agents.jpg",
+      "bytes": 117082
+    },
+    {
+      "path": "assets/backdrops/agents.mp4",
+      "bytes": 1188546
+    },
+    {
+      "path": "assets/backdrops/album.jpg",
+      "bytes": 78976
+    },
+    {
+      "path": "assets/backdrops/album.mp4",
+      "bytes": 811434
+    },
+    {
+      "path": "assets/backdrops/campus.jpg",
+      "bytes": 195770
+    },
+    {
+      "path": "assets/backdrops/campus.mp4",
+      "bytes": 2572170
+    },
+    {
+      "path": "assets/backdrops/contact.jpg",
+      "bytes": 117230
+    },
+    {
+      "path": "assets/backdrops/contact.mp4",
+      "bytes": 836023
+    },
+    {
+      "path": "assets/backdrops/how.jpg",
+      "bytes": 113681
+    },
+    {
+      "path": "assets/backdrops/how.mp4",
+      "bytes": 987775
+    },
+    {
+      "path": "assets/backdrops/room-academic.jpg",
+      "bytes": 125152
+    },
+    {
+      "path": "assets/backdrops/room-academic.mp4",
+      "bytes": 941233
+    },
+    {
+      "path": "assets/backdrops/room-claudex.jpg",
+      "bytes": 115298
+    },
+    {
+      "path": "assets/backdrops/room-claudex.mp4",
+      "bytes": 1104899
+    },
+    {
+      "path": "assets/backdrops/room-jarvis.jpg",
+      "bytes": 142017
+    },
+    {
+      "path": "assets/backdrops/room-jarvis.mp4",
+      "bytes": 1178391
+    },
+    {
+      "path": "assets/backdrops/room-pipeline.jpg",
+      "bytes": 147487
+    },
+    {
+      "path": "assets/backdrops/room-pipeline.mp4",
+      "bytes": 1254440
+    },
+    {
+      "path": "assets/backdrops/room-songsheet.jpg",
+      "bytes": 104711
+    },
+    {
+      "path": "assets/backdrops/room-songsheet.mp4",
+      "bytes": 1096949
+    },
+    {
+      "path": "assets/backdrops/room-vfx.jpg",
+      "bytes": 98519
+    },
+    {
+      "path": "assets/backdrops/room-vfx.mp4",
+      "bytes": 1181132
+    },
+    {
+      "path": "assets/backdrops/stage.jpg",
+      "bytes": 105190
+    },
+    {
+      "path": "assets/backdrops/stage.mp4",
+      "bytes": 1305034
+    },
+    {
+      "path": "assets/backdrops/wall.jpg",
+      "bytes": 108474
+    },
+    {
+      "path": "assets/backdrops/wall.mp4",
+      "bytes": 1127486
+    }
+  ],
+  "known_acceptance_gaps": [
+    "Opening uses the instructed assets/img/music/red-bass.jpg; pinned acceptance still matches campaign/bass.",
+    "Pipeline retains its original diagram; no real pipeline screenshot was supplied.",
+    "Claudex app.jpg must be supplied by coordinator before browser acceptance."
+  ]
+}
