@@ -21,8 +21,10 @@ menu.addEventListener('click', () => setMenu(false));
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('show')) { setMenu(false); burger.focus(); } });
 
 /* the choice between moving and still is made as the page opens; start again if it changes */
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload());
-matchMedia('(min-height: 560px)').addEventListener('change', () => location.reload());
+for (const q of ['(prefers-reduced-motion: reduce)', '(min-height: 560px)']) {
+  const m = matchMedia(q), first = m.matches;
+  m.addEventListener('change', () => setTimeout(() => { if (m.matches !== first && !matchMedia('print').matches) location.reload(); }, 900));
+}
 
 if (root.classList.contains('live')) live();
 
@@ -66,6 +68,7 @@ async function live() {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey) return;
     const id = a.getAttribute('href').slice(1); if (go(id, true)) { e.preventDefault(); history.replaceState(null, '', '#' + id); }
   });
+  addEventListener('hashchange', () => go(location.hash.slice(1)));
   if (SPOT[location.hash.slice(1)]) { go(location.hash.slice(1)); addEventListener('load', () => go(location.hash.slice(1)), { once: true }); }
 
   /* faded-out words can still be reached with the Tab key, so bring them into view when that happens */
@@ -98,9 +101,19 @@ async function live() {
   }
   let S = shots();
   /* On a phone the words sit above the drawing. Measure them, and give the drawing whatever is left. */
-  let need = 0, floor = 0, listEnd = 0, closeEnd = 0;
+  let need = 0, floor = 0, listEnd = 0, closeEnd = 0, heroEnd = 0;
   const readText = () => {
-    if (!phone) return;
+    const intro = $('.intro'), ends = $('.ends');
+    heroEnd = Math.max(intro.offsetTop + intro.offsetHeight, $('h1').offsetTop + $('h1').offsetHeight - 12) + 4;
+    S = shots();
+    const w = heroEnd / H; if (w > S.wide.t0) Object.assign(S.wide, { t0: w, t1: w + .13, ay: phone ? w + (1 - w) * .58 : Math.max(S.wide.ay, w + (1 - w) * .46) });
+    dirty = true;
+    if (!phone) {
+      const c = (ends.offsetTop + ends.offsetHeight + 4) / H, r = (offer.offsetLeft + offer.offsetWidth + 3) / W;
+      if (c > S.end.t0) Object.assign(S.end, { t0: c, t1: c + .12, ay: Math.max(S.end.ay, c + (1 - c) * .5) });
+      for (const n of ['desk', 'shop', 'far']) if (r > S[n].l0) { S[n].l1 += r - S[n].l0; S[n].l0 = r; }
+      return;
+    }
     need = offer.offsetTop + offer.offsetHeight + 4; if (!floor) floor = need;
     listEnd = under.querySelector('ol').offsetTop + under.querySelector('ol').offsetHeight; closeEnd = $('.about').offsetTop + $('.about').offsetHeight + 4;
     dirty = true;
@@ -196,7 +209,8 @@ async function live() {
   canvas.addEventListener('webglcontextlost', () => { root.classList.remove('live'); view = null; });
 
   const still = $('#still'); still.hidden = false;
-  still.addEventListener('click', () => { paused = !paused; still.setAttribute('aria-pressed', paused); });
+  const pause = on => { paused = on; still.setAttribute('aria-pressed', on); };
+  still.addEventListener('click', () => { pause(!paused); count = -1e9; });
 
   function frame(ts) {
     if (!view) return;
@@ -204,7 +218,11 @@ async function live() {
     const dt = Math.min(.1, (ts - last) / 1000), want = now(), moving = Math.abs(want - cur) > .0004 || (phone && Math.abs(need - floor) > .5);
     /* half the frame rate is plenty while only the little people move */
     if (!moving && !dirty && (paused || dt < .03)) return;
-    if (moving && !dirty && count++ > 20) { slow = slow * .92 + dt * .08; if (slow > .03 && q > 1) { q = Math.max(1, q * .8); slow = .016; count = 0; view.size(cw, ch, q); } }
+    /* on a slow machine draw fewer pixels, and if that is not enough let the little people rest */
+    if (!dirty && count++ > 4) {
+      slow = slow * .85 + dt * .15;
+      if (slow > (moving ? .034 : .055)) { slow = .02; count = 0; if (q > 1) { q = Math.max(1, q * .75); view.size(cw, ch, q); } else if (!moving && !paused) pause(true); }
+    }
     last = ts; if (!paused) clock += dt;
     cur = Math.abs(want - cur) > 2.5 ? want : cur + (want - cur) * (1 - Math.exp(-dt * 11)); if (Math.abs(want - cur) < .0004) cur = want;
     floor += (need - floor) * (1 - Math.exp(-dt * 7)); if (Math.abs(need - floor) < .5) floor = need;
@@ -214,5 +232,5 @@ async function live() {
   }
   requestAnimationFrame(frame);
   /* used by the script that saves the still pictures, and for checking */
-  window.townTools = { view, state, settled: () => cur === now() };
+  window.townTools = { view, state, settled: () => cur === now(), pause };
 }
