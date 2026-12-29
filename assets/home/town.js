@@ -128,12 +128,12 @@ function blockB() {
   reseed(23); into('B'); const S = 18.4;
   slabGround(BX - .2, BY, 25, 24 - 5.4, undefined);
   at(BX, BY, 0, 0, () => {
-    lawn(1.2, 1, 22, 16.4, .17); paving(4.4, 11.6, 2.9, 6.8, .2, 0xe8d8cf, 1.1); paving(9.2, 11.6, 1.5, 6.4, .2, 0xf0c39a, .55);
+    lawn(1.2, 1, 3.2, 16.4, .17); lawn(7.3, 1, 1.9, 16.4, .17); lawn(10.7, 1, 12.5, 16.4, .17); paving(4.4, 11.6, 2.9, 6.8, .2, 0xe8d8cf, 1.1); paving(9.2, 11.6, 1.5, 6.4, .2, 0xf0c39a, .55);
     /* two-story part, half in the new coral paint */
-    const old = 0xd9d2c4, neu = 0xff9a76, h = 6.1; box(2.6, 3.4, .16, 5.6, 8, h, old, { w: .9, r: neu });
+    const old = 0xdfe6e2, neu = 0xff9a76, h = 6.1; box(2.6, 3.4, .16, 5.6, 8, h, old, { w: .9, r: neu });
     const f = wall('y', 11.4); const edge = [[2.6, .2]], top = h + .14; edge.length = 0;
-    flat([f(4.9, .2, .012), f(8.2, .2, .012), f(8.2, top, .012), f(3.9, top, .012), f(4.0, 5.2, .012), f(4.35, 4.6, .012), f(4.25, 3.7, .012), f(4.75, 3.1, .012), f(4.7, 1.6, .012)].reverse(), neu, { w: 0, n: [0, 1, 0] });
-    flat([f(3.55, 4.5, .013), f(4.4, 4.4, .013), f(4.35, 4.85, .013), f(3.6, 4.95, .013)], neu, { w: 0, n: [0, 1, 0] }); flat([f(3.75, 3.6, .013), f(4.4, 3.55, .013), f(4.4, 3.95, .013), f(3.8, 4.0, .013)], neu, { w: 0, n: [0, 1, 0] });
+    flat([f(4.9, .2, .012), f(8.2, .2, .012), f(8.2, top, .012), f(5.0, top, .012), f(5.1, 5.2, .012), f(5.35, 4.6, .012), f(5.2, 3.7, .012), f(5.5, 3.1, .012), f(5.2, 1.6, .012)].reverse(), neu, { w: 0, n: [0, 1, 0] });
+    flat([f(4.3, 4.9, .013), f(5.4, 4.8, .013), f(5.35, 5.25, .013), f(4.4, 5.35, .013)], neu, { w: 0, n: [0, 1, 0] }); flat([f(4.2, 3.3, .013), f(5.4, 3.25, .013), f(5.4, 3.65, .013), f(4.25, 3.7, .013)], neu, { w: 0, n: [0, 1, 0] });
     box(4.55, 11.3, .18, 2.6, .16, 2.5, C.teal, { w: .7 }); for (let i = 1; i < 5; i++) line([4.55, 11.47, .18 + i * .5], [7.15, 11.47, .18 + i * .5], .5); for (let i = 0; i < 4; i++) flat(rect(wall('y', 11.46), 4.7 + i * .62, 2.2, .45, .3, .01), C.glass, { w: .4 });
     win('y', 11.4, 3.05, 3.9, .95, 1.5, { shut: undefined }); win('y', 11.4, 6.1, 3.9, 1.2, 1.5, { shut: C.teal, flow: true }); win('x', 8.2, 9.2, 4.0, 1, 1.45, { shut: C.teal }); win('x', 8.2, 5.2, 4.0, 1, 1.45, { shut: C.teal });
     P.roof(2.6, 3.4, 8.2, 11.4, h + .3, { over: .55, step: .33 }); box(3.6, 4.6, h, .9, .9, 2.4, neu, { w: .7 }); P.roof(3.6, 4.6, 4.5, 5.5, h + 2.5, { over: .15, plain: 1, step: .3 });
@@ -146,7 +146,7 @@ function blockB() {
     person(10.0, 10.0, .32, 70, { shirt: C.yellow, hair: 0xb8b2bd, skin: 0xf9d6b8, longhair: 1, pants: C.blue, r: [.3, -.25, 1.55] }); P.dog(10.75, 10.0, .32, 60, 0xffffff);
     /* scaffold with painters */
     const px = 2.5; for (const x of [px, px + 2.1]) for (const y of [11.75, 12.65]) limb([x, y, .17], [x, y, 5.1], .035, .035, 0x6c7488, { sides: 5, w: .6 }); for (const z of [2.2, 3.55]) { box(px - .1, 11.72, z, 2.3, .98, .08, C.wood, { w: .6 }); limb([px, 12.65, z + .95], [px + 2.1, 12.65, z + .95], .028, .028, 0x6c7488, { sides: 5 }); } line([px, 12.65, .2], [px + 2.1, 12.65, 2.2], 1.2, 0x6c7488); line([px + 2.1, 12.65, 2.3], [px, 12.65, 3.5], 1.2, 0x6c7488); line([px + 2.1, 11.75, .2], [px + 2.1, 12.65, 2.2], 1.2, 0x6c7488);
-    const W = { shirt: 0xffffff, pants: 0xffffff, hat: 'cap' }; person(3.7, 12.25, 3.63, 270, { ...W, hatc: C.accent, skin: 0xe0a578, r: [.4, -.12, 1.75], l: [.35, .22, 1.2], hold: () => { limb([.4, -.12, 1.7], [.58, -.1, 2.0], .02, .02, C.dark); limb([.6, -.28, 2.02], [.6, .1, 2.02], .07, .07, neu, { caps: true, sides: 8 }); } }); person(3.2, 12.2, 2.28, 290, { ...W, hatc: C.teal, skin: 0x8a5636, r: [.45, -.05, 1.35] }); paintCan(4.4, 12.3, 3.63, neu, 1.2); paintCan(2.8, 12.4, 3.63, neu, 1.2); paintCan(4.3, 12.3, 2.28, neu, 1.2);
+    const W = { shirt: 0xffffff, pants: 0xffffff, hat: 'cap' }; person(4.25, 12.25, 3.63, 270, { ...W, hatc: C.accent, skin: 0xe0a578, r: [.4, -.12, 1.75], l: [.35, .22, 1.2], hold: () => { limb([.4, -.12, 1.7], [.58, -.1, 2.0], .02, .02, C.dark); limb([.6, -.28, 2.02], [.6, .1, 2.02], .07, .07, neu, { caps: true, sides: 8 }); } }); person(3.2, 12.2, 2.28, 290, { ...W, hatc: C.teal, skin: 0x8a5636, r: [.45, -.05, 1.35] }); paintCan(3.6, 12.3, 3.63, neu, 1.2); paintCan(2.8, 12.4, 3.63, neu, 1.2); paintCan(4.3, 12.3, 2.28, neu, 1.2);
     P.ladder([8.1, 13.0, .2], [8.0, 11.5, 5.3], [.5, 0, 0], 14); person(8.3, 12.55, 1.9, 270, { ...W, hatc: C.yellow, skin: 0xf6c9a4, r: [.5, -.1, 1.6], l: [.35, .22, 1.1] });
     ground(1.6, 12.9, 2.7, 1.7, 0xf6f1e4, .19, { w: .6 }); paintCan(2, 13.6, .19, neu, 1.5); paintCan(2.6, 13.3, .19, neu, 1.5); paintCan(2.5, 14.0, .19, C.teal, 1.5); person(3.6, 14.4, .19, 200, { ...W, pose: 'kneel', hatc: C.blue, r: [.45, -.1, .5] });
     /* garden crew */
@@ -171,7 +171,7 @@ function streets() {
       if (!ax && i > 0) continue; const m = j * PITCH, P2 = (u, v, z) => ax ? [c + v, u, z] : [u, c + v, z];
       const q = (u, v, a, b, col, z = 0) => flat([P2(u, v, z), P2(u + a, v, z), P2(u + a, v + b, z), P2(u, v + b, z)], col, { w: 0, n: [0, 0, 1] });
       const end = ax && j === 0 ? 30 : 36; for (let u = 7.2; u < end - 7.4; u += 2.4) q(m + u, -.08, 1.3, .16, 0xffd45c);
-      for (const s of [-1, 1]) { line(P2(m + 6.5, s * 3.35, 0), P2(m + end - 6.5, s * 3.35, 0), .5, 0xffffff); }
+      for (const s of [-1, 1]) { q(m + 6.5, s > 0 ? 3.42 : -5.2, end - 13, 1.78, 0xa9d8c0); line(P2(m + 6.5, s * 3.42, 0), P2(m + end - 6.5, s * 3.35, 0), .5, 0xffffff); }
       for (const e of ax && j === 0 ? [4.3] : [4.3, 36 - 6.1]) for (let k = 0; k < 8; k++) q(m + e, -3.4 + k * .88, 1.8, .5, 0xfffaf0, .004);
       if (chance(.8)) { const a = rr(9, 25), d = []; for (let k = 0; k < 10; k++) d.push(P2(m + a + Math.cos(k * .628) * .4, 1.6 + Math.sin(k * .628) * .4, .006)); flat(d, 0x9d98aa, { w: .5, n: [0, 0, 1] }); }
       for (let k = 0; k < 3; k++) { const a = rr(8, 27), b = rr(-3, 3); path([P2(m + a, b, .004), P2(m + a + .8, b + .12, .004), P2(m + a + 1.6, b - .05, .004)], .35, 0x8f8a9e); }
@@ -207,7 +207,7 @@ function frontPark() {
   at(x, y, 0, 0, () => {
     lawn(1.8, 1.8, 21.6, 21.6, .17); const pth = [[1.4, 1.4], [4, 3], [6, 6], [10, 9], [16, 10], [24, 10]]; for (let i = 0; i < 5; i++) { const [a, b] = pth[i], [c, d] = pth[i + 1], l = Math.hypot(c - a, d - b), nx = -(d - b) / l, ny = (c - a) / l; flat([[a + nx, b + ny, .195], [c + nx, d + ny, .195], [c - nx, d - ny, .195], [a - nx, b - ny, .195]], 0xf4d3a6, { w: .4, n: [0, 0, 1] }); }
     P.fountain(9.2, 4.0, .18); P.cafe(3.4, 6.6, .18, C.accent); P.cafe(5.4, 9.2, .18, C.teal); P.cafe(3.2, 10.6, .18, C.orange); box(1.9, 13, .18, 2, 3.4, 1.05, C.teal, { w: .8 }); box(1.8, 12.9, 1.23, 2.2, 3.6, .1, C.white, { w: .6 }); for (const [a, b] of [[1.9, 13], [3.8, 13], [1.9, 16.3], [3.8, 16.3]]) limb([a, b, 1.3], [a, b, 2.5], .04, .04, C.white); taper([1.5, 12.6, 4.3, 16.8], 2.5, [2.6, 13.7, 3.2, 15.7], 3.1, C.accent); person(2.6, 14.6, .18, 0, { apron: C.accent, shirt: 0xffffff }); person(4.7, 14.9, .18, 180, {}); person(5.3, 15.2, .18, 180, {});
-    for (const [a, b, k, c] of [[13, 5, 1, C.leaf], [17.4, 4.2, .9, 0xb08ad8], [8.4, 13.4, 1, C.leaf3], [13.6, 14.6, 1.1, C.leaf2], [20, 14, 1, C.leaf], [19, 19.5, 1.1, C.leaf3], [6, 19.6, 1, C.leaf], [22, 5.6, .9, C.leaf2], [12, 20.4, 1, 0xb08ad8]]) P.oak(a, b, .18, k, c); P.palm(14.8, 7.6, .18, 6.2); P.palm(5.2, 1.9, .18, 5.2); P.palm(1.8, 19, .18, 6);
+    for (const [a, b, k, c] of [[13, 5, 1, C.leaf], [17.4, 4.2, .9, 0xb08ad8], [8.4, 13.4, 1, C.leaf3], [13.6, 14.6, 1.1, C.leaf2], [20, 14, 1, C.leaf], [19, 19.5, 1.1, C.leaf3], [6, 19.6, 1, C.leaf], [22, 5.6, .9, C.leaf2], [12, 20.4, 1, 0xb08ad8]]) P.oak(a, b, .18, k, c); P.palm(14.8, 7.6, .18, 6.2); P.oak(2.6, 20.6, .18, .8);
     for (const [a, b, r] of [[7.6, 7.8, 220], [12.6, 11.4, 270], [17, 8.2, 90]]) P.bench(a, b, .19, r); person(12.6, 11.4, .1, 270, { pose: 'sit', longhair: 1 }); P.dog(10.6, 11.6, .18, 40, 0x8c5a2f); person(9.6, 11.6, .18, 0, { shirt: C.yellow, r: [.4, -.2, 1.3], shorts: 1 }); ground(16, 12, 2.6, 2, 0xe94f64, .195, { w: .6 }); person(16.8, 12.6, -.2, 90, { pose: 'sit' }); person(17.8, 12.7, -.2, 90, { pose: 'sit', longhair: 1 }); box(17.1, 13.4, .2, .5, .36, .3, C.wood, { w: .5 });
     P.hedge(1.8, 23, .18, 8, .6, .7, C.bloom); P.hedge(22.8, 12, .18, .6, 9, .7); for (let i = 0; i < 5; i++) bush(rr(6, 21), rr(16, 22), .18, rr(.4, .6), C.leaf2, pick([C.bloom, C.yellow, C.orange])); P.flowers(6.6, 1.9, .18, 6, 1.1, 50); P.bike(1.0, 4.4, .16, 80, C.blue); P.bike(1.0, 5.4, .16, 80, C.accent); lamp(.8, .9, .15); lamp(.7, 11, .15); lamp(11, .8, .15); P.flowers(4.4, 5.2, .18, 1.2, 1.2, 14);
   });
@@ -241,8 +241,15 @@ function beach() {
   P.house(x - 2, 67, 2.12, 5.4, 4, 1, { col: 0xffffff }); P.house(x + 1, 47, 2.12, 2.4, 4.6, 1, { col: 0xffe3b8 }); for (let i = 0; i < 9; i++) person(x + rr(.3, 1), 37 + i * 3.1, 2.12, pick([90, 270]), { pose: 'walk', phase: rr(0, 6) }); for (let i = 0; i < 6; i++) lamp(x + 3.2, 36 + i * 5.4, 2.12);
 }
 /* things parked at the curb */
+function corners() { /* planted corners, bus stop and a few working trucks */
+  into('corner'); reseed(37);
+  for (const [x, y] of [[5.7, -7.2], [5.9, 7.6], [-7.6, -7.4], [-7.2, -6.1], [6.2, 27], [-34, 5.8]]) { box(x, y, .15, 1.2, 1.2, .5, C.teal, { w: .6, top: C.soil }); bush(x + .6, y + .6, .55, .55, C.leaf2, pick([C.bloom, C.yellow, C.orange])); }
+  at(-29.4, -6.3, .16, 0, () => { for (const a of [0, 3.4]) box(a, 0, 0, .08, .08, 2.4, C.dark, { w: .5 }); for (const a of [0, 3.4]) box(a, -1.2, 0, .08, .08, 2.4, C.dark, { w: .5 }); box(-.2, -1.4, 2.4, 3.9, 1.7, .12, C.accent, { w: .7 }); P.bench(1.7, -.8, 0, 90, C.wood); person(1.3, -.8, -.08, 90, { pose: 'sit' }); person(2.6, .1, 0, 90, { r: [.35, -.05, 1.15] }); flat([[.1, -1.18, .4], [3.4, -1.18, .4], [3.4, -1.18, 2.2], [.1, -1.18, 2.2]], C.glass, { a: .4, w: .4 }); });
+  at(-9.4, -2.5, 0, 180, () => P.van(C.yellow, C.teal)); at(20.6, -36 + 2.5, 0, 0, () => P.van(C.teal, C.white)); at(2.55, -11.4, 0, 270, () => P.pickup(C.orange, () => { for (let i = 0; i < 4; i++) bush(-2.2 + i * .5, i % 2 ? .4 : -.4, .84, .38, pick([C.leaf, C.leaf3])); }));
+  at(29, 2.5, 0, 180, () => P.pickup(0x6cb04a, () => { P.ladder([-2.5, -.2, 1.4], [1, -.2, 1.95], [0, .36, 0], 9); paintCan(-1, .5, .84, C.accent, 1.4); }));
+}
 function parked() { into('parked'); reseed(3); const cols = [C.blue, C.yellow, 0xffffff, C.red, 0x7fc4c9, C.orange, 0x8fb7e8, 0xf4e3c0, C.leaf]; const put = (x, y, r, i) => at(x, y, 0, r, () => P.car(cols[i % cols.length]));
-  [[15.5, 2.55, 0], [21, 2.55, 180], [30, 2.55, 0], [22, -2.55, 180], [29, -2.55, 0], [-14, -2.55, 180], [-20, -2.55, 0], [-27, 2.55, 0], [-18, 2.55, 180], [-2.55, -14, 90], [2.55, -20, 270], [-2.55, -26, 270], [2.55, 19, 270], [2.55, 25, 90], [-2.55, 25.6, 90], [38.55, 12, 90], [33.45, -14, 90], [38.55, -22, 270], [-33.45, 14, 90], [-38.55, 22, 270], [-33.45, -18, 90], [14, -33.45, 0], [22, -38.55, 180], [-14, -33.45, 0], [-22, -38.55, 180], [50, -2.55, 0], [48, 2.55, 0], [-48, 2.55, 0], [-52, -2.55, 180], [-2.55, -50, 90], [2.55, -56, 270]].forEach(([x, y, r], i) => put(x, y, r, i)); }
+  [[17.6, 2.55, 0], [23.6, 2.55, 180], [22, -2.55, 180], [29, -2.55, 0], [-20, -2.55, 0], [-27, 2.55, 0], [-18, 2.55, 180], [-2.55, -14, 90], [2.55, -21, 270], [-2.55, -26, 270], [2.55, 24.6, 270], [2.55, 29.4, 90], [-2.55, 25.6, 90], [38.55, 12, 90], [33.45, -14, 90], [38.55, -22, 270], [-33.45, 14, 90], [-38.55, 22, 270], [-33.45, -18, 90], [14, -33.45, 0], [22, -38.55, 180], [-14, -33.45, 0], [-22, -38.55, 180], [50, -2.55, 0], [48, 2.55, 0], [-48, 2.55, 0], [-52, -2.55, 180], [-2.55, -50, 90], [2.55, -56, 270]].forEach(([x, y, r], i) => put(x, y, r, i)); }
 
 /* ---------- the plates under the building ---------- */
 function plates() {
@@ -257,13 +264,13 @@ function plates() {
 /* ---------- moving things. Each entry is its own group ---------- */
 export const movers = [];
 function moving() {
-  D.anyYaw(true); into('van'); pen(1, () => P.van()); into('drone'); P.drone(); D.anyYaw(false);
+  D.anyYaw(true); into('van'); pen(1, () => P.van()); into('drone'); at(0, 0, 0, 0, () => P.drone(), 1.35); D.anyYaw(false);
   const cars = [[C.yellow, 1], [0x7fc4c9, 0], [C.red, 0], [0xffffff, 1], [C.orange, 0], [C.blue, 1]];
   /* axis 'x' or 'y', lane offset, direction, speed m/s, start */
   [['x', 0, -1.7, -1, 5.2, 10], ['y', 0, -1.7, 1, 4.6, -60], ['y', -36, 1.7, -1, 5, 30], ['x', -36, 1.7, 1, 5.5, -20], ['y', 36, 1.7, -1, 5, -10], ['x', -72, 1.7, 1, 5, 20]].forEach(([ax, c, o, dir, v, s], i) => { const n = 'car' + i; into(n); at(0, 0, 0, ax === 'x' ? (dir > 0 ? 0 : 180) : (dir > 0 ? 90 : 270), () => P.car(cars[i][0])); movers.push({ n, ax, c: c + o, dir, v, s, lo: -95, hi: ax === 'y' ? 26 : 95 }); });
-  reseed(19); const lanes = [['x', 6.4, 1], ['x', -6.3, -1], ['y', 6.5, -1], ['y', -6.3, 1], ['x', 6.0, -1], ['y', 6.0, 1], ['x', -29.7, 1], ['y', 42.3, 1], ['x', 32.2, 1], ['x', 31.6, -1], ['x', 32.8, 1]];
-  const span = { '-6.3y': [-95, 4] };
-  lanes.forEach(([ax, c, dir], i) => { const o = { shirt: pick(P.SHIRTS), longhair: chance(.4), hat: chance(.25) ? pick(['straw', 'cap']) : undefined, pose: 'walk', skin: pick([0xf6c9a4, 0xe0a578, 0xb97a50, 0x8a5636]), hair: pick([0x2b2028, 0x5a3825, 0xd9a24a]), pants: pick([0x35477d, 0xcbb58c, 0x2b6a78]), shoe: 0xffffff }, pet = i % 4 === 1; for (let f = 0; f < 8; f++) { into('w' + i + '_' + f); at(0, 0, .16, ax === 'x' ? (dir > 0 ? 0 : 180) : (dir > 0 ? 90 : 270), () => { person(0, 0, 0, 0, { ...o, phase: f / 8 * Math.PI * 2 }); if (pet) { P.dog(1.1, .45, 0, 0, 0xffffff, f / 8 * Math.PI * 4); line([.25, .25, .95], [.9, .45, .6], .5); } }); } const lim = ax === 'y' ? (c < 0 ? [-60, 4.6] : [c > 40 ? -40 : 5.8, 29]) : c === 6.4 || c === 6 ? [5.8, 60] : c < 0 ? [5.6, 60] : [-70, 40]; movers.push({ n: 'w' + i + '_', frames: 8, ax, c, dir, v: 1.15, s: rr(0, 60), lo: lim[0], hi: lim[1] }); });
+  reseed(19); const lanes = [['x', 5.72, 1], ['x', -5.75, -1], ['y', 5.8, -1], ['y', -5.8, 1], ['x', 5.95, -1], ['y', 6.0, 1], ['x', -6.05, 1], ['x', 5.6, 1], ['y', 5.6, -1], ['x', -29.7, 1], ['y', 42.3, 1], ['x', 32.2, 1], ['x', 31.6, -1], ['x', 32.8, 1]];
+  lanes.forEach(([ax, c, dir], i) => { const o = { shirt: pick(P.SHIRTS), longhair: chance(.4), hat: chance(.25) ? pick(['straw', 'cap']) : undefined, pose: 'walk', skin: pick([0xf6c9a4, 0xe0a578, 0xb97a50, 0x8a5636]), hair: pick([0x2b2028, 0x5a3825, 0xd9a24a]), pants: pick([0x35477d, 0xcbb58c, 0x2b6a78]), shoe: 0xffffff }, pet = i % 4 === 1; for (let f = 0; f < 8; f++) { into('w' + i + '_' + f); at(0, 0, .16, ax === 'x' ? (dir > 0 ? 0 : 180) : (dir > 0 ? 90 : 270), () => { person(0, 0, 0, 0, { ...o, phase: f / 8 * Math.PI * 2 }); if (pet) { P.dog(1.1, .45, 0, 0, 0xffffff, f / 8 * Math.PI * 4); line([.25, .25, .95], [.9, .45, .6], .5); } }); } const lim = ax === 'y' ? (c < 0 ? [-60, 4.6] : [-40, 29]) : c > 30 ? [-70, 40] : [-60, 60]; movers.push({ n: 'w' + i + '_', frames: 8, ax, c, dir, v: 1.15, s: rr(0, 60), lo: lim[0], hi: lim[1] }); });
+  [['x', -4.3, -1, C.accent], ['y', 4.3, -1, C.blue], ['x', 4.3, 1, C.yellow]].forEach(([ax, c, dir, col], i) => { into('car' + (6 + i)); at(0, 0, 0, ax === 'x' ? (dir > 0 ? 0 : 180) : 270, () => { P.bike(0, 0, 0, 0, col); person(-.14, 0, .42, 0, { pose: 'sit', hat: 'hard', lean: .14, r: [.42, -.18, .64], l: [.42, .18, .64], shirt: col }); }); movers.push({ n: 'car' + (6 + i), ax, c, dir, v: 3, s: 34 + i * 22, lo: -70, hi: ax === 'y' ? 28 : 70 }); });
   reseed(29); [[-20, 62, 25], [-52, 58, -10], [-10, 54, 40], [-62, 74, 10], [-48, 88, 30]].forEach(([x, y, r], i) => { into('boat' + i); at(0, 0, 0, r, () => P.boat(i === 2 ? C.accent : C.white, i !== 2), 1.15); movers.push({ n: 'boat' + i, boat: 1, x, y }); });
 }
 
@@ -276,10 +283,12 @@ export function ribbon(pts, w, z, r = 1.4) {
   return { data: new Float32Array(out), len: L[L.length - 1], pts: q, at: d => { let i = 1; while (i < q.length - 1 && L[i] < d) i++; const t = Math.max(0, Math.min(1, (d - L[i - 1]) / (L[i] - L[i - 1] || 1))); return [q[i - 1][0] + (q[i][0] - q[i - 1][0]) * t, q[i - 1][1] + (q[i][1] - q[i - 1][1]) * t, Math.atan2(q[i][1] - q[i - 1][1], q[i][0] - q[i - 1][0])]; } };
 }
 const tx = TILE.x, ty = TILE.y;
-export const ROUTE = [[tx + 17.2, ty + 13.4], [1.75, ty + 13.4], [1.75, 1.75], [12, 1.75], [12, -7.6]].map((p, i) => i === 0 ? [tx + 16, ty + 13.4] : p);
-export const INNER = [[3.9, 11.5], [5.1, 11.5], [5.1, 7.4], [5.9, 7.4], [5.9, 4.9], [7.4, 4.9], [11.2, 4.4], [13.9, 4.4], [13.9, 11.6], [15.9, 11.6], [15.9, 13.4]].map(([a, b]) => [tx + a, ty + b]);
+export const ROUTE = [[tx + 17.2, ty + 13.4], [1.75, ty + 13.4], [1.75, 1.75], [12, 1.75], [12, -8.2]].map((p, i) => i === 0 ? [tx + 15.9, ty + 13.4] : p);
+export const INNER = [[3.9, 11.5], [5.1, 11.5], [5.1, 7.4], [5.9, 7.4], [5.9, 4.9], [7.4, 4.9], [11.2, 4.4], [13.9, 4.4], [13.9, 13.4], [16.2, 13.4]].map(([a, b]) => [tx + a, ty + b]);
 
 /* build in small steps so the page never freezes */
-export const steps = [blockA, blockB, streets, plaza, frontPark, aroundA, plates, moving, parked, beach, framing,
-  () => block(-2, 0, 'homes'), () => block(-2, -1, 'shops'), () => block(-1, -2, 'homes'), () => block(0, -2, 'shops'), () => block(1, -1, 'homes'), () => block(1, -2, 'park'), () => block(-2, -2, 'park'),
-  () => block(2, -1, 'shops'), () => block(2, -2, 'homes'), () => block(-3, -1, 'homes'), () => block(-3, 0, 'park'), () => block(-1, -3, 'court'), () => block(0, -3, 'homes'), () => block(1, -3, 'homes'), () => block(-2, -3, 'homes'), () => block(2, 0, 'homes'), () => block(-3, -2, 'shops')];
+export const steps = [blockA, blockB, streets, plaza, frontPark, aroundA, plates, moving, parked, corners, beach, framing,
+  () => block(-2, 0, 'homes'), () => block(-2, -1, 'shops'), () => block(-1, -2, 'homes'), () => block(0, -2, 'shops'), () => block(1, -1, 'homes'), () => block(-2, -2, 'park'),
+  () => block(-3, -1, 'homes'), () => block(-1, -3, 'court'), () => block(2, 0, 'homes')];
+/* only wide screens ever see these */
+export const wideSteps = [() => block(-3, 0, 'park'), () => block(-2, -3, 'homes'), () => block(-3, -2, 'shops')];

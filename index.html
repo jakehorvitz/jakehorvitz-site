@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jake Horvitz Consulting | Websites and AI tools for local businesses</title>
 <meta name="description" content="Jake Horvitz builds websites and simple AI tools for small local businesses in Santa Barbara County. See a free sample home page first. $500 for the finished site, $50 a month to keep it running.">
-<meta name="theme-color" content="#fdfdfc">
+<meta name="theme-color" content="#e9f4fc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jake Horvitz Consulting">
 <meta property="og:title" content="Jake Horvitz Consulting">
@@ -14,10 +14,10 @@
 <meta property="og:image" content="https://jakehorvitz.com/assets/home/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A color drawing of a Santa Barbara street with red tile roofs, palms and a landscaper's truck.">
+<meta property="og:image:alt" content="A color drawing of a small town seen from above: a home-service company with its roof off, a crossing, and a house being painted. A pink van drives between them.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jakehorvitz.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' stroke='%232b2a3d' stroke-width='3' stroke-linejoin='round'%3E%3Cpath fill='%23fff1d8' d='M10 26h44v34H10z'/%3E%3Cpath fill='%23b51d68' d='M24 60V44a8 8 0 0 1 16 0v16z'/%3E%3Cpath fill='%23d9683c' d='M3 28 14 8h36l11 20z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%2317181c' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath fill='%23fff' d='M3 16v9l14 7 14-7v-9L17 23z'/%3E%3Cpath fill='%23e2714c' d='M3 16 17 3l14 13-14 7z'/%3E%3Cpath stroke='%23c8185f' stroke-width='3' d='M22 29v-5l4-2v5'/%3E%3C/svg%3E">
 <script>
 /* Older links pointed at sections of the portfolio, which now lives at /work/. Send them there. */
 (function sendOldLinks() {
@@ -25,132 +25,124 @@
   else addEventListener('hashchange', sendOldLinks, { once: true });
 })();
 </script>
-<link rel="preload" href="assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* The moving version needs WebGL2, room on the screen and no request for less motion. Everyone else gets the same page as still sections. */
+(function (d) {
+  try {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-height: 560px)').matches && 'noModule' in HTMLScriptElement.prototype && document.createElement('canvas').getContext('webgl2')) d.className = 'live';
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<link rel="preload" href="assets/home/geist-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/home/geist-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="home.css">
-<script src="home.js" defer></script>
+<script type="module" src="home.js" onerror="document.documentElement.className=''"></script>
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top wrap">
-  <a class="name" href="./">Jake Horvitz <span>Consulting</span></a>
-  <nav aria-label="Main">
-    <a href="#services">Services</a>
-    <a href="#prices">Prices</a>
-    <a href="#jake">About</a>
-    <a href="work/">Past work</a>
+<header class="top">
+  <a class="brand" href="./">
+    <svg width="34" height="27" viewBox="0 0 34 27" fill="none" aria-hidden="true"><path d="M2 12v7l15 7 15-7v-7M17 19v7M2 12 17 1.200l15 10.800-15 7zM9.500 6.600l15 7"/><path class="mark-door" d="M22.500 23.300v-5l4-1.900v5"/></svg>
+    <span>Jake Horvitz</span>
+  </a>
+  <nav aria-label="Main" id="menu">
+    <a class="only-menu" href="#services">Services</a>
+    <a class="only-menu" href="#prices">Prices</a>
+    <a class="past" href="work/">Past work</a>
   </nav>
+  <a class="touch" href="#write"><span>Get in touch</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/></svg></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" hidden><i></i><i></i></button>
 </header>
+
+<!-- The drawing. home.js draws it live in the canvas; the picture shows until then, and always when there is no script. -->
+<div class="stage">
+  <picture>
+    <source media="(max-width: 899px)" srcset="assets/home/hero-s.webp" width="780" height="1688">
+    <img class="poster" src="assets/home/hero.webp" width="2160" height="1350" fetchpriority="high"
+      alt="A full-color drawing of a small seaside town seen from above. On the left, a home-service company with its roof off: someone answers the phone, two people look at a website, tools hang on the wall and a truck is being loaded. A bold pink line runs from there, through the crossing, to a house on the right that is being painted and planted.">
+  </picture>
+  <canvas id="town" aria-hidden="true"></canvas>
+</div>
 
 <main id="main" tabindex="-1">
 
 <section class="hero">
-  <div class="wrap hero-text">
-    <h1>When someone nearby needs your kind of work, do they find you?</h1>
-    <div class="answer">
-      <img src="assets/home/jake-small.jpg" width="84" height="84" alt="Jake Horvitz">
-      <p>I&rsquo;m Jake, a UC Santa Barbara student. I build websites and simple AI tools for small local businesses in Santa Barbara County.</p>
-      <p class="links"><a class="go" data-email href="#write">Email Jake</a> <a class="go down" href="#prices">See the prices</a></p>
+  <h1>Be easy to find <br>and easy to hire</h1>
+  <div class="intro">
+    <p>I&rsquo;m Jake, a UC Santa Barbara student. I build websites and simple AI tools for small home-service companies.</p>
+    <a class="go" href="#prices"><span>Services and prices</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></a>
+  </div>
+</section>
+
+<div class="journey">
+<div class="pin">
+
+<section class="offer" id="services" aria-labelledby="offer-title">
+  <h2 id="offer-title" tabindex="-1">Three things <br>I can do for you</h2>
+  <div class="rows">
+    <div class="row" id="prices">
+      <h3><span class="num">01</span><span class="what">A website that gets calls</span></h3>
+      <div class="body"><div>
+        <p>People look you up on a phone. Your site says what you do, which towns you cover and what your work looks like, with a button to call or text.</p>
+        <dl>
+          <div><dt>Free</dt><dd>See a sample first. If you don&rsquo;t like it, you owe nothing.</dd></div>
+          <div><dt>$500</dt><dd>I finish the site. It&rsquo;s live within a week of getting your photos and details.</dd></div>
+          <div><dt>$50 a month</dt><dd>I look after it. Hosting, small changes, keeping it working.</dd></div>
+        </dl>
+      </div></div>
+    </div>
+    <div class="row">
+      <h3><span class="num">02</span><span class="what">Simple AI tools for the busywork</span></h3>
+      <div class="body"><div>
+        <p>Estimates, follow-ups, scheduling, reminders. If you do the same office chore every week, I can probably build a small tool that does most of it.</p>
+        <p>You check anything before it goes to a customer. We agree on a price before I start.</p>
+      </div></div>
+    </div>
+    <div class="row">
+      <h3><span class="num">03</span><span class="what">Fixes for what you already have</span></h3>
+      <div class="body"><div>
+        <p>Maybe you don&rsquo;t need a new site. The contact form stopped working, the hours are wrong, or the page is hard to read on a phone.</p>
+        <p>Send me the link. I&rsquo;ll tell you what I would fix and what it would cost before I touch anything.</p>
+      </div></div>
     </div>
   </div>
-  <img class="street" src="assets/home/street.svg" width="1600" height="660" fetchpriority="high"
-    alt="A color drawing of a Santa Barbara street in late afternoon. A woman with a dog searches &ldquo;painter near me&rdquo; on her phone, and a string of lights turns on from her phone to an open shop. Around them are a painter on a ladder, a landscaper and a green truck full of plants, a builder framing a house, red tile roofs, palms, the pier and the mountains. A red bass guitar stands in an upstairs window.">
+  <img class="still" src="assets/home/company.webp" width="1500" height="1240" loading="lazy" alt="The company up close: the front desk, an office with a job board, a workshop with tools on the wall, and a truck being loaded.">
 </section>
 
-<section class="services wrap" id="services">
-  <h2>Three things I can do for you</h2>
-  <p class="lead">I&rsquo;m starting with home service companies: landscapers, painters, tree services and builders.</p>
-  <div class="list">
-    <details name="service" open>
-      <summary><span class="num">1</span><span class="what">A website that gets calls</span></summary>
-      <div class="open">
-        <div class="copy">
-          <p>Most people will look you up on a phone. Your site should tell them what you do, which towns you cover and what your work looks like, with a button to call or text you right there.</p>
-          <p>I write it, build it and put it online. You send photos and answer a few questions.</p>
-          <p><a class="go down" href="#prices">What it costs</a></p>
-        </div>
-        <img src="assets/home/service-website.svg" width="560" height="400" alt="Drawing of a phone showing a simple home page with a Call now button.">
-      </div>
-    </details>
-    <details name="service">
-      <summary><span class="num">2</span><span class="what">Custom tools and AI for the busywork</span></summary>
-      <div class="open">
-        <div class="copy">
-          <p>Estimates, follow-ups, scheduling, reminders. If you do the same office chore every week, I can probably build a small tool that does most of it.</p>
-          <p>It fits the way you already work, and you check anything before it goes to a customer. Tell me the chore and we agree on a price before I start.</p>
-          <p><a class="go" data-email href="#write">Tell me about the chore</a></p>
-        </div>
-        <img src="assets/home/service-tools.svg" width="560" height="400" loading="lazy" alt="Drawing of loose paper notes turning into one tidy checklist on a tablet.">
-      </div>
-    </details>
-    <details name="service">
-      <summary><span class="num">3</span><span class="what">Fixes for what you already have</span></summary>
-      <div class="open">
-        <div class="copy">
-          <p>Maybe you don&rsquo;t need a new site. The contact form stopped working, the hours are wrong, the page is hard to read on a phone, or nobody remembers how to change it.</p>
-          <p>Send me the link. I&rsquo;ll tell you what I would fix and what it would cost before I touch anything.</p>
-          <p><a class="go" data-email href="#write">Send me the link</a></p>
-        </div>
-        <img src="assets/home/service-fixes.svg" width="560" height="400" loading="lazy" alt="Drawing of a painter halfway through repainting a worn building.">
-      </div>
-    </details>
-  </div>
-</section>
-
-<section class="prices wrap" id="prices">
-  <h2>How a website works, and what it costs</h2>
+<section class="under" id="layers" aria-labelledby="under-title">
+  <svg class="wires" aria-hidden="true"></svg>
+  <h2 id="under-title">What sits under a good website</h2>
   <ol>
-    <li>
-      <p class="price">Free</p>
-      <h3>See a sample first</h3>
-      <p>I make a sample home page for your business. You open it on your phone and decide if you like it. If you don&rsquo;t, you owe nothing.</p>
-    </li>
-    <li>
-      <p class="price">$500</p>
-      <h3>I finish the site</h3>
-      <p>Send me your photos and details. Your finished site is live within a week of getting them.</p>
-    </li>
-    <li>
-      <p class="price">$50 <span>a month</span></p>
-      <h3>I look after it</h3>
-      <p>That covers hosting, small changes and keeping it working. New hours or a new photo? Email me and I&rsquo;ll change it.</p>
-    </li>
+    <li><h3>What customers see</h3><p>Your website. What you do, where you work, photos, and one button to call.</p></li>
+    <li><h3>Calls and texts</h3><p>Every call, text and form in one place.</p></li>
+    <li><h3>Your job list</h3><p>Estimates, visits and reminders, in order.</p></li>
+    <li><h3>Your records</h3><p>Customers, photos and past jobs, kept together.</p></li>
   </ol>
+  <img class="still" src="assets/home/layers.webp" width="1300" height="1500" loading="lazy" alt="The company lifted out as a square tile, with three thin plates stacked under it: a dotted outline, a grid of dots and a grid of small blocks.">
+  <a class="go small" href="#write"><span>Start with a free sample</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/></svg></a>
 </section>
 
-<section class="jake wrap" id="jake">
-  <img src="assets/home/jake.jpg" width="640" height="635" loading="lazy" alt="Jake Horvitz, smiling, with curly brown hair and a light blue shirt.">
-  <div>
-    <h2>Who you&rsquo;d be working with</h2>
-    <p>I&rsquo;m Jake Horvitz. I&rsquo;m at UC Santa Barbara through 2029, and I taught myself to code to solve my own problems.</p>
-    <p>Since then I&rsquo;ve built the website for a rental housing company I do marketing for, planning software for events of up to 350 people, and AI helpers I use myself. I built all of it on my own, so you deal with one person from start to finish.</p>
-    <p>I also play bass. The red one in the upstairs window is mine.</p>
-    <p><a class="go" href="work/">See my past work</a></p>
-  </div>
-</section>
+</div>
+</div>
 
-<section class="ask" id="write">
-  <div class="wrap">
-    <h2>Want to see what yours could look like?</h2>
-    <p>Send me your business name and your town, and I&rsquo;ll start on a free sample. If I emailed you, just hit reply.</p>
-    <!-- THE CONTACT EMAIL LIVES HERE AND NOWHERE ELSE. Change it on this one line; home.js points every other email link at it. -->
-    <p class="address"><a id="email" href="mailto:jakehorvitzconsulting@gmail.com">jakehorvitzconsulting@gmail.com</a></p>
-    <p class="copy-row"><button type="button" id="copy" hidden>Copy the address</button><span id="copied" role="status"></span></p>
+<section class="close" id="write" aria-labelledby="close-title">
+  <div class="held">
+    <h2 id="close-title" tabindex="-1">See a sample <br>before you pay</h2>
+    <div class="ends">
+      <!-- THE CONTACT EMAIL LIVES HERE. home.js points the first row at the same address. -->
+      <a class="big" data-email href="mailto:jakehorvitzconsulting@gmail.com"><span>Email me for a free sample</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/></svg></a>
+      <a class="big" href="work/"><span>See my past work</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/></svg></a>
+      <p class="tiny"><a id="email" href="mailto:jakehorvitzconsulting@gmail.com">jakehorvitzconsulting@gmail.com</a> <button type="button" id="copy" hidden>Copy</button> <a href="https://www.linkedin.com/in/jakehorvitz/">LinkedIn</a></p>
+      <p class="about" id="jake">Send your business name and town. I&rsquo;m at UC Santa Barbara through 2029, I taught myself to code, and you deal with one person from start to finish. I also play bass. The red one in the drawing is mine.</p>
+    </div>
+    <img class="still" src="assets/home/district.webp" width="2000" height="1000" loading="lazy" alt="The whole town from above: tile roofs, palms, a mission church, the park, the beach and the pier.">
+    <p class="copyright">&copy; 2026 Jake Horvitz Consulting<span>, Santa Barbara County, California</span> <button type="button" id="still" hidden aria-pressed="false">Pause motion</button></p>
   </div>
-  <img class="pier" src="assets/home/pier.svg" width="1600" height="420" loading="lazy" alt="Drawing of the pier at sunset, with string lights, sailboats and a pelican on a post.">
 </section>
 
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>&copy; 2026 Jake Horvitz Consulting</span>
-    <span>Santa Barbara County, California</span>
-    <span class="foot-links"><a href="work/">Past work</a> <a href="https://www.linkedin.com/in/jakehorvitz/">LinkedIn</a></span>
-  </div>
-</footer>
-
+<p id="said" class="skip-text" role="status"></p>
 </body>
 </html>

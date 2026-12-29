@@ -1,6 +1,6 @@
 /* Draws the town with WebGL2. No libraries. The depth buffer sorts everything front to back. */
 import { groups, Group } from './draw.js';
-import { steps, movers, ROUTE, INNER, ribbon, TILE } from './town.js';
+import { steps, wideSteps, movers, ROUTE, INNER, ribbon, TILE } from './town.js';
 
 const LIGHT = (v => v.map(x => x / Math.hypot(...v)))([-.42, .74, 1.0]);
 const ACCENT = [0.784, 0.094, 0.373];
@@ -17,7 +17,7 @@ precision highp float;precision highp sampler2DShadow;in vec3 vN;in vec4 vC;in v
 void main(){vec3 n=normalize(vN);float d=dot(n,uL),s=1.;
 if(uShade>0.&&all(greaterThan(vS,vec3(0.)))&&all(lessThan(vS,vec3(1.)))){float t=uShade;s=(texture(uMap,vec3(vS.xy+vec2(-t,-t),vS.z-.0012))+texture(uMap,vec3(vS.xy+vec2(t,-t),vS.z-.0012))+texture(uMap,vec3(vS.xy+vec2(-t,t),vS.z-.0012))+texture(uMap,vec3(vS.xy+vec2(t,t),vS.z-.0012)))*.25;}
 float lit=smoothstep(.0,.12,d)*s;
-vec3 dark=mix(vec3(.66,.62,.80),vec3(.76,.72,.88),clamp(n.z*.6+n.x*.4,0.,1.));
+vec3 dark=mix(vec3(.72,.67,.82),vec3(.80,.75,.88),clamp(n.z*.6+n.x*.4,0.,1.));
 vec3 light=mix(vec3(.90,.90,.93),vec3(1.03,1.02,.99),smoothstep(.35,.8,d));
 vec3 c=vC.rgb*mix(dark,light,lit);if(vG>.5)c=vC.rgb;o=vec4(min(c,1.)*vC.a,vC.a);}`],
   line: [`#version 300 es
@@ -39,7 +39,7 @@ precision highp float;in vec2 v;uniform vec4 uCol;uniform vec2 uTo;out vec4 o;vo
 void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}`,
   `#version 300 es
 precision highp float;uniform vec4 uF;uniform vec4 uG;uniform vec3 uH;out vec4 o;void main(){vec2 p=vec2(gl_FragCoord.x,uH.y-gl_FragCoord.y)/uH.z;
-float a=smoothstep(uF.x,uF.y,p.y)*smoothstep(uF.z,uF.w,p.x)*uH.x;a*=1.-smoothstep(uG.x,uG.y,p.y);a*=smoothstep(uG.z,uG.w,p.x)*(1.-smoothstep(uH.y*0.+uG.w*0.+1e6,2e6,p.x));o=vec4(a);}`],
+float a=smoothstep(uF.x,uF.y,p.y)*smoothstep(uF.z,uF.w,p.x)*uH.x;a*=1.-smoothstep(uG.x,uG.y,p.y);o=vec4(a);}`],
 };
 const sunMatrix = (cx, cy, R) => {
   const f = LIGHT, r = [f[1], -f[0], 0], l = Math.hypot(...r); r[0] /= l; r[1] /= l; const u = [f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]], D = R * 2.2, dot = a => a[0] * cx + a[1] * cy;
@@ -48,7 +48,7 @@ const sunMatrix = (cx, cy, R) => {
 
 export function supported() { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } }
 
-export async function createView(canvas, { small = false, keep = () => true, tick = () => new Promise(r => setTimeout(r)) } = {}) {
+export async function createView(canvas, { small = false, tick = () => new Promise(r => setTimeout(r)) } = {}) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!gl) return null;
   const prog = {};
@@ -64,14 +64,14 @@ export async function createView(canvas, { small = false, keep = () => true, tic
     if (m.line) { m.lv = gl.createVertexArray(); gl.bindVertexArray(m.lv); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, g.line.done(), gl.STATIC_DRAW); [[0, 3, gl.FLOAT, false, 0], [1, 3, gl.FLOAT, false, 12], [2, 4, gl.UNSIGNED_BYTE, true, 24]].forEach(([l, n, t, z, o]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, t, z, 32, o); gl.vertexAttribDivisor(l, 1); }); }
     return m;
   };
-  for (const s of steps) {
-    s(); for (const n in groups) { const g = groups[n]; if (g instanceof Group && !mesh[n]) { if (keep(n, g.box)) mesh[n] = upload(g); else mesh[n] = null; } delete groups[n]; }
+  for (const s of small ? steps : [...steps, ...wideSteps]) {
+    s(); for (const n in groups) { const g = groups[n]; if (g instanceof Group && !mesh[n]) mesh[n] = upload(g); delete groups[n]; }
     await tick();
   }
   const statics = Object.keys(mesh).filter(n => mesh[n] && !/^(A|p\d|van|drone|car\d|w\d+_\d|boat\d)$/.test(n));
 
   /* the two route lines */
-  const rib = [ribbon(ROUTE, .95, .035, 2.2), ribbon(INNER, .3, .305, .5)].map(r => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, r.data, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); return { ...r, v, n: r.data.length / 5 }; });
+  const rib = [ribbon(ROUTE, .95, .19, 2.2), ribbon(INNER, .3, .305, .5)].map(r => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, r.data, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); return { ...r, v, n: r.data.length / 5 }; });
   const headData = s => new Float32Array([[-1.1, -1.15], [1.35, 0], [-1.1, 1.15]].flatMap(([a, b]) => [a * s, b * s, 0, 0, 0]).concat([[-1.45, -1.6], [2.05, 0], [-1.45, 1.6]].flatMap(([a, b]) => [a * s, b * s, -.006, 0, 5])));
   const head = gl.createVertexArray(); gl.bindVertexArray(head); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, headData(1), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
   const none = gl.createVertexArray();
@@ -109,7 +109,7 @@ export async function createView(canvas, { small = false, keep = () => true, tic
     };
     const route = (i, to, off = [0, 0, 0], tip) => {
       if (to <= 0) return; const P = prog.rib, r = rib[i], d = to * r.len; gl.useProgram(P.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); set(P, off); gl.uniform4f(P.u.uCol, ...ACCENT, 1); gl.uniform2f(P.u.uTo, d, i ? .62 : .72); gl.bindVertexArray(r.v); gl.drawArrays(gl.TRIANGLES, 0, r.n);
-      if (tip) { const [x, y, a] = r.at(d); const P0 = [off[0] + x, off[1] + y, off[2] + (i ? .33 : .06)]; const k = tip; gl.uniform2f(P.u.uTo, 99, 2); set(P, P0, a); gl.uniform2f(P.u.uRot, Math.cos(a) * k, Math.sin(a) * k); gl.bindVertexArray(head); gl.uniform2f(P.u.uTo, 99, -1); gl.drawArrays(gl.TRIANGLES, 3, 3); gl.uniform2f(P.u.uTo, 99, 2); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+      if (tip) { const [x, y, a] = r.at(d); const P0 = [off[0] + x, off[1] + y, off[2] + (i ? .33 : .22)]; const k = tip; gl.uniform2f(P.u.uTo, 99, 2); set(P, P0, a); gl.uniform2f(P.u.uRot, Math.cos(a) * k, Math.sin(a) * k); gl.bindVertexArray(head); gl.uniform2f(P.u.uTo, 99, -1); gl.drawArrays(gl.TRIANGLES, 3, 3); gl.uniform2f(P.u.uTo, 99, 2); gl.drawArrays(gl.TRIANGLES, 0, 3); }
       gl.depthMask(true);
     };
     const fade = (f, g, a) => { const P = prog.fade; gl.useProgram(P.p); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ZERO, gl.SRC_ALPHA); gl.uniform4f(P.u.uF, ...f); gl.uniform4f(P.u.uG, ...g); gl.uniform3f(P.u.uH, a, canvas.height, dpr); gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); };
@@ -127,14 +127,14 @@ export async function createView(canvas, { small = false, keep = () => true, tic
         if (mesh[n] && seen(mesh[n], off[0], off[1])) live.push([n, off, 0]);
       }
       const v = vanAt(time); live.push(['van', [v[0], v[1], 0], v[2]]);
-      live.push(['drone', [-1 + Math.sin(time * .35) * 3.2, -.5 + Math.cos(time * .27) * 2.2, 6.6 + Math.sin(time * 1.4) * .22], .6 + Math.sin(time * .3) * .35]);
+      live.push(['drone', [1.6 + Math.sin(time * .35) * 2.4, -1.8 + Math.cos(time * .27) * 1.8, 5.2 + Math.sin(time * 1.4) * .22], .6 + Math.sin(time * .3) * .35]);
       route(0, s.route, undefined, 1); paint(live, null);
       if (s.town < .999) fade(NO, NG, s.town);
     }
     if (lifted) {
       gl.clear(gl.DEPTH_BUFFER_BIT); const z = s.lift;
-      paint([['p3', [0, 0, z - 1.6 - 3 * s.gap], 0], ['p2', [0, 0, z - 1.25 - 2 * s.gap], 0], ['p1', [0, 0, z - .9 - s.gap], 0]], null); paint([['A', [0, 0, z], 0]], mapA); route(1, s.inner, [0, 0, z], .42);
-    } else route(1, s.inner, [0, 0, 0], .42);
+      paint([['p3', [0, 0, z - 1.6 - 3 * s.gap], 0], ['p2', [0, 0, z - 1.25 - 2 * s.gap], 0], ['p1', [0, 0, z - .9 - s.gap], 0]], null); paint([['A', [0, 0, z], 0]], mapA); route(1, s.inner, [0, 0, z], s.tip === false ? 0 : .42);
+    } else route(1, s.inner, [0, 0, 0], s.tip === false ? 0 : .42);
     fade(s.f, s.g || NG, 1);
   }
   /* the van drives the route, waits, backs out and comes home */

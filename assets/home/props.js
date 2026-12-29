@@ -2,7 +2,7 @@
 import { INK, at, line, path, flat, box, taper, turn, cyl, wheel, limb, ball, solid, wall, slab, rect, arch, disc, rnd, rr, pick, chance, tint, vary, pen } from './draw.js';
 
 export const C = {
-  accent: 0xc8185f, white: 0xfffaf0, cream: 0xfff0d4, sand: 0xf3dcae, stone: 0xe9ddc9, walk: 0xf2e6d3, road: 0xb9b4c4,
+  accent: 0xc8185f, white: 0xfffaf0, cream: 0xfff0d4, sand: 0xf3dcae, stone: 0xe9ddc9, walk: 0xf2e6d3, road: 0xcfc8d0,
   tile: 0xdb6a3c, tile2: 0xe98350, tile3: 0xc2552f, wood: 0xc98a4e, wood2: 0xa9683a, dark: 0x3b3552, steel: 0xc9ccd8,
   leaf: 0x5fa24a, leaf2: 0x3f8450, leaf3: 0x86b94f, leaf4: 0x2f6e52, grass: 0xa5cf6c, soil: 0x9a6243,
   sky: 0x9ed8f0, glass: 0x8fd0e8, sea: 0x2f9fc4, teal: 0x17867f, blue: 0x2f6fd0, navy: 0x2a3f7a, yellow: 0xf8c23a, orange: 0xf28a2e, red: 0xd9322e,
