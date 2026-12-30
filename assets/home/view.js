@@ -87,7 +87,7 @@ export async function createView(canvas, { small = false, tick = () => new Promi
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { tex, m, t: .6 / size };
   };
   const big = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), small ? 2048 : 4096), R = small ? 48 : 78;
-  const mapTown = shadow(small ? 0 : -6, small ? 0 : -6, R, big, [...statics, 'A']), mapA = shadow(TILE.x + 9.5, TILE.y + 9.5, 17, small ? 1536 : 2048, ['A']), mapMain = shadow(MAIN.x + 12.6, MAIN.y + 12.6, 21, small ? 1536 : 2048, ['main']);
+  const mapTown = shadow(small ? 0 : -6, small ? 0 : -6, R, big, [...statics.filter(n => n !== 'main' && n !== 'trio'), 'A']), mapA = shadow(TILE.x + 9.5, TILE.y + 9.5, 17, small ? 1536 : 2048, ['A']), mapMain = shadow(MAIN.x + 12.6, MAIN.y + 12.6, 21, small ? 1536 : 2048, ['main']), mapPlaza = shadow(-18, -18, 21, small ? 1536 : 2048, ['b-1_-1', 'trio']);
 
   let W = 1, H = 1, dpr = 1;
   const size = (w, h, d) => { W = w; H = h; dpr = d; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); };
@@ -120,8 +120,10 @@ export async function createView(canvas, { small = false, tick = () => new Promi
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     const lifted = s.town < .999 || s.lift > .001;
     if (s.town > .002) {
-      const list = statics.filter(n => n !== 'main' && seen(mesh[n])).map(n => [n]);
-      paint(list, mapTown); if (seen(mesh.main)) paint([['main']], mapMain); if (!lifted) paint([['A']], mapA);
+      /* s.main 0: the town as in the other scenes. 1: the five places have come up out of the ground, and the old shops have gone down */
+      const up = s.main || 0, own = n => n === 'main' || n === 'trio' || (up > 0 && n === 'b-1_-1') || (up === 1 && n === 'b-2_-1');
+      paint(statics.filter(n => !own(n) && seen(mesh[n])).map(n => n === 'b-2_-1' ? [n, [0, 0, -15 * up], 0] : [n, [0, 0, 0], 0]), mapTown);
+      if (up > 0) { if (seen(mesh.main)) paint([['main', [0, 0, -15 * (1 - up)], 0]], mapMain); if (seen(mesh['b-1_-1'])) paint([['b-1_-1'], ['trio', [0, 0, -5 * (1 - up)], 0]], mapPlaza); } if (!lifted) paint([['A']], mapA);
       const live = [];
       for (const m of movers) {
         if (m.boat) { live.push([m.n, [m.x + Math.sin(time * .1 + m.x) * 2, m.y, Math.sin(time * 1.1 + m.y) * .08], Math.sin(time * .5 + m.x) * .05]); continue; }

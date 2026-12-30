@@ -286,9 +286,9 @@ const tx = TILE.x, ty = TILE.y;
 export const ROUTE = [[tx + 17.2, ty + 13.4], [1.75, ty + 13.4], [1.75, 1.75], [12, 1.75], [12, -8.2]].map((p, i) => i === 0 ? [tx + 15.9, ty + 13.4] : p);
 export const INNER = [[3.9, 11.5], [5.1, 11.5], [5.1, 7.4], [5.9, 7.4], [5.9, 4.9], [7.4, 4.9], [11.2, 4.4], [13.9, 4.4], [13.9, 13.4], [16.2, 13.4]].map(([a, b]) => [tx + a, ty + b]);
 
-/* build in small steps so the page never freezes. The block at -2, -1 is the main street in places.js */
+/* build in small steps so the page never freezes. The shops at -2, -1 make way for the main street in places.js */
 export const steps = [blockA, blockB, streets, plaza, frontPark, aroundA, plates, moving, parked, corners, beach, framing,
-  () => block(-2, 0, 'homes'), () => block(-1, -2, 'homes'), () => block(0, -2, 'shops'), () => block(1, -1, 'homes'), () => block(-2, -2, 'park'),
+  () => block(-2, 0, 'homes'), () => block(-2, -1, 'shops'), () => block(-1, -2, 'homes'), () => block(0, -2, 'shops'), () => block(1, -1, 'homes'), () => block(-2, -2, 'park'),
   () => block(-3, -1, 'homes'), () => block(-1, -3, 'court'), () => block(2, 0, 'homes')];
 /* only wide screens ever see these */
 export const wideSteps = [() => block(-3, 0, 'park'), () => block(-2, -3, 'homes'), () => block(-3, -2, 'shops')];

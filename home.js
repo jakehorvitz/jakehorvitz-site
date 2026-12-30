@@ -163,6 +163,8 @@ async function live() {
     s.town = 1 - ramp(t, 5.35, 5.95) + ramp(t, 9.8, 10.35); s.lift = 0;
     s.gap = GAP() * (ramp(t, 6.05, 7.3) - ramp(t, 8.8, 9.7));
     s.route = 1; s.inner = clamp((t - 1.2) / 3.6); s.tip = s.inner < 1 || s.town < .5;
+    /* the five places come up out of the ground as the scene begins, and go back before it ends */
+    s.main = ramp(t, 11.68, 12.4) * (1 - ramp(t, LAST + .05, LAST + .6));
     /* the pink line walks from place to place, and is gone before the closing scene */
     const p = view.stops; let a = 0, b = p[0], k = ramp(t, 11.8, MADE);
     for (let i = 1; i < 5; i++) if (t > MADE + (i - 1) * STEP) { a = p[i - 1]; b = p[i]; k = ramp(t, MADE + (i - 1) * STEP + .8, MADE + i * STEP + .1); }

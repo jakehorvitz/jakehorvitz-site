@@ -80,7 +80,8 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
 
 /* ---------- things I have made: the same rows, each with a picture and a link ---------- */
 .made h2 { font-size: clamp(38px, 4.25vw, 82px); white-space: nowrap; }
-.made .still { grid-row: 1 / span 3; }
+.made { scroll-margin-top: 30px; }
+.made .still { grid-row: 1 / span 3; position: sticky; top: calc(var(--head) + 24px); }
 .show { display: grid; grid-template-columns: minmax(0, 14.2vw) 1fr; grid-template-rows: auto 1fr; gap: 0 20px; align-items: start; }
 .shot { grid-row: 1 / span 2; width: 100%; border-radius: 6px; border: 1px solid #c9d2dc; }
 .show p { font-size: 17px; line-height: 25px; }
@@ -183,6 +184,17 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
   .live .what { font-size: 20px; }
 }
 
+@media (min-width: 900px) and (max-height: 660px) {
+  .live .made { top: calc(var(--head) + 10px); }
+  .live .made h2 { font-size: 38px; }
+  .live .made .rows { margin-top: 10px; }
+  .live .made .row h3 > button { padding-block: 7px; }
+  .live .made .show { grid-template-columns: 128px 1fr; }
+  .live .made .row .body > div::after { height: 6px; }
+  .live .made .show p { font-size: 14px; line-height: 19px; }
+  .live .made .all { margin-top: 0; }
+}
+
 /* ================= phones and upright tablets ================= */
 @media (max-width: 899px) {
   :root { --m: 20px; --head: 64px; }
@@ -219,6 +231,7 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
   dt { font-size: 16px; line-height: 19px; }
   dd { font-size: 14px; line-height: 19px; }
   .made h2 { font-size: clamp(38px, 11.2vw, 62px); }
+  .made .still { position: static; }
   .show { grid-template-columns: 112px 1fr; gap: 0 14px; }
   .show p { font-size: 15px; line-height: 20px; }
   .body > .show { padding-left: 0; }
