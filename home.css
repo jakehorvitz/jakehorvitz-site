@@ -62,7 +62,7 @@ h2 { font-size: clamp(44px, 4.7vw, 90px); line-height: 1; letter-spacing: -.0443
 .rows { grid-column: 1; margin-top: 34px; border-top: 1px solid var(--rule); }
 .still { -webkit-mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent); }
 .close .still { -webkit-mask: none; mask: none; }
-.offer .still { grid-column: 2; grid-row: 1 / span 2; width: 100%; }
+.offer .still { grid-column: 2; grid-row: 1 / span 2; width: 100%; position: sticky; top: calc(var(--head) + 24px); }
 .row { border-bottom: 1px solid var(--rule); }
 .row h3 { display: grid; }
 .row h3 > button, .row h3:not(:has(button)) { display: grid; grid-template-columns: 38px 1fr 18px; align-items: baseline; width: 100%; padding-block: 17px; text-align: left; }
@@ -84,7 +84,7 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
 .offer h2 { font-size: clamp(44px, 4.7vw, 78px); }
 .made h2 { white-space: nowrap; }
 .made { scroll-margin-top: 30px; }
-.made .still { grid-row: 1 / span 3; position: sticky; top: calc(var(--head) + 24px); }
+.made .still { grid-row: 1 / span 3; }
 .show { display: grid; grid-template-columns: minmax(0, 46%) 1fr; grid-template-rows: auto 1fr; gap: 0 22px; align-items: start; }
 .show > * { grid-column: 2; }
 .show > .shot { grid-column: 1; }
@@ -198,6 +198,13 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
 }
 
 @media (min-width: 900px) and (max-height: 660px) {
+  .live .offer { top: calc(var(--head) + 10px); }
+  .live .offer h2 { font-size: 38px; }
+  .live .rows { margin-top: 12px; }
+  .live .row h3 > button { padding-block: 9px; }
+  .live .body p { font-size: 15px; line-height: 21px; }
+  .live dl { margin-top: 6px; }
+  .live dl div { padding-block: 4px; }
   .live .made { top: calc(var(--head) + 10px); }
   .live .made h2 { font-size: 38px; }
   .live .made .rows { margin-top: 10px; }
@@ -213,7 +220,14 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
   :root { --m: 20px; --head: 64px; }
   .brand { font-size: 19px; letter-spacing: -.8px; gap: 9px; }
   .brand svg { width: 30px; height: 24px; }
-  .touch { font-size: 18px; }
+  /* everything a thumb has to hit is at least 44px tall */
+  .touch { font-size: 18px; padding-block: 12px; }
+  .touch::after { bottom: 9px; }
+  .go { min-height: 44px; padding-block: 10px; }
+  .go::after { bottom: 8px; }
+  .tiny a, .tiny button { padding-block: 10px; font-size: min(15px, 3.7vw); }
+  .copyright button { position: relative; }
+  .copyright button::before { content: ""; position: absolute; inset: -12px -10px; }
   .js .touch { right: 62px; }
   .js .burger { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; display: grid; place-content: center; gap: 7px; }
   .burger i { display: block; width: 20px; height: 1.6px; background: currentColor; transition: transform .25s; }
@@ -243,8 +257,8 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
   dt { font-size: 16px; line-height: 19px; }
   dd { font-size: 14px; line-height: 19px; }
   .offer h2 { font-size: clamp(44px, 7.6vw, 62px); }
-  .made h2 { font-size: clamp(38px, 11.2vw, 62px); }
-  .made .still { position: static; }
+  .made h2 { font-size: clamp(36px, 10.9vw, 62px); }
+  .offer .still { position: static; }
   .show { grid-template-columns: 112px 1fr; gap: 0 14px; }
   .show.plain { padding-inline: 30px 0; }
   .show p { font-size: 15px; line-height: 20px; }
@@ -254,7 +268,7 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
   .close h2 { font-size: clamp(49.5px, 9.4vw, 80px); }
   .ends { position: static; margin-top: 18px; max-width: 560px; }
   .big { height: 58px; font-size: 19px; }
-  .tiny { margin-top: 6px; gap: 0 11px; }
+  .tiny { margin-top: 4px; gap: 0 clamp(8px, 2.6vw, 14px); }
   .copyright span { display: none; }
   .about { margin-top: 2px; font-size: 14px; line-height: 20px; }
   .close .still { margin-top: 24px; }
@@ -287,7 +301,7 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
   .live .offer { top: calc(var(--head) + 12px); }
   .live .offer h2 { font-size: 36px; }
   .live .rows { margin-top: 12px; }
-  .live .row h3 > button { padding-block: 10px; }
+  .live .row h3 > button { padding-block: 11px; }
   .live .close h2 { font-size: 42px; }
   .live .big { height: 50px; }
 }

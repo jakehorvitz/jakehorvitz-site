@@ -213,7 +213,7 @@ async function live() {
     offer.classList.toggle('away', t < 1.1 || (t > 5.3 && t < 10.15) || t > 11.65);
     made.classList.toggle('away', t < 12.05 || t > LAST + .05);
     me.classList.toggle('away', t < ABOUT - .3 || t > LEAVE + .05);
-    held.classList.toggle('away', t < CLOSE + .15);
+    held.classList.toggle('away', t < CLOSE + .32);
     mark(t < 1.1 ? '' : t < 11.8 ? 'services' : t < LAST + .3 ? 'made' : t < LEAVE + .3 ? 'me' : t < CLOSE ? '' : 'write');
     under.classList.toggle('away', !(t > 6.0 && t < 9.75));
   }
