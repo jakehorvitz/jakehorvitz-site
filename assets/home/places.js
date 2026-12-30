@@ -10,23 +10,29 @@ export const MAIN = { x: -66.6, y: -30.6, s: 25.2 };
 const PLAZA = -30.6;
 
 /* where the pink line goes, and how far along it each place is */
+/* the two blocks for "About me", drawn in about.js */
+export const CAMPUS = { x: -66.6, y: 5.4, s: 25.2 }, HOME = { x: -30.6, y: -66.6, s: 25.2 };
 export const WALK = [[-66, -4.5], [-39.7, -4.5], [-39.7, -25.4], [-32, -25.4], [-32, -4.3], [-17.6, -4.3], [-17.6, -14.8]];
 export const STOPS = [[-59, -4.5], [-51.5, -4.5], [-42.5, -4.5], [-39.7, -17.5], [-17.6, -14.8]];
+/* the same line goes on: past the campus and out on the pier, up the block with the three places, and over to the painted house */
+export const SEA = [[-32, -4.3], [-32, 4.4], [-42.2, 4.4], [-42.2, 31.4], [-34.3, 31.4], [-34.3, 34.2], [-34.3, 74]], DECK = p => .2 + 2 * Math.max(0, Math.min(1, (p[1] - 31.2) / 2.8)) * (p[0] > -35.2 ? 1 : 0), SEASTOP = [-42.2, 17.6];
+export const UP = [[-32, -25.4], [-32, -42.2], [-6.2, -42.2], [-6.2, -59.8]], UPSTOPS = [[-24.6, -42.2], [-9.6, -42.2], [-6.2, -59.2]];
+export const OVER = [[-17.6, -4.3], [1.75, -4.3], [1.75, 1.8]];
 
 /* ---------- shapes on a wall ---------- */
-const round = (u, z, w, h, r) => { const q = []; for (const [a, b, s] of [[u + w - r, z + h - r, 0], [u + r, z + h - r, 1], [u + r, z + r, 2], [u + w - r, z + r, 3]]) for (let i = 0; i <= 4; i++) { const t = (s + i / 4) * Math.PI / 2; q.push([a + Math.cos(t) * r, b + Math.sin(t) * r]); } return q; };
-const oval = (u, z, a, b = a, n = 18) => { const q = []; for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2; q.push([u + Math.cos(t) * a, z + Math.sin(t) * b]); } return q; };
-const on = (p, pts, out, col, o) => flat(pts.map(([u, z]) => p(u, z, out)), col, o);
+export const round = (u, z, w, h, r) => { const q = []; for (const [a, b, s] of [[u + w - r, z + h - r, 0], [u + r, z + h - r, 1], [u + r, z + r, 2], [u + w - r, z + r, 3]]) for (let i = 0; i <= 4; i++) { const t = (s + i / 4) * Math.PI / 2; q.push([a + Math.cos(t) * r, b + Math.sin(t) * r]); } return q; };
+export const oval = (u, z, a, b = a, n = 18) => { const q = []; for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2; q.push([u + Math.cos(t) * a, z + Math.sin(t) * b]); } return q; };
+export const on = (p, pts, out, col, o) => flat(pts.map(([u, z]) => p(u, z, out)), col, o);
 const thick = (f, a, d, pts, col, o) => { const n = pts.length, i = [...Array(n).keys()], p = wall(f, a); solid([...pts.map(([u, z]) => p(u, z, 0)), ...pts.map(([u, z]) => p(u, z, d))], [i.map(k => n + k), i, ...i.map(k => [k, (k + 1) % n, n + (k + 1) % n, n + k])], col, { w: .9, ...o }); };
 
 /* sheet music: staff lines and a few notes */
-function sheet(p, u, z, w, h, out = .06, big) {
+export function sheet(p, u, z, w, h, out = .06, big) {
   flat(rect(p, u, z, w, h, out), 0xffffff, { w: .5 }); const n = big ? 3 : 2;
   for (let k = 0; k < n; k++) { const b = z + h * (.14 + k * (.82 / n)), g = h * .16 / n; for (let i = 0; i < 4; i++) line(p(u + w * .08, b + i * g, out + .01), p(u + w * .92, b + i * g, out + .01), .3); for (let i = 0; i < 4; i++) { const x = u + w * (.18 + i * .2), y = b + g * (.4 + (i * 7 + k * 3) % 4 * .8); on(p, oval(x, y, w * .055, w * .04, 7), out + .014, D.INK, { w: 0 }); line(p(x + w * .05, y, out + .014), p(x + w * .05, y + h * .2 / n + .02, out + .014), .55); } }
 }
 /* a guitar or bass facing local +x. tilt leans the neck toward +y, 0 stands it up */
 const GTR = [[0, -.3], [.13, -.31], [.21, -.24], [.22, -.12], [.15, 0], [.15, .07], [.2, .15], [.2, .25], [.13, .29], [.06, .22], [-.06, .22], [-.13, .29], [-.2, .25], [-.2, .15], [-.15, .07], [-.15, 0], [-.22, -.12], [-.21, -.24], [-.13, -.31]];
-function guitar(x, y, z, deg, tilt, col, o = {}) {
+export function guitar(x, y, z, deg, tilt, col, o = {}) {
   const c = Math.cos(tilt * Math.PI / 180), s = Math.sin(tilt * Math.PI / 180), L = o.bass ? 1.12 : .88, q = (a, b, u = 0) => [u, a * c + b * s, -a * s + b * c];
   at(x, y, z, deg, () => {
     const fan = (u, k, w) => GTR.forEach((p, i) => { const r = GTR[(i + 1) % GTR.length]; flat([q(0, -.02, u), q(...p, u), q(...r, u)], k, { w: 0, n: [.6, .3, .7] }); if (w) line(q(...p, u), q(...r, u), w); });
@@ -39,15 +45,15 @@ function guitar(x, y, z, deg, tilt, col, o = {}) {
   }, o.k || 1);
   return b => [b * s, b * c];
 }
-const stool = (x, y, z, h = .5) => { cyl(x, y, z + h, .2, .05, C.wood, { sides: 9, w: .5 }); for (let i = 0; i < 4; i++) { const a = i * 1.57 + .78; line([x + Math.cos(a) * .2, y + Math.sin(a) * .2, z], [x + Math.cos(a) * .12, y + Math.sin(a) * .12, z + h], .9, C.wood2); } };
+export const stool = (x, y, z, h = .5) => { cyl(x, y, z + h, .2, .05, C.wood, { sides: 9, w: .5 }); for (let i = 0; i < 4; i++) { const a = i * 1.57 + .78; line([x + Math.cos(a) * .2, y + Math.sin(a) * .2, z], [x + Math.cos(a) * .12, y + Math.sin(a) * .12, z + h], .9, C.wood2); } };
 /* a player with a guitar across the body */
-function player(x, y, z, deg, col, o = {}) {
+export function player(x, y, z, deg, col, o = {}) {
   const sit = o.pose === 'sit', h = sit ? .82 : 1.12, t = 62, s = Math.sin(t * Math.PI / 180), c = Math.cos(t * Math.PI / 180), k = o.k || 1.1;
-  person(x, y, z, deg, { ...o, r: [.3, -.06, h + .02], l: [.29, .62 * s * k, h + .62 * c * k], hold: () => { guitar(.2, 0, h, 0, t, col, { k, bass: o.bass, hole: o.hole }); path([[.2, .22, h + .2], [.02, .2, h + .5], [-.1, -.1, h + .4], [.2, -.2, h - .05]], .8, C.dark); } });
+  person(x, y, z, deg, { ...o, r: [.3, -.06, h + .02], l: [.29, .62 * s * k, h + .62 * c * k], hold: (_, S) => { if (o.extra) o.extra(S); guitar(.2, 0, h, 0, t, col, { k, bass: o.bass, hole: o.hole }); path([[.2, .22, h + .2], [.02, .2, h + .5], [-.1, -.1, h + .4], [.2, -.2, h - .05]], .8, C.dark); } });
 }
 const stand = (x, y, z, deg) => at(x, y, z, deg, () => { limb([0, 0, 0], [0, 0, 1.0], .018, .018, C.dark, { w: .5 }); for (const a of [0, 2.1, 4.2]) line([0, 0, .2], [Math.cos(a) * .28, Math.sin(a) * .28, 0], .9, C.dark); flat([[.08, -.3, .95], [.08, .3, .95], [-.1, .3, 1.35], [-.1, -.3, 1.35]], 0xffffff, { w: .6 }); for (let i = 0; i < 4; i++) line([.05 - i * .04, -.24, 1.03 + i * .08], [.05 - i * .04, .24, 1.03 + i * .08], .35); });
-const speaker = (x, y, z, w, d, h, f = 'x') => { box(x, y, z, w, d, h, 0x4a4365, { w: .7 }); const p = f === 'x' ? wall('x', x + w) : wall('y', y + d), u = f === 'x' ? y : x, L = f === 'x' ? d : w; on(p, oval(u + L / 2, z + h * .34, L * .36, L * .36, 12), .015, 0x6f678f, { w: .5 }); on(p, oval(u + L / 2, z + h * .34, L * .14, L * .14, 8), .025, C.dark, { w: 0 }); on(p, oval(u + L / 2, z + h * .78, L * .2, L * .2, 10), .015, 0x6f678f, { w: .4 }); };
-const bulbs = (a, b, sag, n = 9) => { let o; for (let i = 0; i <= n; i++) { const t = i / n, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - Math.sin(t * Math.PI) * sag]; if (o) line(o, q, .7, C.dark); if (i && i < n) ball(q[0], q[1], q[2] - .1, .075, .075, .09, [C.yellow, 0xff9ecb, 0xffe9a0][i % 3], { sides: 6, rows: 4, w: .35 }); o = q; } };
+export const speaker = (x, y, z, w, d, h, f = 'x') => { box(x, y, z, w, d, h, 0x4a4365, { w: .7 }); const p = f === 'x' ? wall('x', x + w) : wall('y', y + d), u = f === 'x' ? y : x, L = f === 'x' ? d : w; on(p, oval(u + L / 2, z + h * .34, L * .36, L * .36, 12), .015, 0x6f678f, { w: .5 }); on(p, oval(u + L / 2, z + h * .34, L * .14, L * .14, 8), .025, C.dark, { w: 0 }); on(p, oval(u + L / 2, z + h * .78, L * .2, L * .2, 10), .015, 0x6f678f, { w: .4 }); };
+export const bulbs = (a, b, sag, n = 9) => { let o; for (let i = 0; i <= n; i++) { const t = i / n, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - Math.sin(t * Math.PI) * sag]; if (o) line(o, q, .7, C.dark); if (i && i < n) ball(q[0], q[1], q[2] - .1, .075, .075, .09, [C.yellow, 0xff9ecb, 0xffe9a0][i % 3], { sides: 6, rows: 4, w: .35 }); o = q; } };
 const brow = (x, y, w, d, z, col, trim) => { box(x - .12, y - .12, z, w + .24, d + .24, .3, trim, { w: .7 }); box(x, y, z + .3, w, d, .06, col, { w: .4 }); box(x - .1, y + d - .14, z + .3, w + .2, .24, .34, col, { w: .7 }); box(x + w - .14, y - .1, z + .3, .24, d + .2, .34, col, { w: .7 }); };
 
 /* ---------- 1. the web shop, with a phone for a sign ---------- */

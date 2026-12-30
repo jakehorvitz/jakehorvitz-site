@@ -8,6 +8,7 @@
   --m: 5.694vw;                 /* side margin, 82px at 1440 */
   --right: 62.43vw;             /* where the right column starts, 899px at 1440 */
   --head: 72px;
+  --read: clamp(400px, 40vw, 640px); /* the column with the folding rows, 576px at 1440 */
   --serif: "Geist Serif", "Times New Roman", serif;
   --sans: "Geist Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -31,8 +32,11 @@ main:focus, h2:focus { outline: none; }
 .top { position: fixed; inset: 0 0 auto; z-index: 5; height: var(--head); padding-inline: var(--m); border-bottom: 1px solid #d3dde7; background: rgba(236, 245, 252, .9); }
 .live .top { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .brand { position: absolute; left: var(--m); top: 0; height: 100%; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 580; letter-spacing: -1px; text-decoration: none; white-space: nowrap; }
-.top nav { position: absolute; left: min(75.62vw, calc(100vw - var(--m) - 269px)); top: 0; height: 100%; display: flex; align-items: center; }
-.top nav a { font-size: 15px; font-weight: 480; text-decoration: none; padding-block: 12px; white-space: nowrap; }
+.top nav { position: absolute; right: calc(var(--m) + 146px + clamp(20px, 2.4vw, 38px)); top: 0; height: 100%; display: flex; align-items: center; gap: clamp(20px, 2.4vw, 38px); }
+.top nav a { position: relative; font-size: 15.5px; font-weight: 480; text-decoration: none; padding-block: 12px; white-space: nowrap; }
+.top nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+.top nav a[aria-current]::after { transform: none; }
+.touch[aria-current]::after { height: 2px; background: var(--accent); }
 .top nav a:hover { color: var(--accent); }
 .only-menu, .burger { display: none; }
 .touch { position: absolute; right: var(--m); top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; font: 400 21px/1.2 var(--serif); text-decoration: none; white-space: nowrap; padding-block: 9px; }
@@ -53,7 +57,7 @@ h1 { position: absolute; left: var(--m); top: 122px; font-size: 6.903vw; line-he
 
 /* ---------- three services ---------- */
 h2 { font-size: clamp(44px, 4.7vw, 90px); line-height: 1; letter-spacing: -.0443em; text-wrap: balance; }
-.offer { display: grid; grid-template-columns: 34.3vw 1fr; gap: 0 5vw; padding: 110px var(--m) 60px; align-items: start; }
+.offer { display: grid; grid-template-columns: var(--read) 1fr; gap: 0 5vw; padding: 110px var(--m) 60px; align-items: start; }
 .offer h2 { grid-column: 1; margin-left: -.03em; }
 .rows { grid-column: 1; margin-top: 34px; border-top: 1px solid var(--rule); }
 .still { -webkit-mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent); }
@@ -77,10 +81,16 @@ dt { font-size: 17px; font-weight: 580; letter-spacing: -.02em; line-height: 21p
 dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
 
 /* ---------- things I have made: the same rows, each with a picture and a link ---------- */
-.made h2 { font-size: clamp(38px, 4.25vw, 82px); white-space: nowrap; }
+.offer h2 { font-size: clamp(44px, 4.7vw, 78px); }
+.made h2 { white-space: nowrap; }
 .made { scroll-margin-top: 30px; }
 .made .still { grid-row: 1 / span 3; position: sticky; top: calc(var(--head) + 24px); }
-.show { display: grid; grid-template-columns: minmax(0, 14.2vw) 1fr; grid-template-rows: auto 1fr; gap: 0 20px; align-items: start; }
+.show { display: grid; grid-template-columns: minmax(0, 46%) 1fr; grid-template-rows: auto 1fr; gap: 0 22px; align-items: start; }
+.show > * { grid-column: 2; }
+.show > .shot { grid-column: 1; }
+/* a row without a picture gives its words the whole width, with the link under them */
+.show.plain > * { grid-column: 1 / -1; }
+.face { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22%; }
 .shot { grid-row: 1 / span 2; width: 100%; border-radius: 6px; border: 1px solid #c9d2dc; }
 .show p { font-size: 17px; line-height: 25px; }
 .made .go { margin-top: 0; padding-block: 12px; min-height: 44px; justify-self: start; }
@@ -126,10 +136,10 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
 .live .hero { height: 150vh; height: 150svh; }
 /* the journey starts under the hero, so its words can fade in in place */
 .live .hero { z-index: 1; }
-.live .journey { margin-top: -100vh; margin-top: -100svh; height: 2070vh; height: 2070svh; }
+.live .journey { margin-top: -100vh; margin-top: -100svh; height: calc(var(--journey, 24) * 100vh); height: calc(var(--journey, 24) * 100svh); } /* home.js sets the exact length */
 .live .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; pointer-events: none; }
 .live .offer { pointer-events: auto; }
-.live .offer { position: absolute; left: var(--m); top: max(calc(var(--head) + 26px), 15.5vh); width: 34.3vw; min-width: 380px; display: block; padding: 0; transition: opacity .35s; }
+.live .offer { position: absolute; left: var(--m); top: max(calc(var(--head) + 26px), 13vh); width: var(--read); display: block; padding: 0; transition: opacity .35s; }
 .live .offer.away, .live .under.away, .live .held.away { opacity: 0; pointer-events: none; }
 .live .away .row, .live .away a, .live .away button { pointer-events: none; }
 .live .row .body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .55s cubic-bezier(.3, .7, .2, 1), visibility .55s; }
@@ -157,21 +167,26 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
 .wires .chip-side { fill: #d9d3ea; stroke: #2c2542; stroke-width: 1.1; stroke-linejoin: round; }
 .wires .chip-art { fill: none; stroke: #2c2542; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 /* the closing words fade in over the end of the journey, so they never cross the drawing */
-.live .close { margin-top: -100vh; margin-top: -100svh; height: 240vh; height: 240svh; pointer-events: none; }
+.live .close { margin-top: -100vh; margin-top: -100svh; height: calc(var(--close, 2.4) * 100vh); height: calc(var(--close, 2.4) * 100svh); pointer-events: none; }
 .live .held { pointer-events: auto; transition: opacity .4s; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; padding-top: max(calc(var(--head) + 20px), 12.8vh); }
 .live .ends { top: max(calc(var(--head) + 14px), 11.6vh); }
 .live .copyright { position: absolute; left: var(--m); bottom: 14px; padding: 3px 9px; background: rgba(255, 255, 255, .88); border-radius: 3px; }
 @media (min-width: 1700px) {
-  .what, .big { font-size: 1.5vw; }
-  .row h3 > button { padding-block: 1.25vw; }
-  .body p, .under li h3 { font-size: 1.15vw; line-height: 1.5; }
-  dt, .go { font-size: 1.1vw; line-height: 1.35; }
-  dd, .tiny a, .tiny button, .about, .under li p { font-size: 1vw; line-height: 1.45; }
-  dl div { grid-template-columns: 8vw 1fr; }
-  .big { height: 4.7vw; }
+  .big { font-size: 1.5vw; height: 4.7vw; }
+  .what { font-size: 27px; }
+  .row h3 > button { padding-block: 22px; }
+  .body p { font-size: 20px; line-height: 30px; }
+  .show p { font-size: 19px; line-height: 28px; }
+  .under li h3 { font-size: 1.15vw; line-height: 1.5; }
+  dt, .go { font-size: 19px; line-height: 26px; }
+  .go.small { font-size: 17px; }
+  dd { font-size: 17px; line-height: 25px; }
+  .tiny a, .tiny button, .about, .under li p { font-size: 1vw; line-height: 1.45; }
+  dl div { grid-template-columns: 140px 1fr; }
+  .top nav a { font-size: 17px; }
 }
 @media (min-width: 900px) and (max-height: 780px) {
-  .live .made .show { grid-template-columns: 150px 1fr; }
+  .live .made .show { grid-template-columns: 200px 1fr; }
   .live .made .show p { font-size: 15px; line-height: 21px; }
   .live .made .row h3 > button { padding-block: 10px; }
   .live .offer { top: calc(var(--head) + 22px); }
@@ -187,7 +202,7 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
   .live .made h2 { font-size: 38px; }
   .live .made .rows { margin-top: 10px; }
   .live .made .row h3 > button { padding-block: 7px; }
-  .live .made .show { grid-template-columns: 128px 1fr; }
+  .live .made .show { grid-template-columns: 150px 1fr; }
   .live .made .row .body > div::after { height: 6px; }
   .live .made .show p { font-size: 14px; line-height: 19px; }
   .live .made .all { margin-top: 0; }
@@ -199,7 +214,6 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
   .brand { font-size: 19px; letter-spacing: -.8px; gap: 9px; }
   .brand svg { width: 30px; height: 24px; }
   .touch { font-size: 18px; }
-  .top nav { left: auto; right: 150px; }
   .js .touch { right: 62px; }
   .js .burger { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; display: grid; place-content: center; gap: 7px; }
   .burger i { display: block; width: 20px; height: 1.6px; background: currentColor; transition: transform .25s; }
@@ -228,9 +242,11 @@ dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--soft); }
   dl div { grid-template-columns: 98px 1fr; gap: 8px; padding-block: 6px; }
   dt { font-size: 16px; line-height: 19px; }
   dd { font-size: 14px; line-height: 19px; }
+  .offer h2 { font-size: clamp(44px, 7.6vw, 62px); }
   .made h2 { font-size: clamp(38px, 11.2vw, 62px); }
   .made .still { position: static; }
   .show { grid-template-columns: 112px 1fr; gap: 0 14px; }
+  .show.plain { padding-inline: 30px 0; }
   .show p { font-size: 15px; line-height: 20px; }
   .body > .show { padding-left: 0; }
   .still { margin-top: 32px; }

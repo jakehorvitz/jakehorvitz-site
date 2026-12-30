@@ -232,8 +232,8 @@ function beach() {
   ground(L, 34.1, R - L, 9, C.sand, -.05); const pts = []; for (let x = L; x <= R; x += 2) pts.push([x, 42 + Math.sin(x * .16) * .9 + Math.sin(x * .41) * .4]);
   for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, d] = pts[i]; for (const [o, col, z] of [[0, 0xffffff, -.03], [.5, 0x8fdbe6, -.025], [2.4, 0x55bdd8, -.02], [6, C.sea, -.015]]) flat([[a, b + o, z], [c, d + o, z], [c, 120, z], [a, 120, z]], col, { w: 0, n: [0, 0, 1] }); line([a, b, 0], [c, d, 0], .6); line([a, b + 2.4, 0], [c, d + 2.4, 0], .5, 0xffffff); }
   for (let i = 0; i < 420; i++) { const x = rr(-75, 40), y = rr(46, 100), w = rr(.5, 1.4); path([[x, y, 0], [x + w * .5, y - .16, 0], [x + w, y, 0]], .6, chance(.7) ? 0xc9f0f6 : 0x1b6f96); }
-  for (let i = 0; i < 26; i++) { const x = -74 + i * 5.2; if (x > -11 && x < 60 && i % 2) continue; P.palm(x, 32.2, .1, rr(6, 9), { r: 1.8, fronds: 13 }); }
-  for (let i = 0; i < 16; i++) { const x = -66 + i * 5 + rr(-1, 1); if (Math.abs(x + 34) < 3) continue; P.parasol(x, rr(36.5, 40), -.05, pick([C.accent, C.teal, C.yellow, C.blue, C.orange]), 1.3); const y = rr(37, 40); ground(x + 1.6, y, .8, 1.9, pick(P.SHIRTS), -.03, { w: .5 }); person(x + 2.6, y + .5, -.45, 90, { pose: 'sit' }); if (chance(.7)) person(x - 1.6, rr(36, 41), -.05, rr(0, 360), { pose: 'walk', phase: rr(0, 6), shorts: 1 }); }
+  for (let i = 0; i < 26; i++) { const x = -74 + i * 5.2; if (x > -11 && x < 60 && i % 2) continue; into(x > -70 && x < -40 ? 'beachpalms' : 'beach'); /* these make way for the campus */ P.palm(x, 32.2, .1, rr(6, 9), { r: 1.8, fronds: 13 }); }
+  into('beach'); for (let i = 0; i < 16; i++) { const x = -66 + i * 5 + rr(-1, 1); if (Math.abs(x + 34) < 3) continue; P.parasol(x, rr(36.5, 40), -.05, pick([C.accent, C.teal, C.yellow, C.blue, C.orange]), 1.3); const y = rr(37, 40); ground(x + 1.6, y, .8, 1.9, pick(P.SHIRTS), -.03, { w: .5 }); person(x + 2.6, y + .5, -.45, 90, { pose: 'sit' }); if (chance(.7)) person(x - 1.6, rr(36, 41), -.05, rr(0, 360), { pose: 'walk', phase: rr(0, 6), shorts: 1 }); }
   at(-46, 37, 0, 0, () => { for (const a of [0, 1.7]) for (const b of [0, 1.7]) limb([a, b, 0], [a + .1, b + .1, 1.7], .07, .06, C.wood2); box(-.2, -.2, 1.7, 2.2, 2.2, .14, C.white, { w: .6 }); box(.1, .1, 1.84, 1.6, 1.4, 1.5, C.sky, { w: .7 }); taper([-.2, -.2, 2, 1.9], 3.34, [.5, .5, 1.3, 1.2], 3.9, C.accent); });
   /* the pier */
   const x = -36; for (let i = 0; i < 13; i++) for (const a of [0, 1.6, 3.2]) limb([x + a, 40 + i * 3, -.05], [x + a, 40 + i * 3, 1.9], .14, .12, C.wood2, { w: .5 }); box(x - .3, 33.8, 1.9, 4, 43, .22, 0xd9a766, { w: .8 }); taper([x - .3, 31, x + 3.7, 34], .1, [x - .3, 33.9, x + 3.7, 34], 2.1, 0xd9a766, { w: .6 }); for (let i = 0; i < 60; i++) line([x - .3, 34 + i * .7, 2.13], [x + 3.7, 34 + i * .7, 2.13], .3, 0x8a5a3c); box(x - 3, 66, 1.9, 10, 9, .22, 0xd9a766, { w: .8 }); for (let i = 0; i < 9; i++) for (const a of [-2.6, 1, 6.6]) limb([x + a, 66.4 + (i % 4) * 2.6, -.05], [x + a, 66.4 + (i % 4) * 2.6, 1.9], .14, .12, C.wood2, { w: .5 });
@@ -274,12 +274,12 @@ function moving() {
   reseed(29); [[-20, 62, 25], [-52, 58, -10], [-10, 54, 40], [-62, 74, 10], [-48, 88, 30]].forEach(([x, y, r], i) => { into('boat' + i); at(0, 0, 0, r, () => P.boat(i === 2 ? C.accent : C.white, i !== 2), 1.15); movers.push({ n: 'boat' + i, boat: 1, x, y }); });
 }
 
-/* thick line on the ground, for the route. Returns floats: x y z distance side */
+/* thick line on the ground, for the route. z can be a function of the point. Returns floats: x y z distance side */
 export function ribbon(pts, w, z, r = 1.4) {
   const q = [pts[0]]; for (let i = 1; i < pts.length - 1; i++) { const a = pts[i - 1], b = pts[i], c = pts[i + 1], l1 = Math.hypot(a[0] - b[0], a[1] - b[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), k = Math.min(r, l1 / 2, l2 / 2); const s = [b[0] + (a[0] - b[0]) / l1 * k, b[1] + (a[1] - b[1]) / l1 * k], e = [b[0] + (c[0] - b[0]) / l2 * k, b[1] + (c[1] - b[1]) / l2 * k]; for (let t = 0; t <= 8; t++) { const u = t / 8, v = 1 - u; q.push([v * v * s[0] + 2 * u * v * b[0] + u * u * e[0], v * v * s[1] + 2 * u * v * b[1] + u * u * e[1]]); } } q.push(pts[pts.length - 1]);
-  const out = [], L = [0]; for (let i = 1; i < q.length; i++) L[i] = L[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]);
+  const up = typeof z === 'function' ? z : () => z; const out = [], L = [0]; for (let i = 1; i < q.length; i++) L[i] = L[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]);
   const nrm = i => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l * w / 2, (b[0] - a[0]) / l * w / 2]; };
-  for (let i = 1; i < q.length; i++) { const a = q[i - 1], b = q[i], m = nrm(i - 1), n = nrm(i), A = [a[0] + m[0], a[1] + m[1], z, L[i - 1], 1], B = [a[0] - m[0], a[1] - m[1], z, L[i - 1], -1], C2 = [b[0] + n[0], b[1] + n[1], z, L[i], 1], D2 = [b[0] - n[0], b[1] - n[1], z, L[i], -1]; out.push(...A, ...B, ...C2, ...B, ...D2, ...C2); }
+  for (let i = 1; i < q.length; i++) { const a = q[i - 1], b = q[i], m = nrm(i - 1), n = nrm(i), A = [a[0] + m[0], a[1] + m[1], up(a), L[i - 1], 1], B = [a[0] - m[0], a[1] - m[1], up(a), L[i - 1], -1], C2 = [b[0] + n[0], b[1] + n[1], up(b), L[i], 1], D2 = [b[0] - n[0], b[1] - n[1], up(b), L[i], -1]; out.push(...A, ...B, ...C2, ...B, ...D2, ...C2); }
   return { data: new Float32Array(out), len: L[L.length - 1], pts: q, at: d => { let i = 1; while (i < q.length - 1 && L[i] < d) i++; const t = Math.max(0, Math.min(1, (d - L[i - 1]) / (L[i] - L[i - 1] || 1))); return [q[i - 1][0] + (q[i][0] - q[i - 1][0]) * t, q[i - 1][1] + (q[i][1] - q[i - 1][1]) * t, Math.atan2(q[i][1] - q[i - 1][1], q[i][0] - q[i - 1][0])]; } };
 }
 const tx = TILE.x, ty = TILE.y;
@@ -292,3 +292,5 @@ export const steps = [blockA, blockB, streets, plaza, frontPark, aroundA, plates
   () => block(-3, -1, 'homes'), () => block(-1, -3, 'court'), () => block(2, 0, 'homes')];
 /* only wide screens ever see these */
 export const wideSteps = [() => block(-3, 0, 'park'), () => block(-2, -3, 'homes'), () => block(-3, -2, 'shops')];
+/* and these are seen only in the last look at the whole town */
+export const farSteps = [() => block(1, -2, 'homes'), () => block(0, -3, 'homes'), () => block(-3, -3, 'park')];

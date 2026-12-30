@@ -1,7 +1,7 @@
 /* Draws the town with WebGL2. No libraries. The depth buffer sorts everything front to back. */
 import { groups, Group } from './draw.js';
 import { steps, wideSteps, movers, ROUTE, INNER, ribbon, TILE } from './town.js';
-import { placeSteps, WALK, STOPS, MAIN } from './places.js';
+import { placeSteps, WALK, STOPS, MAIN, SEA, SEASTOP, UP, UPSTOPS, OVER, DECK, CAMPUS, HOME } from './places.js';
 
 const LIGHT = (v => v.map(x => x / Math.hypot(...v)))([-.42, .74, 1.0]);
 const ACCENT = [0.784, 0.094, 0.373];
@@ -65,15 +65,19 @@ export async function createView(canvas, { small = false, tick = () => new Promi
     if (m.line) { m.lv = gl.createVertexArray(); gl.bindVertexArray(m.lv); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, g.line.done(), gl.STATIC_DRAW); [[0, 3, gl.FLOAT, false, 0], [1, 3, gl.FLOAT, false, 12], [2, 4, gl.UNSIGNED_BYTE, true, 24]].forEach(([l, n, t, z, o]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, t, z, 32, o); gl.vertexAttribDivisor(l, 1); }); }
     return m;
   };
-  for (const s of [...steps, ...placeSteps, ...(small ? [] : wideSteps)]) {
+  const build = async list => { for (const s of list) {
     s(); for (const n in groups) { const g = groups[n]; if (g instanceof Group && !mesh[n]) mesh[n] = upload(g); delete groups[n]; }
     await tick();
-  }
+  } };
+  await build([...steps, ...placeSteps, ...(small ? [] : wideSteps)]);
   const statics = Object.keys(mesh).filter(n => mesh[n] && !/^(A|p\d|van|drone|car\d|w\d+_\d|boat\d)$/.test(n));
 
-  /* the two route lines, and the walk past the five places */
-  const rib = [ribbon(ROUTE, .95, .19, 2.2), ribbon(INNER, .3, .305, .5), ribbon(WALK, .7, .19, 1.6)].map(r => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, r.data, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); return { ...r, v, n: r.data.length / 5 }; });
-  const stops = STOPS.map(([x, y]) => { const r = rib[2]; let best = 0, near = 1e9; for (let d = 0; d <= r.len; d += .25) { const [a, b] = r.at(d), l = Math.hypot(a - x, b - y); if (l < near) { near = l; best = d; } } return best / r.len; });
+  /* the two route lines, the walk past the five places, and the lines that go on from it: to the campus and the sea, up to the last three places, over to the painted house.
+     After those, wider copies for when the whole town is small on the screen */
+  const w2 = small ? 2.5 : 1.35;
+  const rib = [ribbon(ROUTE, .95, .19, 2.2), ribbon(INNER, .3, .305, .5), ribbon(WALK, .7, .19, 1.6), ribbon(SEA, .7, DECK, 1.6), ribbon(UP, .7, .19, 1.6), ribbon(OVER, .7, .19, 1.6), ...[ROUTE, WALK, SEA, UP, OVER].map(p => ribbon(p, w2, p === SEA ? DECK : .2, 2.2))].map(r => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, r.data, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); return { ...r, v, n: r.data.length / 5 }; });
+  const along = (r, list) => list.map(([x, y]) => { let best = 0, near = 1e9; for (let d = 0; d <= r.len; d += .25) { const [a, b] = r.at(d), l = Math.hypot(a - x, b - y); if (l < near) { near = l; best = d; } } return best / r.len; });
+  const stops = along(rib[2], STOPS), seaStop = along(rib[3], [SEASTOP])[0], upStops = along(rib[4], UPSTOPS);
   const headData = s => new Float32Array([[-1.1, -1.15], [1.35, 0], [-1.1, 1.15]].flatMap(([a, b]) => [a * s, b * s, 0, 0, 0]).concat([[-1.45, -1.6], [2.05, 0], [-1.45, 1.6]].flatMap(([a, b]) => [a * s, b * s, -.006, 0, 5])));
   const head = gl.createVertexArray(); gl.bindVertexArray(head); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, headData(1), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
   const none = gl.createVertexArray();
@@ -88,6 +92,15 @@ export async function createView(canvas, { small = false, tick = () => new Promi
   };
   const big = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), small ? 2048 : 4096), R = small ? 48 : 78;
   const mapTown = shadow(small ? 0 : -6, small ? 0 : -6, R, big, [...statics.filter(n => n !== 'main' && n !== 'trio'), 'A']), mapA = shadow(TILE.x + 9.5, TILE.y + 9.5, 17, small ? 1536 : 2048, ['A']), mapMain = shadow(MAIN.x + 12.6, MAIN.y + 12.6, 21, small ? 1536 : 2048, ['main']), mapPlaza = shadow(-18, -18, 21, small ? 1536 : 2048, ['b-1_-1', 'trio']);
+
+  /* the places for the last part of the page are built only when the reader gets near them */
+  let extra = null, asked = null;
+  const more = () => asked || (asked = import('./about.js').then(async m => {
+    await build([...m.aboutSteps, ...(small ? wideSteps : [])]);
+    const s = small ? 1536 : 2048; extra = { campus: shadow(CAMPUS.x + 12.6, CAMPUS.y + 12.6, 25, s, ['campus']), home: shadow(HOME.x + 12.6, HOME.y + 12.6, 21, s, ['home']), far: Object.keys(mesh).filter(n => mesh[n] && !statics.includes(n) && /^(b|far)/.test(n) && !/^boat/.test(n)) };
+    return true;
+  }));
+  const OLD = ['b-2_0', 'b-1_-2', 'beachpalms'];
 
   let W = 1, H = 1, dpr = 1;
   const size = (w, h, d) => { W = w; H = h; dpr = d; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); };
@@ -121,8 +134,9 @@ export async function createView(canvas, { small = false, tick = () => new Promi
     const lifted = s.town < .999 || s.lift > .001;
     if (s.town > .002) {
       /* s.main 0: the town as in the other scenes. 1: the five places have come up out of the ground, and the old shops have gone down */
-      const up = s.main || 0, own = n => n === 'main' || n === 'trio' || (up > 0 && n === 'b-1_-1') || (up === 1 && n === 'b-2_-1');
-      paint(statics.filter(n => !own(n) && seen(mesh[n])).map(n => n === 'b-2_-1' ? [n, [0, 0, -15 * up], 0] : [n, [0, 0, 0], 0]), mapTown);
+      const up = s.main || 0, rise = extra ? s.about || 0 : 0, own = n => n === 'main' || n === 'trio' || (up > 0 && n === 'b-1_-1') || (up === 1 && n === 'b-2_-1') || (rise === 1 && OLD.includes(n));
+      paint(statics.filter(n => !own(n) && seen(mesh[n])).map(n => n === 'b-2_-1' ? [n, [0, 0, -15 * up], 0] : OLD.includes(n) ? [n, [0, 0, -15 * rise], 0] : [n, [0, 0, 0], 0]), mapTown);
+      if (rise > 0) { if (s.whole) paint(extra.far.filter(n => seen(mesh[n])).map(n => [n]), null); for (const n of ['campus', 'home']) if (seen(mesh[n])) paint([[n, [0, 0, -(n === 'campus' ? 21 : 9) * (1 - rise)], 0]], extra[n]); }
       if (up > 0) { if (seen(mesh.main)) paint([['main', [0, 0, -15 * (1 - up)], 0]], mapMain); if (seen(mesh['b-1_-1'])) paint([['b-1_-1'], ['trio', [0, 0, -5 * (1 - up)], 0]], mapPlaza); } if (!lifted) paint([['A']], mapA);
       const live = [];
       for (const m of movers) {
@@ -132,7 +146,8 @@ export async function createView(canvas, { small = false, tick = () => new Promi
       }
       const v = vanAt(time); live.push(['van', [v[0], v[1], 0], v[2]]);
       live.push(['drone', [1.6 + Math.sin(time * .35) * 2.4, -1.8 + Math.cos(time * .27) * 1.8, 5.2 + Math.sin(time * 1.4) * .22], .6 + Math.sin(time * .3) * .35]);
-      route(0, s.route, undefined, 1); if (s.walk > 0 && s.trail > 0) route(2, s.walk, undefined, .85, s.trail); paint(live, null);
+      const z = s.tips || [1, 1, 1], big = s.whole || 0; route(0, s.route, undefined, 1 - big); if (s.trail > 0) { route(2, s.walk || 0, undefined, .85 * z[0], s.trail); route(3, s.sea || 0, undefined, .85 * z[1]); route(4, s.up || 0, undefined, .85 * z[2]); route(5, s.over || 0, undefined, 0); }
+      if (big > 0) [[6, s.route], [7, s.walk], [8, s.sea], [9, s.up], [10, s.over]].forEach(([i, k]) => route(i, k || 0, undefined, 0, big)); paint(live, null);
       if (s.town < .999) fade(NO, NG, s.town);
     }
     if (lifted) {
@@ -149,5 +164,5 @@ export async function createView(canvas, { small = false, tick = () => new Promi
     if (t < T[2]) { const d = ease(t / T[2]) * home, p = back.at(d); if (d < 3.4) return [p[0], p[1], -Math.PI / 2]; const k = Math.min(1, (d - 3.4) / 3.6); return [p[0], p[1], k < 1 ? -Math.PI / 2 - k * Math.PI / 2 : p[2]]; } t -= T[2];
     const k = Math.min(1, t / 2.6); return [van[0][0], van[0][1], Math.PI - Math.PI * k];
   }
-  return { draw, size, gl, stops, screen: (s, x, y, z) => [((x - y) * .8660254 - s.u) * s.ppm + s.ax, ((x + y) * .5 - z - s.v) * s.ppm + s.ay] };
+  return { draw, size, gl, stops, seaStop, upStops, more, screen: (s, x, y, z) => [((x - y) * .8660254 - s.u) * s.ppm + s.ax, ((x + y) * .5 - z - s.v) * s.ppm + s.ay] };
 }
