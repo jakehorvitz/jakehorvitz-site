@@ -10,14 +10,14 @@ const BX = 5.6, BY = -24;                                   /* corner of block B
 
 /* ---------- ground ---------- */
 function ground(x, y, w, d, col, z = 0, o) { flat([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], col, { w: 0, n: [0, 0, 1], ...o }); }
-function slabGround(x, y, w, d, inner, s = 1.8) { /* a block: curb, sidewalk with joints, then its middle */
+export function slabGround(x, y, w, d, inner, s = 1.8) { /* a block: curb, sidewalk with joints, then its middle */
   box(x, y, -.3, w, d, .45, C.walk, { w: .8 });
   for (let u = 1.8; u < w - .2; u += 1.8) { line([x + u, y, .155], [x + u, y + s, .155], .35, 0xb9a88f); line([x + u, y + d - s, .155], [x + u, y + d, .155], .35, 0xb9a88f); }
   for (let v = 1.8; v < d - .2; v += 1.8) { line([x, y + v, .155], [x + s, y + v, .155], .35, 0xb9a88f); line([x + w - s, y + v, .155], [x + w, y + v, .155], .35, 0xb9a88f); }
   if (inner !== undefined) flat([[x + s, y + s, .165], [x + w - s, y + s, .165], [x + w - s, y + d - s, .165], [x + s, y + d - s, .165]], inner, { w: .5, n: [0, 0, 1] });
 }
-const lawn = (x, y, w, d, z = .18) => { ground(x, y, w, d, C.grass, z, { w: .4 }); for (let i = 0; i < w - .5; i += 1.2) ground(x + i, y, Math.min(.6, w - i), d, 0x98c661, z + .012); P.tufts(x + w / 2, y + d / 2, z, Math.min(w, d) / 2 - .2, Math.round(w * d * .16)); };
-function paving(x, y, w, d, z, col = 0xe9c9a4, s = .9) { ground(x, y, w, d, col, z, { w: .5 }); for (let u = s; u < w; u += s) line([x + u, y, z + .01], [x + u, y + d, z + .01], .3, 0xa9835f); for (let v = s; v < d; v += s) line([x, y + v, z + .01], [x + w, y + v, z + .01], .3, 0xa9835f); }
+export const lawn = (x, y, w, d, z = .18) => { ground(x, y, w, d, C.grass, z, { w: .4 }); for (let i = 0; i < w - .5; i += 1.2) ground(x + i, y, Math.min(.6, w - i), d, 0x98c661, z + .012); P.tufts(x + w / 2, y + d / 2, z, Math.min(w, d) / 2 - .2, Math.round(w * d * .16)); };
+export function paving(x, y, w, d, z, col = 0xe9c9a4, s = .9) { ground(x, y, w, d, col, z, { w: .5 }); for (let u = s; u < w; u += s) line([x + u, y, z + .01], [x + u, y + d, z + .01], .3, 0xa9835f); for (let v = s; v < d; v += s) line([x, y + v, z + .01], [x + w, y + v, z + .01], .3, 0xa9835f); }
 
 /* ---------- block A: the company ---------- */
 const desk = (x, y, w, d, col = C.wood) => { box(x, y, .97, w, d, .07, col, { w: .6 }); for (const a of [x + .05, x + w - .11]) for (const b of [y + .05, y + d - .11]) box(a, b, .25, .06, .06, .72, C.dark, { w: .4 }); };
@@ -286,9 +286,9 @@ const tx = TILE.x, ty = TILE.y;
 export const ROUTE = [[tx + 17.2, ty + 13.4], [1.75, ty + 13.4], [1.75, 1.75], [12, 1.75], [12, -8.2]].map((p, i) => i === 0 ? [tx + 15.9, ty + 13.4] : p);
 export const INNER = [[3.9, 11.5], [5.1, 11.5], [5.1, 7.4], [5.9, 7.4], [5.9, 4.9], [7.4, 4.9], [11.2, 4.4], [13.9, 4.4], [13.9, 13.4], [16.2, 13.4]].map(([a, b]) => [tx + a, ty + b]);
 
-/* build in small steps so the page never freezes */
+/* build in small steps so the page never freezes. The block at -2, -1 is the main street in places.js */
 export const steps = [blockA, blockB, streets, plaza, frontPark, aroundA, plates, moving, parked, corners, beach, framing,
-  () => block(-2, 0, 'homes'), () => block(-2, -1, 'shops'), () => block(-1, -2, 'homes'), () => block(0, -2, 'shops'), () => block(1, -1, 'homes'), () => block(-2, -2, 'park'),
+  () => block(-2, 0, 'homes'), () => block(-1, -2, 'homes'), () => block(0, -2, 'shops'), () => block(1, -1, 'homes'), () => block(-2, -2, 'park'),
   () => block(-3, -1, 'homes'), () => block(-1, -3, 'court'), () => block(2, 0, 'homes')];
 /* only wide screens ever see these */
 export const wideSteps = [() => block(-3, 0, 'park'), () => block(-2, -3, 'homes'), () => block(-3, -2, 'shops')];

@@ -1,6 +1,7 @@
 /* Draws the town with WebGL2. No libraries. The depth buffer sorts everything front to back. */
 import { groups, Group } from './draw.js';
 import { steps, wideSteps, movers, ROUTE, INNER, ribbon, TILE } from './town.js';
+import { placeSteps, WALK, STOPS, MAIN } from './places.js';
 
 const LIGHT = (v => v.map(x => x / Math.hypot(...v)))([-.42, .74, 1.0]);
 const ACCENT = [0.784, 0.094, 0.373];
@@ -64,14 +65,15 @@ export async function createView(canvas, { small = false, tick = () => new Promi
     if (m.line) { m.lv = gl.createVertexArray(); gl.bindVertexArray(m.lv); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, g.line.done(), gl.STATIC_DRAW); [[0, 3, gl.FLOAT, false, 0], [1, 3, gl.FLOAT, false, 12], [2, 4, gl.UNSIGNED_BYTE, true, 24]].forEach(([l, n, t, z, o]) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, t, z, 32, o); gl.vertexAttribDivisor(l, 1); }); }
     return m;
   };
-  for (const s of small ? steps : [...steps, ...wideSteps]) {
+  for (const s of [...steps, ...placeSteps, ...(small ? [] : wideSteps)]) {
     s(); for (const n in groups) { const g = groups[n]; if (g instanceof Group && !mesh[n]) mesh[n] = upload(g); delete groups[n]; }
     await tick();
   }
   const statics = Object.keys(mesh).filter(n => mesh[n] && !/^(A|p\d|van|drone|car\d|w\d+_\d|boat\d)$/.test(n));
 
-  /* the two route lines */
-  const rib = [ribbon(ROUTE, .95, .19, 2.2), ribbon(INNER, .3, .305, .5)].map(r => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, r.data, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); return { ...r, v, n: r.data.length / 5 }; });
+  /* the two route lines, and the walk past the five places */
+  const rib = [ribbon(ROUTE, .95, .19, 2.2), ribbon(INNER, .3, .305, .5), ribbon(WALK, .7, .19, 1.6)].map(r => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, r.data, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); return { ...r, v, n: r.data.length / 5 }; });
+  const stops = STOPS.map(([x, y]) => { const r = rib[2]; let best = 0, near = 1e9; for (let d = 0; d <= r.len; d += .25) { const [a, b] = r.at(d), l = Math.hypot(a - x, b - y); if (l < near) { near = l; best = d; } } return best / r.len; });
   const headData = s => new Float32Array([[-1.1, -1.15], [1.35, 0], [-1.1, 1.15]].flatMap(([a, b]) => [a * s, b * s, 0, 0, 0]).concat([[-1.45, -1.6], [2.05, 0], [-1.45, 1.6]].flatMap(([a, b]) => [a * s, b * s, -.006, 0, 5])));
   const head = gl.createVertexArray(); gl.bindVertexArray(head); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, headData(1), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
   const none = gl.createVertexArray();
@@ -85,7 +87,7 @@ export async function createView(canvas, { small = false, tick = () => new Promi
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { tex, m, t: .6 / size };
   };
   const big = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), small ? 2048 : 4096), R = small ? 48 : 78;
-  const mapTown = shadow(small ? 0 : -6, small ? 0 : -6, R, big, [...statics, 'A']), mapA = shadow(TILE.x + 9.5, TILE.y + 9.5, 17, small ? 1536 : 2048, ['A']);
+  const mapTown = shadow(small ? 0 : -6, small ? 0 : -6, R, big, [...statics, 'A']), mapA = shadow(TILE.x + 9.5, TILE.y + 9.5, 17, small ? 1536 : 2048, ['A']), mapMain = shadow(MAIN.x + 12.6, MAIN.y + 12.6, 21, small ? 1536 : 2048, ['main']);
 
   let W = 1, H = 1, dpr = 1;
   const size = (w, h, d) => { W = w; H = h; dpr = d; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); };
@@ -107,9 +109,9 @@ export async function createView(canvas, { small = false, tick = () => new Promi
       for (const [n, off, yaw] of items) { const m = mesh[n]; if (!m || !m.line) continue; if (off) set(P, off, yaw); gl.bindVertexArray(m.lv); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, m.line); }
       gl.depthMask(true);
     };
-    const route = (i, to, off = [0, 0, 0], tip) => {
-      if (to <= 0) return; const P = prog.rib, r = rib[i], d = to * r.len; gl.useProgram(P.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); set(P, off); gl.uniform4f(P.u.uCol, ...ACCENT, 1); gl.uniform2f(P.u.uTo, d, i ? .62 : .72); gl.bindVertexArray(r.v); gl.drawArrays(gl.TRIANGLES, 0, r.n);
-      if (tip) { const [x, y, a] = r.at(d); const P0 = [off[0] + x, off[1] + y, off[2] + (i ? .33 : .22)]; const k = tip; gl.uniform2f(P.u.uTo, 99, 2); set(P, P0, a); gl.uniform2f(P.u.uRot, Math.cos(a) * k, Math.sin(a) * k); gl.bindVertexArray(head); gl.uniform2f(P.u.uTo, 99, -1); gl.drawArrays(gl.TRIANGLES, 3, 3); gl.uniform2f(P.u.uTo, 99, 2); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    const route = (i, to, off = [0, 0, 0], tip, alpha = 1) => {
+      if (to <= 0) return; const P = prog.rib, r = rib[i], d = to * r.len; gl.useProgram(P.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); set(P, off); gl.uniform4f(P.u.uCol, ...ACCENT, alpha); gl.uniform2f(P.u.uTo, d, i === 1 ? .62 : .72); gl.bindVertexArray(r.v); gl.drawArrays(gl.TRIANGLES, 0, r.n);
+      if (tip) { const [x, y, a] = r.at(d); const P0 = [off[0] + x, off[1] + y, off[2] + (i === 1 ? .33 : .22)]; const k = tip; gl.uniform2f(P.u.uTo, 99, 2); set(P, P0, a); gl.uniform2f(P.u.uRot, Math.cos(a) * k, Math.sin(a) * k); gl.bindVertexArray(head); gl.uniform2f(P.u.uTo, 99, -1); gl.drawArrays(gl.TRIANGLES, 3, 3); gl.uniform2f(P.u.uTo, 99, 2); gl.drawArrays(gl.TRIANGLES, 0, 3); }
       gl.depthMask(true);
     };
     const fade = (f, g, a) => { const P = prog.fade; gl.useProgram(P.p); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ZERO, gl.SRC_ALPHA); gl.uniform4f(P.u.uF, ...f); gl.uniform4f(P.u.uG, ...g); gl.uniform3f(P.u.uH, a, canvas.height, dpr); gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); };
@@ -118,8 +120,8 @@ export async function createView(canvas, { small = false, tick = () => new Promi
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     const lifted = s.town < .999 || s.lift > .001;
     if (s.town > .002) {
-      const list = statics.filter(n => seen(mesh[n])).map(n => [n]); if (!lifted) list.push();
-      paint(list, mapTown); if (!lifted) paint([['A']], mapA);
+      const list = statics.filter(n => n !== 'main' && seen(mesh[n])).map(n => [n]);
+      paint(list, mapTown); if (seen(mesh.main)) paint([['main']], mapMain); if (!lifted) paint([['A']], mapA);
       const live = [];
       for (const m of movers) {
         if (m.boat) { live.push([m.n, [m.x + Math.sin(time * .1 + m.x) * 2, m.y, Math.sin(time * 1.1 + m.y) * .08], Math.sin(time * .5 + m.x) * .05]); continue; }
@@ -128,7 +130,7 @@ export async function createView(canvas, { small = false, tick = () => new Promi
       }
       const v = vanAt(time); live.push(['van', [v[0], v[1], 0], v[2]]);
       live.push(['drone', [1.6 + Math.sin(time * .35) * 2.4, -1.8 + Math.cos(time * .27) * 1.8, 5.2 + Math.sin(time * 1.4) * .22], .6 + Math.sin(time * .3) * .35]);
-      route(0, s.route, undefined, 1); paint(live, null);
+      route(0, s.route, undefined, 1); if (s.walk > 0 && s.trail > 0) route(2, s.walk, undefined, .85, s.trail); paint(live, null);
       if (s.town < .999) fade(NO, NG, s.town);
     }
     if (lifted) {
@@ -145,5 +147,5 @@ export async function createView(canvas, { small = false, tick = () => new Promi
     if (t < T[2]) { const d = ease(t / T[2]) * home, p = back.at(d); if (d < 3.4) return [p[0], p[1], -Math.PI / 2]; const k = Math.min(1, (d - 3.4) / 3.6); return [p[0], p[1], k < 1 ? -Math.PI / 2 - k * Math.PI / 2 : p[2]]; } t -= T[2];
     const k = Math.min(1, t / 2.6); return [van[0][0], van[0][1], Math.PI - Math.PI * k];
   }
-  return { draw, size, gl, screen: (s, x, y, z) => [((x - y) * .8660254 - s.u) * s.ppm + s.ax, ((x + y) * .5 - z - s.v) * s.ppm + s.ay] };
+  return { draw, size, gl, stops, screen: (s, x, y, z) => [((x - y) * .8660254 - s.u) * s.ppm + s.ax, ((x + y) * .5 - z - s.v) * s.ppm + s.ay] };
 }
